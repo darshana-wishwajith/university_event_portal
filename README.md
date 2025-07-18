@@ -5,6 +5,8 @@
 University Event Portal is a web-based application designed to centralize the management of university events.  
 It allows students to view and register for events, organizers to manage event details and participants, and sponsors to connect with organizers — all in one modern and responsive platform.
 
+![University Event Portal Banner](./assets/banner.png)
+
 ---
 
 ## ✨ Features
