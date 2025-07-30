@@ -1,0 +1,12 @@
+@layer base{
+  .bg-primary {
+    background-color: #F65A11; 
+  }
+
+  .text-primary {
+    color: #F65A11; 
+  }
+  body {
+    font-family: 'Open Sans', sans-serif;
+  }
+}
