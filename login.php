@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - University Event Portal</title>
   <link rel="shortcut icon" href="./assets/icon.png" type="image/x-icon">
-  <!-- Tailwincss CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="style.css">
+  <!-- TailwindCSS CDN & Customizations -->
+  <?Php require  __DIR__ . '/include/head.php'?>
 </head>
 <body>
   <div class="container mx-auto">
@@ -29,7 +28,7 @@
           <div class="flex gap-4 py-3 font-semibold">
             <div class="flex items-center gap-3">
               <input type="radio" name="userRole" id="userRoleStudent" checked>
-              <label for="userRoleStudent">Student</label>
+              <label for="userRoleStudent" >Student</label>
             </div>
 
             <div class="flex items-center gap-3">
@@ -59,7 +58,7 @@
           <div class="flex flex-col pt-3">
             <label for="loginPassword" class="pb-2 font-semibold">Password</label>
             <input type="password" placeholder="********" class="text-input" required id="loginPassword">
-            <!-- Email Error Message -->
+            <!-- Password Error Message -->
             <p class="hidden font-semibold text-red-500" id="passwordErrorMsg">Error</p>
           </div>
 
@@ -72,14 +71,14 @@
             
             <!-- Fogot Password -->
             <div>
-              <a href="#" class="font-semibold underline text-[#F65A11]">Forgot Password ?</a>
+              <a href="./forgot_paasword.php" class="font-semibold underline text-primary">Forgot Password ?</a>
             </div>
           </div>
 
           <!-- Common Error Msg -->
             <p class="hidden pb-3 font-semibold text-red-500" id="commonErrorMsg">Error</p>
 
-          <button class="flex items-center justify-center rounded-8 bg-[#F65A11] text-white w-[350px] h-[45px] gap-3 font-semibold hover:bg-[#F65A11]"  type="submit" onclick="signIn()"><span>Sign In</span> <img src="./assets/icons/signin.png" alt="signin icon"></button>
+          <button class="primary-btn"  type="submit" onclick="signIn()"><span>Sign In</span> <img src="./assets/icons/signin.png" alt="signin icon"></button>
 
           <p class="py-3 font-semibold">Don’t you have an account ? <a href="#" class=" underline text-[#F65A11]">Register</a></p>
 
@@ -90,7 +89,9 @@
       </div>
     </div>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>
+
+
+

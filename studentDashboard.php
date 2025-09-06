@@ -5,12 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard - University Event Portal</title>
     <link rel="shortcut icon" href="./assets/icon.png" type="image/x-icon">
-    <!-- Tailwincss CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+    <!-- TailwindCSS CDN & Customizations -->
+    <?Php require  __DIR__ . '/include/head.php'?>
 </head>
 <body>
-    <h1 class="text-3xl font-bold text-primary">Student Dashboard</h1>
+    <h1 class="text-5xl font-bold text-primary">Student Dashboard</h1>
 
     <script src="script.js"></script>
 </body>
