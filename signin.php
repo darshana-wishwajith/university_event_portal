@@ -13,14 +13,14 @@
       <!-- left column -->
       <div class="h-full md:w-full lg:p-[50px] py-[50px] ">
         <div class="flex-col items-center justify-center hidden h-full gap-10 rounded md:flex bg-primary/10">
-          <h2 class="text-center text-primary">Sign In</h2>
-          <img src="./assets/Illustrations/signin.png" alt="Sign In Ilustration" class="w-[50%]">
+          <h2 class="font-bold text-center text-primary">Sign In</h2>
+          <img src="./assets/Illustrations/signin.svg" alt="Sign In Ilustration" class="w-[50%]">
         </div>
       </div>
       <!-- Right column -->
       <div class="flex flex-col items-center justify-center w-full h-full">
         <div>
-          <a href="./index.php"><img src="./assets/logo.png" alt="UEP logo" class="!w-[150px] pb-4"></a>
+          <a href="./index.php"><img src="./assets/logo.png" alt="UEP logo" class="!w-[150px] pb-4 z-50"></a>
           <h3 class="text-primary">Welcome Back!</h3>
           <p class="pb-4 font-semibold text-secondary">Please enter your details to login</p>
           <!-- User roles -->

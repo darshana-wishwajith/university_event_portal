@@ -13,114 +13,127 @@
     <div class="container mx-auto">
         <div class="flex items-center w-full h-full columns-1 md:columns-2">
             <!-- left column -->
-            <div class="h-screen md:w-full lg:p-[50px] py-[50px] flex items">
-                <div class="flex-col items-center justify-center hidden h-full gap-10 rounded md:flex bg-primary/10">
+            <div class="h-screen md:w-full lg:p-[50px] flex items">
+                <div class="flex-col items-center justify-center hidden h-full gap-5 rounded md:flex bg-primary/10">
                     <h2 class="font-bold text-center text-primary">Register</h2>
                     <p>Please enter your details to be a user in our system</p>
-                    <img src="./assets/Illustrations/register.png" alt="Register Ilustration" class="w-[50%]">
+                    <img src="./assets/Illustrations/register.svg" alt="Register Ilustration" class="w-[50%] py-5">
                     <div><img src="./assets/logo.png" alt="logo" class="w-[150px]"></div>
+                     <!-- Copyright statement -->
+                    <p class="text-[10px] text-secondary text-start">&copy; 2025 All Rights Reserved | University Event Portal | V1.0</p>
                 </div>
             </div>
             <!-- Right column -->
             <div class="flex flex-col items-center justify-center w-full h-full">
-                <div>
-                    <!-- User type -->
-                    <div class="flex flex-col pt-3">
-                        <label for="loginEmail" class="pb-2 font-semibold">User Type</label>
-                        <select name="usertype" id="usertype" class="text-input ">
-                            <option value="Student">Student</option>
-                            <option value="External User">External User</option>
-                            <option value="Staff Member">Staff Member</option>
-                            <option value="Admin">Admin</option>
-                        </select>
-                        <!-- UserType Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="userTypeErrorMsg">Error</p>
-                    </div>
+                <div class="w-[380px]">
+                    <h2 class="py-5 text-2xl font-bold text-primary">Welcome to University <br> Event Portal</h2>
+                    <div class="overflow-y-scroll h-[calc(100vh-300px)]">
+                        <!-- User type -->
+                        <div class="flex flex-col pt-3">
+                            <label for="usertype" class="pb-2 font-semibold">User Type</label>
+                            <select name="User Type" id="usertype" class="text-input ">
+                                <option value="Student">Student</option>
+                                <option value="External User">External User</option>
+                                <option value="Staff Member">Staff Member</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                            <!-- UserType Error Message -->
+                            <p class="hidden font-semibold text-error" id="userTypeErrorMsg">Error</p>
+                        </div>
 
-                    <!-- Name with initials -->
-                    <div class="flex flex-col pt-3">
-                        <label for="namewi" class="pb-2 font-semibold">Name with initials</label>
-                        <input type="text" placeholder="S. John" class="text-input" required id="namewi">
-                        <!--Name Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="nameErrorMsg">Error</p>
-                    </div>
+                        <!-- First Name -->
+                        <div class="flex flex-col pt-3">
+                            <label for="fname" class="pb-2 font-semibold">First Name</label>
+                            <input type="text" placeholder="John" class="text-input" required id="fname" name="First Name" onchange="validateInput(id);">
+                            <!--First Name Error Message -->
+                            <p class="hidden font-semibold text-error " id="fnameErrorMsg">First name is required!</p>
+                        </div>
 
-                     <!-- Date of Birth -->
-                    <div class="flex flex-col pt-3">
-                        <label for="dob" class="pb-2 font-semibold">Date of Birth</label>
-                        <input type="date" placeholder="S. John" class="text-input" required id="dob">
-                        <!--Name Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="nameErrorMsg">Error</p>
-                    </div>
+                        <!--Last Name -->
+                        <div class="flex flex-col pt-3">
+                            <label for="lname" class="pb-2 font-semibold">Last Name</label>
+                            <input type="text" placeholder="Doe" class="text-input" required id="lname" name="last Name" onchange="validateInput(id);">
+                            <!--Last Name Error Message -->
+                            <p class="hidden font-semibold text-error" id="lnameErrorMsg">Error</p>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="flex flex-col pt-3">
+                            <label for="dob" class="pb-2 font-semibold">Date of Birth</label>
+                            <input type="date" placeholder="S. John" class="text-input" required id="dob" name="Date of Birth" onchange="validateInput(id);">
+                            <!--Name Error Message -->
+                            <p class="hidden font-semibold text-error" id="dobErrorMsg">Error</p>
+                        </div>
+                        
+                        <!-- Gender -->
+                        <p class="pt-3 font-semibold">Gender</p>
+                        <div class="flex gap-4 py-3 font-semibold">
+
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="userRole" id="userRoleStudent" checked class="accent-primary">
+                                <label for="userRoleStudent">Male</label>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="userRole" id="userRoleAdmin" class="accent-primary">
+                                <label for="userRoleAdmin">Female</label>
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="flex flex-col pt-3">
+                            <label for="regemail" class="pb-2 font-semibold">Email Address</label>
+                            <input type="text" placeholder="user@rjt.ac.lk" class="text-input" required id="regemail" name="Email Address" onchange="validateInput(id);">
+                            <!-- Email Error Message -->
+                            <p class="hidden font-semibold text-error" id="regemailErrorMsg">Error</p>
+                        </div>
+
+                        <!-- Faculty -->
+                        <div class="flex flex-col pt-3">
+                            <label for="faculty" class="pb-2 font-semibold">Faculty</label>
+                            <select name="faculty" id="faculty" class="text-input" name="Faculty" onchange="validateInput(id);">
+                                <option value="fot">Faculty of Technology</option>
+                                <option value="fas">Faculty of Applied Science</option>
+                                <option value="fos">Faculty Social Sciences & Humanities</option>
+                                <option value="mgt">Faculty of Managment</option>
+                                <option value="med">Faculty of Medicine</option>
+                                <option value="agri">Faculty of Agriculture</option>
+                            </select>
+                            <!-- Faculty Error Message -->
+                            <p class="hidden font-semibold text-error" id="facultyErrorMsg">Error</p>
+                        </div>
+
+                        <!-- department -->
+                        <div class="flex flex-col pt-3">
+                            <label for="department" class="pb-2 font-semibold">Department</label>
+                            <select name="department" id="department" class="text-input" name="Department" onchange="validateInput(id);">
+                                <option value="fot">ITT</option>
+                                <option value="fas">EET</option>
+                                <option value="fos">MTT</option>
+                                <option value="mgt">BPT</option>
+                                <option value="med">FDT</option>
+                            
+                            </select>
+                            <!-- Faculty Error Message -->
+                            <p class="hidden font-semibold text-error" id="departmentErrorMsg">Error</p>
+                        </div>
+
+                        <!-- Whatsapp Number -->
+                        <div class="flex flex-col pt-3">
+                            <label for="wanumber" class="pb-2 font-semibold">WhatsApp Number</label>
+                            <input type="text" placeholder="+94 77 123 456" class="text-input" required id="wanumber" name="WhatsApp Number" onchange="validateInput(id);">
+                            <!--Name Error Message -->
+                            <p class="hidden font-semibold text-error" id="wanumberErrorMsg">Error</p>
+                        </div>
+
                     
-                    <!-- Gender -->
-                    <p class="pt-3 font-semibold">Gender</p>
-                    <div class="flex gap-4 py-3 font-semibold">
-
-                        <div class="flex items-center gap-3">
-                            <input type="radio" name="userRole" id="userRoleStudent" checked class="accent-primary">
-                            <label for="userRoleStudent">Male</label>
+                        <!-- Password -->
+                        <div class="flex flex-col pt-3">
+                            <label for="regPassword" class="pb-2 font-semibold">Password</label>
+                            <input type="password" placeholder="********" class="text-input" required id="regPassword" name="Password" onchange="validateInput(id);">
+                            <!-- Password Error Message -->
+                            <p class="hidden font-semibold text-error" id="regPasswordErrorMsg">Error</p>
                         </div>
-
-                        <div class="flex items-center gap-3">
-                            <input type="radio" name="userRole" id="userRoleAdmin" class="accent-primary">
-                            <label for="userRoleAdmin">Female</label>
-                        </div>
-                    </div>
-
-                    <!-- Email Address -->
-                    <div class="flex flex-col pt-3">
-                        <label for="loginEmail" class="pb-2 font-semibold">Email Address</label>
-                        <input type="text" placeholder="user@rjt.ac.lk" class="text-input" required id="loginEmail">
-                        <!-- Email Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="emailErrorMsg">Error</p>
-                    </div>
-
-                    <!-- Faculty -->
-                    <div class="flex flex-col pt-3">
-                        <label for="faculty" class="pb-2 font-semibold">Faculty</label>
-                        <select name="faculty" id="faculty" class="text-input ">
-                            <option value="fot">Faculty of Technology</option>
-                            <option value="fas">Faculty of Applied Science</option>
-                            <option value="fos">Faculty Social Sciences & Humanities</option>
-                            <option value="mgt">Faculty of Managment</option>
-                            <option value="med">Faculty of Medicine</option>
-                            <option value="agri">Faculty of Agriculture</option>
-                        </select>
-                        <!-- Faculty Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="facultyErrorMsg">Error</p>
-                    </div>
-
-                    <!-- department -->
-                    <div class="flex flex-col pt-3">
-                        <label for="department" class="pb-2 font-semibold">Department</label>
-                        <select name="department" id="department" class="text-input">
-                            <option value="fot">ITT</option>
-                            <option value="fas">EET</option>
-                            <option value="fos">MTT</option>
-                            <option value="mgt">BPT</option>
-                            <option value="med">FDT</option>
-                           
-                        </select>
-                        <!-- Faculty Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="departmentErrorMsg">Error</p>
-                    </div>
-
-                    <!-- Whatsapp Number -->
-                    <div class="flex flex-col pt-3">
-                        <label for="wanumber" class="pb-2 font-semibold">WhatsApp Number</label>
-                        <input type="text" placeholder="+94 77 123 456" class="text-input" required id="wanumber">
-                        <!--Name Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="nameErrorMsg">Error</p>
-                    </div>
-
-                
-                    <!-- Password -->
-                    <div class="flex flex-col pt-3">
-                        <label for="loginPassword" class="pb-2 font-semibold">Password</label>
-                        <input type="password" placeholder="********" class="text-input" required id="loginPassword">
-                        <!-- Password Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="passwordErrorMsg">Error</p>
                     </div>
 
                     <div class="flex justify-between py-5">
@@ -132,21 +145,22 @@
                     </div>
 
                     <!-- Common Error Msg -->
-                    <p class="hidden pb-3 font-semibold text-red-500" id="commonErrorMsg">Error</p>
+                    <div class="w-full gap-3 p-3 my-3 font-semibold border rounded cflexbox text-error bg-error/5 text center border-error/10 text-wrap">
+                        <img src="./assets/icons/caution_red.png" alt="caution_red.png">
+                        <p class="" id="commonErrorMsg">Email address already exists! Please use a diffrent email address</p>
+                    </div>
 
-                    <button class="primary-btn" type="submit" onclick="register()"><span>Register</span> <img src="./assets/icons/signin.png" alt="signin icon"></button>
+                    <div class="flex w-full items-center justify-center rounded bg-primary text-white h-[45px] gap-3 font-semibold hover:bg-primary/75 cursor-pointer shadow-lg transition-all duration-300 ease-in-out hover:scale-95" type="submit" onclick="registerUser()" id="registerBtn"><span>Register</span> <img src="./assets/icons/signin.png" alt="signin icon"></div>
 
 
                     <p class="py-3 font-semibold">Already have an account ? <a href="signin.php" class=" underline text-[#F65A11]">Sign In</a></p>
-
-                    <!-- Copyright statement -->
-                    <p class="text-[10px] pt-5 text-secondary text-start">&copy; 2025 All Rights Reserved | University Event Portal | V1.0</p>
 
                 </div>
             </div>
         </div>
     </div>
     <script src="script.js"></script>
+    <script src="./api/register.js"></script>
 </body>
 
 </html>
