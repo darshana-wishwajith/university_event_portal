@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fogot Password - University Event Portal</title>
-    <link rel="shortcut icon" href="./assets/icon.png" type="image/x-icon">
     <!-- TailwindCSS CDN & Customizations -->
     <?Php require  __DIR__ . '/include/head.php'?>
 </head>
@@ -12,12 +11,12 @@
     <div class="container mx-auto">
         <div class="flex w-full h-screen p-[50px] gap-[50px] columns-1 md:columns-2">
             <!-- left column -->
-            <div class="items-center justify-center hidden w-full rounded md:flex bg-primary-5">
+            <div class="items-center justify-center hidden w-full rounded md:flex bg-primary/10">
                 <img src="./assets/Illustrations/fogot_password.png" alt="fogot_password" class="w-[50%]">
             </div>
             <!-- right column  -->
             <div class="flex flex-col items-center justify-center w-full">
-                <div>
+                <div> 
                     <div>
                         <img src="./assets/logo.png" alt="logo" class="!w-[150px] pb-4">
                         <h3 class="text-primary fw-bold">Forgot Password</h3>
@@ -35,7 +34,7 @@
 
                     <div class="flex gap-3 py-[20px] items-center">
                         <img src="./assets/icons/back.png" alt="signin">
-                        <a href="./login.php">Back to Sign In</a>
+                        <a href="./signin.php">Back to Sign In</a>
                     </div>
                     <!-- Copyright statement -->
                     <p class="text-[10px] pt-5 text-secondary text-start fixed bottom-[10px] rounded">&copy; 2025 All Rights Reserved | University Event Portal | V1.0</p>

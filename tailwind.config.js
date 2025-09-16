@@ -11,7 +11,14 @@ module.exports = {
       fontFamily: {
         sans: ["Open Sans", "ui-sans-serif", "system-ui", "sans-serif"],
       },
+      spacing: {
+        50: "50px",
+      },
+      fontSize: {
+        sm: "10px",
+      },
     },
   },
   plugins: [],
+  darkMode: 'class',
 };
