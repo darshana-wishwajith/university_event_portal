@@ -52,8 +52,7 @@
 
 
   @utility text-input {
-    @apply w-[350px] h-[45px] rounded-[8px] px-5 py-2.5 border-2
-           border-[#D9D9D9] bg-neutral-100 focus:border-primary outline-none;
+    @apply w-[350px] h-[45px] rounded-[8px] px-5 py-2.5 border-2 border-[#D9D9D9] bg-neutral-100 focus:border-primary outline-none placeholder-gray-500; 
   }
 
   @utility primary-btn{
@@ -64,3 +63,5 @@
     @apply text-[10px];
   }
 </style>
+
+<?php include 'database/DBConnection.php'?>

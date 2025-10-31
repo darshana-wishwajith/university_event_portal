@@ -26,16 +26,23 @@
             <!-- Right column -->
             <div class="flex flex-col items-center justify-center w-full h-full">
                 <div class="w-[380px]">
-                    <h2 class="py-5 text-2xl font-bold text-primary">Welcome to University <br> Event Portal</h2>
+                    <h2 class="py-5 text-2xl font-bold text-primary">Welcome to University<br> Event Portal</h2>
                     <div class="overflow-y-scroll h-[calc(100vh-300px)]">
                         <!-- User type -->
                         <div class="flex flex-col pt-3">
                             <label for="usertype" class="pb-2 font-semibold">User Type</label>
-                            <select name="User Type" id="usertype" class="text-input ">
-                                <option value="Student">Student</option>
-                                <option value="External User">External User</option>
-                                <option value="Staff Member">Staff Member</option>
-                                <option value="Admin">Admin</option>
+                            <select name="User Type" id="usertype" class=" text-input" onchange="changeInput(value);">
+                                <?php
+                                    $usertype_reslut = Database::search("SELECT * FROM `user_role` LIMIT 3 OFFSET 1");
+                                    $usertype_count = $usertype_reslut->num_rows;
+
+                                    for($i=1; $i<=$usertype_count; $i++){
+                                        $usertype_data = $usertype_reslut->fetch_assoc();
+                                        ?>
+                                            <option value="<?php echo $usertype_data['role_id']; ?>"><?php echo ucwords($usertype_data['role_name']); ?></option>
+                                        <?php
+                                    }
+                                ?>
                             </select>
                             <!-- UserType Error Message -->
                             <p class="hidden font-semibold text-error" id="userTypeErrorMsg">Error</p>
@@ -69,15 +76,20 @@
                         <p class="pt-3 font-semibold">Gender</p>
                         <div class="flex gap-4 py-3 font-semibold">
 
-                            <div class="flex items-center gap-3">
-                                <input type="radio" name="userRole" id="userRoleStudent" checked class="accent-primary">
-                                <label for="userRoleStudent">Male</label>
-                            </div>
+                            <?php
+                                $gender_result = Database::search("SELECT * FROM `gender`");
+                                $gender_count = $gender_result->num_rows;
 
-                            <div class="flex items-center gap-3">
-                                <input type="radio" name="userRole" id="userRoleAdmin" class="accent-primary">
-                                <label for="userRoleAdmin">Female</label>
-                            </div>
+                                for($i=1; $i<=$gender_count; $i++){
+                                    $gender_data = $gender_result->fetch_assoc();
+                                    ?>
+                                        <div class="flex items-center gap-3">
+                                            <input type="radio" name="gender" id="gender<?php echo $gender_data['gender_id'];?>" class="accent-primary" <?php echo $gender_data['gender_id'] == 1 ? "checked" : ""?>>
+                                            <label for="gender<?php echo $gender_data['gender_id'];?>"><?php echo ucwords($gender_data['gender_name']);?></label>
+                                        </div>
+                                    <?php
+                                }
+                            ?>
                         </div>
 
                         <!-- Email Address -->
@@ -91,13 +103,18 @@
                         <!-- Faculty -->
                         <div class="flex flex-col pt-3">
                             <label for="faculty" class="pb-2 font-semibold">Faculty</label>
-                            <select name="faculty" id="faculty" class="text-input" name="Faculty" onchange="validateInput(id);">
-                                <option value="fot">Faculty of Technology</option>
-                                <option value="fas">Faculty of Applied Science</option>
-                                <option value="fos">Faculty Social Sciences & Humanities</option>
-                                <option value="mgt">Faculty of Managment</option>
-                                <option value="med">Faculty of Medicine</option>
-                                <option value="agri">Faculty of Agriculture</option>
+                            <select name="faculty" id="faculty" class="text-input" name="Faculty">
+                                <?php
+                                    $faculty_result = Database::search("SELECT * FROM `faculty`");
+                                    $faculty_count = $faculty_result->num_rows;
+
+                                    for($i=1; $i<=$faculty_count; $i++){
+                                        $faculty_data = $faculty_result->fetch_assoc();
+                                        ?>
+                                            <option value="<?php echo $faculty_data['faculty_id']; ?>"><?php echo ucwords($faculty_data['faculty_name']); ?></option>
+                                        <?php
+                                    }
+                                ?>
                             </select>
                             <!-- Faculty Error Message -->
                             <p class="hidden font-semibold text-error" id="facultyErrorMsg">Error</p>
@@ -106,13 +123,19 @@
                         <!-- department -->
                         <div class="flex flex-col pt-3">
                             <label for="department" class="pb-2 font-semibold">Department</label>
-                            <select name="department" id="department" class="text-input" name="Department" onchange="validateInput(id);">
-                                <option value="fot">ITT</option>
-                                <option value="fas">EET</option>
-                                <option value="fos">MTT</option>
-                                <option value="mgt">BPT</option>
-                                <option value="med">FDT</option>
-                            
+                            <select name="department" id="department" class="text-input" name="Department">
+                               <?php
+                                $departments_result = Database::search("SELECT * FROM `department` WHERE `faculty` = '1'");
+
+                                $department_count = $departments_result->num_rows;
+
+                                for($i=1; $i<=$department_count; $i++){
+                                    $department_data = $departments_result->fetch_assoc();
+                                    ?>
+                                        <option value="<?php echo $department_data['department_id']; ?>"><?php echo ucwords($department_data['department_name']); ?></option>
+                                    <?php
+                                }
+                               ?>
                             </select>
                             <!-- Faculty Error Message -->
                             <p class="hidden font-semibold text-error" id="departmentErrorMsg">Error</p>
@@ -140,17 +163,17 @@
                         <!-- Remember Me -->
                         <div class="flex flex-wrap gap-3">
                             <input type="checkbox" name="rememberMe" id="rememberMe" class="accent-primary">
-                            <p class="py-3 text-sm font-semibold">I agree to <a href="#" class=" underline text-[#F65A11]">University Event Portal Terms<br> & Conditions</a> and <a href="#" class=" underline text-[#F65A11]">Privacy Policies</a> </p>
+                            <p class="py-3 text-sm font-semibold">I agree to <a href="./terms-and-conditions.php" class=" underline text-[#F65A11]">University Event Portal Terms<br> & Conditions</a> and <a href="./privacy-policy.php" class=" underline text-[#F65A11]">Privacy Policy</a> </p>
                         </div>
                     </div>
 
                     <!-- Common Error Msg -->
-                    <div class="w-full gap-3 p-3 my-3 font-semibold border rounded cflexbox text-error bg-error/5 text center border-error/10 text-wrap">
+                    <div class="hidden w-full gap-3 p-3 my-3 font-semibold border rounded cflexbox text-error bg-error/5 text center border-error/10 text-wrap">
                         <img src="./assets/icons/caution_red.png" alt="caution_red.png">
                         <p class="" id="commonErrorMsg">Email address already exists! Please use a diffrent email address</p>
                     </div>
 
-                    <div class="flex w-full items-center justify-center rounded bg-primary text-white h-[45px] gap-3 font-semibold hover:bg-primary/75 cursor-pointer shadow-lg transition-all duration-300 ease-in-out hover:scale-95" type="submit" onclick="registerUser()" id="registerBtn"><span>Register</span> <img src="./assets/icons/signin.png" alt="signin icon"></div>
+                    <div class="flex w-full items-center justify-center rounded bg-primary text-white h-[45px] gap-3 font-semibold hover:bg-primary/75 cursor-pointer shadow-lg transition-all duration-300 ease-in-out hover:scale-95" type="submit" onclick="registerUser();" id="registerBtn"><span>Register</span> <img src="./assets/icons/signin.png" alt="signin icon"></div>
 
 
                     <p class="py-3 font-semibold">Already have an account ? <a href="signin.php" class=" underline text-[#F65A11]">Sign In</a></p>
@@ -160,7 +183,7 @@
         </div>
     </div>
     <script src="script.js"></script>
-    <script src="./api/register.js"></script>
+    <script src="./api/register.js" ></script>
 </body>
 
 </html>

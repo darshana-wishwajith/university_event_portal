@@ -76,28 +76,28 @@
 
             <!-- Admin Dashboard Create Event -->
            <div id="adminDashboardCreateEvent" class="hidden w-full px-10 py-5 my-5 h-fit">
-                Create Event
+                <?php require 'adminDashboardPages/createEvent.php'?>
            </div>
             
            <!-- Admin Dashboard Overview -->
            <div id="adminDashboardOverview" class="w-full px-10 py-5 my-5 h-fit ">
-                Overview
+                <?php require 'adminDashboardPages/overview.php'?>
            </div>
            <!-- Admin Dashboard Manage Events -->
            <div id="adminDashboardManageEvents" class="hidden w-full px-10 py-5 my-5 h-fit">
-                Manage Events
+                <?php require 'adminDashboardPages/manageEvents.php'?>
            </div>
            <!-- Admin Dashboard Manage Gallery -->
            <div id="adminDashboardManageGallery" class="hidden w-full px-10 py-5 my-5 h-fit">
-                Manage Gallery
+                <?php require 'adminDashboardPages/manageGallary.php'?>
            </div>
            <!-- Admin Dashboard Manage Feedbacks -->
            <div id="adminDashboardManageFeedbacks" class="hidden w-full px-10 py-5 my-5 h-fit">
-                Manage Feedbaks
+                <?php require 'adminDashboardPages/manageFeedbacks.php'?>
            </div>
-           <!-- Admin Dashboard Overview -->
+           <!-- Admin Dashboard Manage Sponsors -->
            <div id="adminDashboardManageSponsors" class="hidden w-full px-10 py-5 my-5 h-fit">
-                Manage Sponsors
+               <?php require 'adminDashboardPages/manageSponsors.php'?>
            </div>
          </section>
          <!-- Logout Conformation window -->
