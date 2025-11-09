@@ -5,11 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Home - University Envent Portal</title>
         <!-- TailwindCSS CDN & Customizations -->
-        <?Php require  __DIR__ . '/include/head.php'?>
+         <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
     </head>
     <body class="bg-background">
         <!-- Navbar -->
-        <?Php require  __DIR__ . '/include/header.php'?>
+        <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . '/include/header.php'?>
 
         <main>
             <div class="md:mx-[80px] mx-[20px]">
@@ -135,7 +135,7 @@
         </main>
 
         <!-- Footer -->
-        <?Php require  __DIR__ . '/include/footer.php'?>
+        <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . '/include/footer.php'?>
         
         <script src="script.js"></script>
         <!-- flowbite -->

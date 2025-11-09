@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Page Not Found</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?Php require  __DIR__ . '/include/head.php'?>  
+    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>  
 </head>
 <body class="bg-background">
     <div class="container px-[20px] md:px-[80px] mx-auto flex flex-col justify-center h-screen">
@@ -32,7 +32,7 @@
     
     <!-- Footer -->
     <div class="fixed bottom-0 w-full">
-        <?Php require  __DIR__ . '/include/footer.php'?>
+        <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'?>
     </div>
 
     <!-- Javascript -->

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Privacy Policy – University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php require __DIR__ . '/include/head.php' ?>  
+    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php' ?>  
   </head>
   <body class="leading-relaxed bg-neutral-50 text-neutral-800">
     <div class="max-w-4xl px-6 py-12 mx-auto">
@@ -77,7 +77,7 @@
 
     <!-- Footer -->
     <div class="w-full">
-      <?php require __DIR__ . '/include/footer.php' ?>
+      <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/'. 'include/footer.php' ?>
     </div>
   </body>
 </html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Terms & Conditions – University Event Portal</title>
      <!-- TailwindCSS CDN & Customizations -->
-    <?Php require  __DIR__ . '/include/head.php'?>  
+    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>  
   </head>
   <body class="leading-relaxed bg-neutral-50 text-neutral-800">
     <div class="max-w-4xl px-6 py-12 mx-auto">
@@ -70,7 +70,7 @@
     </div>
     <!-- Footer -->
     <div class="w-full">
-      <?Php require  __DIR__ . '/include/footer.php'?>
+      <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'?>
     </div>
   </body>
 </html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?Php require  __DIR__ . '/include/head.php'?>  
+    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>  
 </head>
 <body>
     <main class="flex h-screen columns-2">
@@ -16,21 +16,22 @@
             </div>
             <h4 class="py-5 text-xl font-semibold text-center text-primary">Admin Dashboard</h4>
             
+            <!-- PC Navigation -->
             <div class="flex flex-col items-center justify-center w-full gap-5">
                 
-                <Button class="flex items-center justify-center gap-3 px-3 h-[45px] font-semibold border-2 rounded-full border-border text-secondary cursor-pointer hover:border-secondary" onclick="adminDashboardViewChanger(0);" id="adminBtn0"><img src="./assets/icons/create.png" alt="create.png" id="adminBtnIcon0">Create</Button>
+                <Button class="flex items-center justify-center gap-3 px-3 h-[45px] font-semibold border-2 rounded-full border-border text-secondary cursor-pointer hover:border-secondary text-[11px]" onclick="adminDashboardViewChanger(0);" id="adminBtn0"><img src="./assets/icons/create.png" alt="create.png" id="adminBtnIcon0">Create</Button>
                 
-                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-primary text-primary cursor-pointer w-full" onclick="adminDashboardViewChanger(1);" id="adminBtn1"><img src="./assets/icons/overview_active.png" alt="overview_active.png" id="adminBtnIcon1">Overview</Button>
+                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-primary text-primary cursor-pointer w-full text-[11px]" onclick="adminDashboardViewChanger(1);" id="adminBtn1"><img src="./assets/icons/overview_active.png" alt="overview_active.png" id="adminBtnIcon1">Overview</Button>
 
-                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="adminDashboardViewChanger(2);" id="adminBtn2"><img src="./assets/icons/mevents.png" alt="mevents.png" id="adminBtnIcon2">Manage Events</Button>
+                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="adminDashboardViewChanger(2);" id="adminBtn2"><img src="./assets/icons/mevents.png" alt="mevents.png" id="adminBtnIcon2">Manage Events</Button>
 
-                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="adminDashboardViewChanger(3);" id="adminBtn3"><img src="./assets/icons/gallery.png" alt="gallery.png" id="adminBtnIcon3">Manage Gallery</Button>
+                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="adminDashboardViewChanger(3);" id="adminBtn3"><img src="./assets/icons/gallery.png" alt="gallery.png" id="adminBtnIcon3">Manage Gallery</Button>
 
-                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="adminDashboardViewChanger(4);" id="adminBtn4"><img src="./assets/icons/feedbacks.png" alt="feedbacks.png" id="adminBtnIcon4">Manage Feedbacks</Button>
+                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="adminDashboardViewChanger(4);" id="adminBtn4"><img src="./assets/icons/feedbacks.png" alt="feedbacks.png" id="adminBtnIcon4">Manage Feedbacks</Button>
 
-                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="adminDashboardViewChanger(5);" id="adminBtn5"><img src="./assets/icons/sponsors.png" alt="sponsors.png" id="adminBtnIcon5">Manage Sponsors</Button>
+                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="adminDashboardViewChanger(5);" id="adminBtn5"><img src="./assets/icons/sponsors.png" alt="sponsors.png" id="adminBtnIcon5">Manage Sponsors</Button>
 
-                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full" onclick="logout()"><img src="./assets/icons/logout.png" alt="logout.png">Logout</Button>
+                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full text-[11px]" onclick="logout()"><img src="./assets/icons/logout.png" alt="logout.png">Logout</Button>
             </div>
         </aside> 
         <!-- Content -->
@@ -38,7 +39,7 @@
             <!-- Admin NavBar -->
            <div class="flex justify-between px-10 border shadow-md bg-section-bg border-border h-[60px] rounded items-center">
                 <!-- Breadcrumb -->
-                <div class="hidden font-semibold md:block"><a href="./index.php">Home</a> / <a href="./adminDashboard.php">Admin Dashboard</a> / <a href="#" class="text-primary" id="adminCurrentPage">Overview</a></div>
+                <div class="hidden font-semibold md:block text-[11px]"><a href="./index.php">Home</a> / <a href="./adminDashboard.php">Admin Dashboard</a> / <a href="#" class="text-primary" id="adminCurrentPage">Overview</a></div>
                 <!-- Hambergur menu  -->
                 <div class="block md:hidden">
                     <div class='cursor-pointer' onclick="toggleMobileMenu();">
@@ -47,6 +48,8 @@
                 </div>
                 <div class="absolute w-[95%] px-10 duration-300 ease-in-out shadow-2xl h-full bg-section-bg z-50 md:hidden -left-full mt-[40px] rounded" id="offCanvasMobile">
                     <div class="flex items-start justify-center py-10">
+
+                        <!-- Mobile Navigation -->
                         <div class="flex flex-col items-center justify-center w-full gap-5">
                 
                             <Button class="flex items-center justify-center gap-3 px-3 h-[45px] font-semibold border-2 rounded-full border-border text-secondary cursor-pointer hover:border-secondary" onclick="adminDashboardViewChanger(0);" id="adminBtn0"><img src="./assets/icons/create.png" alt="create.png" id="adminBtnIcon0">Create</Button>
@@ -66,38 +69,50 @@
                     </div>
                 </div>
                 </div>
-                <!-- Options -->
+                <!-- Navigation Options -->
                 <div class="flex items-center justify-between gap-3">
-                    <div class="cursor-pointer"><img src="./assets/icons/notification.png" alt="notification.png" class="p-2 bg-gray-100 rounded-full"></div>
-                    <div class="cursor-pointer"><img src="./assets/icons/settings.png" alt="settings.png" class="p-2 bg-gray-100 rounded-full"></div>
-                    <div><a href="#"><img src="./assets/icons/profile_icon.png" alt="profile_icon.png"></a></div>
+                    <div class="cursor-pointer" onclick="openNotificationPanel();"><img src="./assets/icons/notification.png" alt="notification.png" class="p-2 bg-gray-100 rounded-full">
+
+                    <!-- Notification pannel -->
+                     <div class="absolute right-5 w-[350px] min-h-[350px] mt-5 overflow-hidden bg-white/10 backdrop-blur-3xl divide-y divide-secondary/25 rounded shadow-lg dropdown-open !hidden" id="notificationCenter">
+                        <div>
+                            <small class="flex items-center w-full gap-3 px-6 py-3 my-1 font-medium">Notification Center</small>
+                        </div>
+                        <div id="notificationSpace" class="overflow-y-auto max-h-[270px]">
+                            <!-- All notifications load on here -->
+                        </div>
+                    </div>
+                    
+                </div>
+                    <div class="cursor-pointer" onclick="window.location = 'settings.php'"><img src="./assets/icons/settings.png" alt="settings.png" class="p-2 bg-gray-100 rounded-full"></div>
+                    <div><a href="profile.php"><img src="./assets/icons/profile_icon.png" alt="profile_icon.png"></a></div>
                 </div>
            </div>
 
             <!-- Admin Dashboard Create Event -->
            <div id="adminDashboardCreateEvent" class="hidden w-full px-10 py-5 my-5 h-fit">
-                <?php require 'adminDashboardPages/createEvent.php'?>
+                <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'adminDashboardPages/createEvent.php'?>
            </div>
             
            <!-- Admin Dashboard Overview -->
            <div id="adminDashboardOverview" class="w-full px-10 py-5 my-5 h-fit ">
-                <?php require 'adminDashboardPages/overview.php'?>
+                <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'adminDashboardPages/overview.php'?>
            </div>
            <!-- Admin Dashboard Manage Events -->
            <div id="adminDashboardManageEvents" class="hidden w-full px-10 py-5 my-5 h-fit">
-                <?php require 'adminDashboardPages/manageEvents.php'?>
+                <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'adminDashboardPages/manageEvents.php'?>
            </div>
            <!-- Admin Dashboard Manage Gallery -->
            <div id="adminDashboardManageGallery" class="hidden w-full px-10 py-5 my-5 h-fit">
-                <?php require 'adminDashboardPages/manageGallary.php'?>
+                <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'adminDashboardPages/manageGallary.php'?>
            </div>
            <!-- Admin Dashboard Manage Feedbacks -->
            <div id="adminDashboardManageFeedbacks" class="hidden w-full px-10 py-5 my-5 h-fit">
-                <?php require 'adminDashboardPages/manageFeedbacks.php'?>
+                <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'adminDashboardPages/manageFeedbacks.php'?>
            </div>
            <!-- Admin Dashboard Manage Sponsors -->
            <div id="adminDashboardManageSponsors" class="hidden w-full px-10 py-5 my-5 h-fit">
-               <?php require 'adminDashboardPages/manageSponsors.php'?>
+               <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'adminDashboardPages/manageSponsors.php'?>
            </div>
          </section>
          <!-- Logout Conformation window -->
@@ -114,7 +129,7 @@
                 </div>
          </div>
     </main>
-    <?Php require  __DIR__ . '/include/footer.php'?>
+    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'?>
     <script src="script.js"></script>
 </body>
 </html>

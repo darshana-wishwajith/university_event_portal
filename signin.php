@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In - University Event Portal</title>
   <!-- TailwindCSS CDN & Customizations -->
-  <?Php require  __DIR__ . '/include/head.php'?>
+  <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>
 </head>
 <body>
   <div class="container mx-auto">
@@ -70,7 +70,7 @@
             
             <!-- Fogot Password -->
             <div>
-              <a href="./forgot_paasword.php" class="font-semibold underline text-primary">Forgot Password ?</a>
+              <a href="./forgotPaasword.php" class="font-semibold underline text-primary">Forgot Password ?</a>
             </div>
           </div>
 
