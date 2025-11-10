@@ -147,8 +147,8 @@
     <div class="mt-5">
         <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . '/include/footer.php'?>
     </div>
-    <script src="script.js"></script>
-    <script src="api/logout.js"></script>
+    <script src="/university_event_portal/script.js"></script>
+    <script src="/university_event_portal/api/logout.js"></script>
 
     <?php
         } else {

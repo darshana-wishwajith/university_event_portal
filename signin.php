@@ -61,14 +61,14 @@
           <!-- Email Address -->
           <div class="flex flex-col pt-3">
             <label for="loginEmail" class="pb-2 font-semibold">Email Address</label>
-            <input type="text" placeholder="user@rjt.ac.lk" class="text-input" required id="loginEmail">
+            <input type="text" placeholder="user@rjt.ac.lk" class="text-input" required id="loginEmail" value="<?php echo isset($_COOKIE['un']) ? $_COOKIE['un'] : "" ?>">
             <!-- Email Error Message -->
             <p class="hidden font-semibold text-red-500" id="emailErrorMsg">Error</p>
           </div>
           <!-- Password -->
           <div class="flex flex-col pt-3">
             <label for="loginPassword" class="pb-2 font-semibold">Password</label>
-            <input type="password" placeholder="********" class="text-input" required id="loginPassword">
+            <input type="password" placeholder="********" class="text-input" required id="loginPassword" value="<?php echo isset($_COOKIE['pw']) ? $_COOKIE['pw'] : "" ?>">
             <!-- Password Error Message -->
             <p class="hidden font-semibold text-red-500" id="passwordErrorMsg">Error</p>
           </div>
@@ -89,7 +89,7 @@
           <!-- Common Error Msg -->
           <p class="hidden pb-3 font-semibold text-red-500" id="commonErrorMsg">Error</p>
 
-          <button class="primary-btn" type="submit" onclick="signIn()"><span>Sign In</span> <img src="./assets/icons/signin.png" alt="signin icon"></button>
+          <button class="primary-btn" type="submit" onclick="signIn()" id="signinBtn"><span>Sign In</span> <img src="./assets/icons/signin.png" alt="signin icon"></button>
 
           <p class="py-3 font-semibold">Don’t you have an account ? <a href="register.php" class=" underline text-[#F65A11]">Register</a></p>
 
