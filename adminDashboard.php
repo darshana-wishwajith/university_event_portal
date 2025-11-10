@@ -31,7 +31,7 @@
 
                 <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="adminDashboardViewChanger(5);" id="adminBtn5"><img src="./assets/icons/sponsors.png" alt="sponsors.png" id="adminBtnIcon5">Manage Sponsors</Button>
 
-                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full text-[11px]" onclick="logout()"><img src="./assets/icons/logout.png" alt="logout.png">Logout</Button>
+                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full text-[11px]" onclick="logoutRequest()"><img src="./assets/icons/logout.png" alt="logout.png">Logout</Button>
             </div>
         </aside> 
         <!-- Content -->
@@ -64,7 +64,7 @@
 
                             <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="adminDashboardViewChanger(5);" id="adminBtn5"><img src="./assets/icons/sponsors.png" alt="sponsors.png" id="adminBtnIcon5">Manage Sponsors</Button>
 
-                            <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full" onclick="logout()"><img src="./assets/icons/logout.png" alt="logout.png" >Logout</Button>
+                            <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full" onclick="logoutRequest()"><img src="./assets/icons/logout.png" alt="logout.png" >Logout</Button>
                         </div>
                     </div>
                 </div>
@@ -131,5 +131,6 @@
     </main>
     <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'?>
     <script src="script.js"></script>
+    <script src="api/logout.js"></script>
 </body>
 </html>

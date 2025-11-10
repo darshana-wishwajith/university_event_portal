@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - University Event Portal</title>
+    <!-- TailwindCSS CDN & Customizations -->
+    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php' ?>
+</head>
+
+<body>
+    <?php
+    session_start();
+    if (isset($_SESSION['logged_in_user'])) {
+        $user_role = $_SESSION['logged_in_user']['role_name'];
+        $user_role;
+        if ($user_role == 'staff member') {
+    ?>
+        <main class="flex h-screen columns-2">
+            <!-- Side pannel -->
+            <aside class="w-[25%] h-full bg-white px-5 shadow-lg-5 pt-5 hidden md:block">
+                <div class="flex items-center justify-center">
+                    <a href="./index.php"><img src="./assets/logo.png" alt="logo" class="w-35"></a>
+                </div>
+                <h4 class="py-5 text-xl font-semibold text-center text-primary">Staff Dashboard</h4>
+
+                <!-- PC Navigation -->
+                <div class="flex flex-col items-center justify-center w-full gap-5 py-5">
+
+                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-primary text-primary cursor-pointer w-full text-[11px]" onclick="studentDashboardViewChanger(0);" id="studentBtn0"><img src="./assets/icons/overview_active.png" alt="overview_active.png" id="studentBtnIcon0">Overview</Button>
+
+                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="studentDashboardViewChanger(1);" id="studentBtn1"><img src="./assets/icons/mevents.png" alt="mevents.png" id="studentBtnIcon1">My Events</Button>
+
+                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="studentDashboardViewChanger(2);" id="studentBtn2"><img src="./assets/icons/gallery.png" alt="gallery.png" id="studentBtnIcon2">My Meadia</Button>
+
+                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="studentDashboardViewChanger(3);" id="studentBtn3"><img src="./assets/icons/feedbacks.png" alt="feedbacks.png" id="studentBtnIcon3">My Feedbacks</Button>
+
+
+                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full text-[11px]" onclick="logoutRequest()"><img src="./assets/icons/logout.png" alt="logout.png">Logout</Button>
+                </div>
+            </aside>
+            <!-- Content -->
+            <section class="w-full md:w-[77%] bg-background p-5">
+                <!-- Staff NavBar -->
+                <div class="flex justify-between px-10 border shadow-md bg-section-bg border-border h-[60px] rounded items-center">
+                    <!-- Breadcrumb -->
+                    <div class="hidden font-semibold md:block text-[11px]"><a href="./index.php">Home</a> / <a href="./staffDashboard.php">Staff Dashboard</a> / <a href="#" class="text-primary" id="studentCurrentPage">Overview</a></div>
+                    <!-- Hambergur menu  -->
+                    <div class="block md:hidden">
+                        <div class='cursor-pointer' onclick="toggleMobileMenu();">
+                            <img src="./assets/icons/burger.png" alt="burger.png" id="burgerMenuIcon">
+                            <img src="./assets/icons/close.png" alt="close.png" class='hidden' id="closeIcon">
+                        </div>
+                        <div class="absolute w-[95%] px-10 duration-300 ease-in-out shadow-2xl h-full bg-section-bg z-50 md:hidden -left-full mt-[40px] rounded" id="offCanvasMobile">
+                            <div class="flex items-start justify-center py-10">
+
+                                <!-- Mobile Naviagtion -->
+                                <div class="flex flex-col items-center justify-center w-full gap-5">
+
+                                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-primary text-primary cursor-pointer w-full" onclick="studentDashboardViewChanger(0);" id="studentBtn0"><img src="./assets/icons/overview_active.png" alt="overview_active.png" id="studentBtnIcon0">Overview</Button>
+
+                                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="studentDashboardViewChanger(1);" id="studentBtn1"><img src="./assets/icons/mevents.png" alt="mevents.png" id="studentBtnIcon1">My Events</Button>
+
+                                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="studentDashboardViewChanger(2);" id="studentBtn2"><img src="./assets/icons/gallery.png" alt="gallery.png" id="studentBtnIcon2">My Media</Button>
+
+                                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="studentDashboardViewChanger(3);" id="studentBtn3"><img src="./assets/icons/feedbacks.png" alt="feedbacks.png" id="studentBtnIcon3">My Feedbacks</Button>
+
+                                    <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full" onclick="logoutRequest()"><img src="./assets/icons/logout.png" alt="logout.png">Logout</Button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Navigation Options -->
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="cursor-pointer" onclick="openNotificationPanel();"><img src="./assets/icons/notification.png" alt="notification.png" class="relative p-2 bg-gray-100 rounded-full">
+
+                            <!-- Notification pannel -->
+                            <div class="absolute right-5 w-[350px] min-h-[350px] mt-5 overflow-hidden bg-white/10 backdrop-blur-3xl divide-y divide-secondary/25 rounded shadow-lg dropdown-open !hidden" id="notificationCenter">
+                                <div>
+                                    <small class="flex items-center w-full gap-3 px-6 py-3 my-1 font-medium">Notification Center</small>
+                                </div>
+                                <div id="notificationSpace" class="overflow-y-auto max-h-[270px]">
+                                    <!-- All notifications load on here -->
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="cursor-pointer" onclick="window.location='settings.php'"><img src="./assets/icons/settings.png" alt="settings.png" class="p-2 bg-gray-100 rounded-full"></div>
+                        <div><a href="profile.php"><img src="./assets/icons/profile_icon.png" alt="profile_icon.png"></a></div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Staff Dashboard Overview -->
+                <div id="studentDashboardOverview" class="w-full px-10 py-5 my-5 h-fit ">
+                    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'staffDashboardPages/overview.php' ?>
+                </div>
+                <!-- Staff Dashboard Manage Events -->
+                <div id="studentDashboardManageEvents" class="hidden w-full px-10 py-5 my-5 h-fit">
+                    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'staffDashboardPages/myEvents.php' ?>
+                </div>
+                <!-- Staff Dashboard Manage Gallery -->
+                <div id="studentDashboardManageGallery" class="hidden w-full px-10 py-5 my-5 h-fit">
+                    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'staffDashboardPages/myMedia.php' ?>
+                </div>
+                <!-- Staff Dashboard Manage Feedbacks -->
+                <div id="studentDashboardManageFeedbacks" class="hidden w-full px-10 py-5 my-5 h-fit">
+                    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'staffDashboardPages/myFeedbacks.php' ?>
+                </div>
+            </section>
+            <!-- Logout Conformation window -->
+            <div class="w-[550px] h-[250px] bg-white shadow-md rounded absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] z-50 items-center justify-center gap-5 p-5 hidden" id="logoutConformationWindow">
+                <div><img src="./assets/Illustrations/logout.png" alt="logout.png"></div>
+                <div class="flex flex-col items-start gap-5">
+                    <div class="flex gap-3"><img src="./assets/icons/caution.png" alt="caution.png">
+                        <h4 class="text-xl font-bold text-primary">Logout Conformation</h4>
+                    </div>
+                    <p>Are you sure you want to logout from
+                        the system ?</p>
+                    <div class="flex gap-5">
+                        <button class="font-semibold rounded bg-background h-[40px] px-10 cursor-pointer hover:opacity-50 duration-100 transition-all ease-in-out" id="cancelBtnLogout" onclick="logoutInput(0);">Cancel</button>
+                        <button class="font-semibold rounded bg-primary h-[40px] px-10 text-white hover:opacity-50 duration-100 transition-all ease-in-out cursor-pointer" id="confirmBtnLogout" onclick="logoutInput(1);">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php' ?>
+        <script src="script.js"></script>
+        <script src="api/logout.js"></script>
+
+        <?php
+        } else {
+        ?>
+            <div class="flex flex-col items-center justify-center w-screen h-screen">
+                <div class="px-20 py-10 mx-20 border border-red-500 rounded bg-red-200/10">
+                    <p class="text-red-500">Unauthorized Access! You're not a Staff Member.</p>
+                    <a class="underline underline-offset-4" href="<?php echo 'http://localhost/university_event_portal/signin.php' ?>"><small>Please Login to access the dashboard</small></a>
+                </div>
+                 <div class="fixed bottom-0 w-full">
+                <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php' ?>
+            </div>
+            </div>
+        <?php
+        }
+    } else {
+        ?>
+        <div class="flex flex-col items-center justify-center w-screen h-screen">
+            <div class="px-20 py-10 mx-20 border border-red-500 rounded bg-red-200/10">
+                <p class="text-red-500">Please Login to access the Dashboard.</p>
+                <a class="underline underline-offset-4" href="<?php echo 'http://localhost/university_event_portal/signin.php' ?>"><small>Login here!</small></a>
+            </div>
+            <div class="fixed bottom-0 w-full">
+                <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php' ?>
+            </div>
+        </div>
+    <?php
+    }
+    ?>
+
+</body>
+
+</html>

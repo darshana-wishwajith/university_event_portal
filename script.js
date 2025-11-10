@@ -21,27 +21,6 @@ function toggleMobileMenu(){
     offCanvasMobile.classList.toggle("left-0");
 }
 
-
-const logoutConformationWindow = document.getElementById("logoutConformationWindow");
-function logout(){
-    console.log("Logging out...");
-   logoutConformationWindow.classList.toggle("hidden");
-   logoutConformationWindow.classList.toggle("flex");
-}
-
-function logoutInput(input){
-    if(input == '1'){
-        window.location = "./index.php";
-        logoutConformationWindow.classList.toggle("hidden");
-        logoutConformationWindow.classList.toggle("flex");
-    }
-    else{
-        logoutConformationWindow.classList.toggle("hidden");
-        logoutConformationWindow.classList.toggle("flex");
-    }
-}
-
-
 function adminDashboardViewChanger(view){
     const adminDashboardCreateEvent = document.getElementById("adminDashboardCreateEvent");
     const adminDashboardOverview = document.getElementById("adminDashboardOverview");
@@ -272,3 +251,22 @@ const notificationCenter = document.getElementById("notificationCenter");
 document.addEventListener('click', () => {
     notificationCenter.classList.add("!hidden");
 });
+
+
+function gotoDashboard(userRole){
+    if(userRole == 'super admin'){
+        window.location = "superAdminDashboard.php";
+    }
+    else if(userRole == 'admin'){
+        window.location = "adminDashboard.php";
+    }
+    else if(userRole == 'internal student' || userRole == 'external user'){
+        window.location = "studentDashboard.php";
+    }
+    else if(userRole == 'sponsor'){
+        window.location = "sponsorDashboard.php";
+    }
+    else if(userRole == 'staff member'){
+        window.location = "staffDashboard.php";
+    }   
+}

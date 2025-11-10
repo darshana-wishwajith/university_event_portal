@@ -4,21 +4,29 @@ function signIn(){
     let userRole;
 
     let studnet = document.getElementById("userRoleStudent").checked;
+    let externalUser = document.getElementById("userRoleExUser").checked;
     let admin = document.getElementById("userRoleAdmin").checked;
+    let superAdmin = document.getElementById("userRoleSuperAdmin").checked;
     let sponsor = document.getElementById("userRoleSponsor").checked;
-    let other = document.getElementById("userRoleOther").checked;
+    let staff = document.getElementById("userRolestaff").checked;
 
     if(studnet){
-        userRole = 'student';
+        userRole = 'internal student';
+    }
+    else if(externalUser){
+        userRole = 'external user';
     }
     else if(admin){
         userRole = 'admin';
     }
+    else if(superAdmin){
+        userRole = 'super admin';
+    }
     else if(sponsor){
         userRole = 'sponsor';
     }
-    else if(other){
-        userRole = 'other';
+    else if(staff){
+        userRole = 'staff member';
     }
 
     //Get email address and password from each text field
@@ -47,8 +55,20 @@ function signIn(){
             let passwordErrorMsg = document.getElementById("passwordErrorMsg");
             let commonErrorMsg = document.getElementById("commonErrorMsg");
 
-            if(response == 'studentDashboard'){
+            if(response == 'superAdminDashboard'){
+                window.location = "superAdminDashboard.php";
+            }
+            else if(response == 'adminDashboard'){
+                window.location = "adminDashboard.php";
+            }
+            else if(response == 'studentDashboard'){
                 window.location = "studentDashboard.php";
+            }
+            else if(response == 'sponsorDashboard'){
+                window.location = "sponsorDashboard.php";
+            }
+            else if(response == 'staffDashboard'){
+                window.location = "staffDashboard.php";
             }
             else{
                 let responseJSON = JSON.parse(response);

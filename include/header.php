@@ -1,14 +1,32 @@
+<?php session_start(); ?>
+
 <!-- PC navbar -->
 <header class="hidden shadow-lg bg-section-bg md:block" id="navbar">
     <div class="flex items-center justify-between h-[80px] px-[100px]">
         <div>
             <a href="#"><img src="./assets/primary-logo.png" alt="logo"></a>
         </div>
-        <div class="w-[200px]">
-            <button class="container primary-btn" onclick="gotoLogin()">
-                <img src="./assets/icons/signin.png" alt="sign_in_icon"> Sign In
-            </button>
-        </div>
+        <?php
+        if (isset($_SESSION['logged_in_user'])) {
+            $user_role = $_SESSION['logged_in_user']['role_name'];
+            ?>
+                <div class="w-[200px]">
+                    <button class="container primary-btn" onclick="gotoDashboard('<?php echo $user_role; ?>')">
+                        <img src="./assets/icons/dashboard.png" alt="dashboard_icon"> Dashboard
+                    </button>
+                </div>
+            <?php
+        } else {
+        ?>
+            <div class="w-[200px]">
+                <button class="container primary-btn" onclick="gotoLogin()">
+                    <img src="./assets/icons/signin.png" alt="sign_in_icon"> Sign In
+                </button>
+            </div>
+
+        <?php
+        }
+        ?>
     </div>
 </header>
 
@@ -29,11 +47,32 @@
     <!-- <div id="OffCanvasCloseIcon" onclick="closeOffCanvasMobile();" class="flex items-center justify-end mt-10 cursor-pointer">
         <img src="./assets/icons/close.png" alt="close.png">
     </div> -->
-   <div class="flex items-start justify-center">
-         <div class="w-[200px] mt-10">
-            <button class="container primary-btn" onclick="gotoLogin()">
-                <img src="./assets/icons/signin.png" alt="sign_in_icon"> Sign In
-            </button>
-    </div>
-   </div>
+
+    <?php
+    if (isset($_SESSION['logged_in_user'])) {
+         $user_role = $_SESSION['logged_in_user']['role_name'];
+            ?>
+            <div class="flex items-start justify-center">
+                <div class="w-[200px] mt-10">
+                    <button class="container primary-btn" onclick="gotoDashboard('<?php echo $user_role; ?>')">
+                        <img src="./assets/icons/dashboard.png" alt="dashboard_icon"> Dashboard
+                    </button>
+                </div>
+            </div>
+            <?php
+    } else {
+    ?>
+        <div class="flex items-start justify-center">
+            <div class="w-[200px] mt-10">
+                <button class="container primary-btn" onclick="gotoLogin()">
+                    <img src="./assets/icons/signin.png" alt="sign_in_icon"> Sign In
+                </button>
+            </div>
+
+        </div>
+
+        <?php
+    }
+        ?>
+        </div>
 </div>

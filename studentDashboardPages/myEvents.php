@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - My Events</title>
+    <title>Staff Dashboard - My Events</title>
 </head>
 <body>
-    Student Dashboard - My Events
+    Staff Dashboard - My Events
 </body>
 </html>
