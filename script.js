@@ -270,3 +270,5 @@ function gotoDashboard(userRole){
         window.location = "staffDashboard.php";
     }   
 }
+
+

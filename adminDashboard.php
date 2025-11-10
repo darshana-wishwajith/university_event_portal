@@ -108,7 +108,7 @@
            </div>
            <!-- Admin Dashboard Manage Feedbacks -->
            <div id="adminDashboardManageFeedbacks" class="hidden w-full px-10 py-5 my-5 h-fit">
-                <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'adminDashboardPages/manageFeedbacks.php'?>
+                <?php require $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'adminDashboardPages/manageFeedbacks.php'?>
            </div>
            <!-- Admin Dashboard Manage Sponsors -->
            <div id="adminDashboardManageSponsors" class="hidden w-full px-10 py-5 my-5 h-fit">

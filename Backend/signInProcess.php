@@ -49,6 +49,16 @@
                     $_SESSION['logged_in_user'] = $user_result->fetch_assoc();
                     $user_role = $_SESSION['logged_in_user']['role_name'];
 
+                    // If user wants to be remembered
+                    if($rememberMe == 'true'){
+                        setcookie("un", $_SESSION['logged_in_user']['email'], time() + (86400 * 30), "/");
+                        setcookie("pw", $_SESSION['logged_in_user']['password'], time() + (86400 * 30), "/");
+                    }
+                    else{
+                        setcookie("un", '', time() - 3600, "/");
+                        setcookie("pw", '', time() - 3600, "/");
+                    }
+
                     if($user_role == 'super admin'){
                         echo("superAdminDashboard");
                     }
@@ -70,7 +80,7 @@
                     
                 }
                 else{
-                    $error['error_code'] = "CM";
+                    $error['error_code'] = "PW";
                     $error['error_msg'] = "Incorrect Password!";
                     $error_json = json_encode($error);
                     echo($error_json);

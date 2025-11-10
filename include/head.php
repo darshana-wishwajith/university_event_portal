@@ -64,4 +64,4 @@
   }
 </style>
 
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' .'database/DBConnection.php' ?>
+<?php    $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' .'database/DBConnection.php' ?>

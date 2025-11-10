@@ -5,14 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard - Overview</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- TailwindCSS CDN & Customizations -->
+  <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
 </head>
 
 <body>
   <main class="p-8">
     <div class="flex flex-col gap-y-11">
       <!-- header / hero -->
-      <div class="card p-4 flex items-center justify-between overflow-hidden rounded shadow-lg"
+      <div class="flex items-center justify-between p-4 overflow-hidden rounded shadow-lg card"
         style="background:linear-gradient(90deg,#ff8a00 0%, #ffd1a9 100%);">
         <div class="flex items-center gap-4">
           <div>
@@ -21,21 +22,21 @@
           </div>
         </div>
 
-        <div class="flex gap-4 items-center">
-          <div class="px-4 py-3 bg-white/80 rounded-lg">
+        <div class="flex items-center gap-4">
+          <div class="px-4 py-3 rounded-lg bg-white/80">
             <div class="text-xs text-gray-700">Registered Users</div>
             <div class="text-2xl font-bold">320</div>
             <div class="text-xs text-gray-600">120 Students • 67 Staff</div>
           </div>
 
-          <div class="px-4 py-3 bg-white/80 rounded-lg hidden md:block">
+          <div class="hidden px-4 py-3 rounded-lg bg-white/80 md:block">
             <div class="text-xs text-gray-700">Monthly Insights</div>
             <div class="text-xs text-gray-500">12 New Users • 05 Events</div>
             <div class="text-xs text-gray-500">65 Participants • 02 Sponsors</div>
 
           </div>
 
-          <div class="px-4 py-3 bg-white/80 rounded-lg hidden md:block">
+          <div class="hidden px-4 py-3 rounded-lg bg-white/80 md:block">
             <div class="text-xs text-gray-700">Annual Insights</div>
             <div class="text-xs text-gray-500">12 New Users • 05 Events</div>
             <div class="text-xs text-gray-500">65 Participants • 02 Sponsors</div>
@@ -44,60 +45,60 @@
       </div>
 
       <!-- stat cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div class="card p-6 text-center border rounded shadow-md">
-          <div class="tiny-badge inline-block mb-2">Upcoming Events</div>
-          <div class="text-6xl font-extrabold mt-2">06</div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div class="p-6 text-center border rounded shadow-md card">
+          <div class="inline-block mb-2 tiny-badge">Upcoming Events</div>
+          <div class="mt-2 text-6xl font-extrabold">06</div>
         </div>
 
-        <div class="card p-6 text-center border rounded shadow-md">
-          <div class="tiny-badge inline-block mb-2">Ongoing Events</div>
-          <div class="text-6xl font-extrabold mt-2">02</div>
+        <div class="p-6 text-center border rounded shadow-md card">
+          <div class="inline-block mb-2 tiny-badge">Ongoing Events</div>
+          <div class="mt-2 text-6xl font-extrabold">02</div>
         </div>
 
-        <div class="card p-6 text-center border rounded shadow-md">
-          <div class="tiny-badge inline-block mb-2">Past Events</div>
-          <div class="text-6xl font-extrabold mt-2">24</div>
+        <div class="p-6 text-center border rounded shadow-md card">
+          <div class="inline-block mb-2 tiny-badge">Past Events</div>
+          <div class="mt-2 text-6xl font-extrabold">24</div>
         </div>
       </div>
 
       <!-- lower cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 border rounded shadow-lg">
-        <div class="card p-6 col-span-2">
+      <div class="grid grid-cols-1 gap-6 border rounded shadow-lg lg:grid-cols-3">
+        <div class="col-span-2 p-6 card">
           <div class="flex gap-6">
             <div class="w-1/2">
               <h4 class="font-semibold">Event of the month</h4>
-              <div class="mt-3 bg-gray-50 rounded-lg p-3 shadow-md border">
+              <div class="p-3 mt-3 border rounded-lg shadow-md bg-gray-50">
                 <img src="./assets/Event_Images/event_img_placeholder.png" alt="event"
-                  class="rounded-md w-full h-36 object-cover">
+                  class="object-cover w-full rounded-md h-36">
                 <div class="mt-3 text-sm text-gray-600">Entertainment<br /><strong>Kadapatha - Film Reviewing
                     Event</strong>
                   <div class="text-xs text-orange-500">Faculty of Technology</div>
                 </div>
-                <button class="mt-3 py-2 px-4 bg-orange-500 text-white rounded-md">View More</button>
+                <button class="px-4 py-2 mt-3 text-white bg-orange-500 rounded-md">View More</button>
               </div>
             </div>
 
             <div class="w-1/2">
               <h4 class="font-semibold">Event of the year</h4>
-              <div class="mt-3 bg-gray-50 rounded-lg p-3 shadow-md border">
+              <div class="p-3 mt-3 border rounded-lg shadow-md bg-gray-50">
                 <img src="./assets/Event_Images/event_img_placeholder.png" alt="event"
-                  class="rounded-md w-full h-36 object-cover">
+                  class="object-cover w-full rounded-md h-36">
                 <div class="mt-3 text-sm text-gray-600">Entertainment<br /><strong>Kadapatha - Film Reviewing
                     Event</strong>
                   <div class="text-xs text-orange-500">Faculty of Technology</div>
                 </div>
-                <button class="mt-3 py-2 px-4 bg-orange-500 text-white rounded-md">View More</button>
+                <button class="px-4 py-2 mt-3 text-white bg-orange-500 rounded-md">View More</button>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="card p-6">
+        <div class="p-6 card">
           <h4 class="font-semibold text-orange-500">Top Sponsors</h4>
           <table class="w-full mt-4 text-sm">
             <thead>
-              <tr class="text-left text-xs text-gray-500">
+              <tr class="text-xs text-left text-gray-500">
                 <th class="w-12">#</th>
                 <th>Name</th>
                 <th class="text-right">Profile</th>
@@ -131,9 +132,11 @@
               </tr>
             </tbody>
           </table>
-          <div class="text-xs text-gray-400 mt-3">*This ranking based on the amount of fund raised by each sponsor</div>
+          <div class="mt-3 text-xs text-gray-400">*This ranking based on the amount of fund raised by each sponsor</div>
         </div>
       </div>
+      </div>
+  </main>
 
 </body>
 
