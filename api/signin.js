@@ -47,8 +47,8 @@ function signIn(){
             let passwordErrorMsg = document.getElementById("passwordErrorMsg");
             let commonErrorMsg = document.getElementById("commonErrorMsg");
 
-            if(response == 'Login Successful!'){
-                window.location = "studentDashboard.html";
+            if(response == 'studentDashboard'){
+                window.location = "studentDashboard.php";
             }
             else{
                 let responseJSON = JSON.parse(response);

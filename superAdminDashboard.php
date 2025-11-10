@@ -12,7 +12,7 @@
         <!-- Side pannel -->
         <aside class="w-[25%] h-full bg-white px-10 shadow-lg-5 pt-5 hidden md:block">
             <div class="flex items-center justify-center">
-                <a href="./index.php"><img src="./assets/logo.png" alt="logo" class="w-35"></a>
+            <a href="./index.php"><img src="./assets/logo.png" alt="logo" class="w-35"></a>
             </div>
             <h4 class="py-5 text-xl font-semibold text-center text-primary">Super Admin Dashboard</h4>
             

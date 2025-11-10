@@ -1,6 +1,6 @@
 <?php
     //Database connection
-    include_once '../Database/DBConnection.php';
+    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'Database/DBConnection.php';
 
     //get user login credentials from $_POST super grobal variable
     $userRole = $_POST['userRole'];
@@ -29,8 +29,6 @@
         echo($error_json);
     }
     else{
-        //check user role
-        if($userRole == 'student'){
 
             //find the extact user from the database
             $base_query = "SELECT * FROM `user` INNER JOIN `user_role` ON `user`.`user_role_id` = `user_role`.`role_id`";
@@ -41,7 +39,15 @@
                 $user_result = Database::search($base_query . " WHERE `email` = '".$loginEmail."' AND `password` = '".$loginPassword."'");
 
                 if(($user_result -> num_rows) == 1){
-                    echo("Login Successful!");
+
+                    session_start();
+                    $_SESSION['logged_in_user'] = $user_result->fetch_assoc();
+                    $user_role = $_SESSION['logged_in_user']['role_name'];
+
+                    if($user_role == 'internal student'){
+                        echo("studentDashboard");
+                    }
+                    
                 }
                 else{
                     $error['error_code'] = "CM";
@@ -56,15 +62,5 @@
                 $error_json = json_encode($error);
                 echo($error_json);
             }
-        }
-        else{
-            $error['error_code'] = "CM";
-            $error['error_msg'] = "Invalid user role selected!";
-            $error_json = json_encode($error);
-            echo($error_json);
-        }
     }
-
-
-
 ?>
