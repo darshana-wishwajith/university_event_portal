@@ -8,6 +8,13 @@
     <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>  
 </head>
 <body>
+    <?php
+    session_start();
+    if (isset($_SESSION['logged_in_user'])) {
+        $user_role = $_SESSION['logged_in_user']['role_name'];
+        $user_role;
+        if ($user_role == 'super admin') {
+    ?>
     <main class="flex h-screen columns-2">
         <!-- Side pannel -->
         <aside class="w-[25%] h-full bg-white px-10 shadow-lg-5 pt-5 hidden md:block">
@@ -33,7 +40,7 @@
 
                 <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full text-[11px]" onclick="superAdminDashboardViewChanger(6);" id="adminBtn6"><img src="./assets/icons/sponsors.png" alt="sponsors.png" id="adminBtnIcon6">Manage Sponsors</Button>
 
-                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full text-[11px]" onclick="logout()"><img src="./assets/icons/logout.png" alt="logout.png">Logout</Button>
+                <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full text-[11px]" onclick="logoutRequest()"><img src="./assets/icons/logout.png" alt="logout.png">Logout</Button>
             </div>
         </aside> 
         <!-- Content -->
@@ -67,7 +74,7 @@
 
                             <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-border text-secondary cursor-pointer hover:border-secondary w-full" onclick="superAdminDashboardViewChanger(6);" id="adminBtn6"><img src="./assets/icons/sponsors.png" alt="sponsors.png" id="adminBtnIcon6">Manage Sponsors</Button>
 
-                            <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full" onclick="logout()"><img src="./assets/icons/logout.png" alt="logout.png" >Logout</Button>
+                            <Button class="flex items-center justify-start gap-3 px-10 h-[45px] font-semibold border-2 rounded border-error text-error cursor-pointer w-full" onclick="logoutRequest()"><img src="./assets/icons/logout.png" alt="logout.png" >Logout</Button>
                         </div>
                     </div>
                 </div>
@@ -141,5 +148,36 @@
         <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . '/include/footer.php'?>
     </div>
     <script src="script.js"></script>
+    <script src="api/logout.js"></script>
+
+    <?php
+        } else {
+        ?>
+            <div class="flex flex-col items-center justify-center w-screen h-screen">
+                <div class="px-20 py-10 mx-20 border border-red-500 rounded bg-red-200/10">
+                    <p class="text-red-500">Unauthorized Access! You're not a Super Admin.</p>
+                    <a class="underline underline-offset-4" href="<?php echo 'http://localhost/university_event_portal/signin.php' ?>"><small>Please Login to access the dashboard</small></a>
+                </div>
+                 <div class="fixed bottom-0 w-full">
+                <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php' ?>
+            </div>
+            </div>
+        <?php
+        }
+    } else {
+        ?>
+        <div class="flex flex-col items-center justify-center w-screen h-screen">
+            <div class="px-20 py-10 mx-20 border border-red-500 rounded bg-red-200/10">
+                <p class="text-red-500">Please Login to access the Dashboard.</p>
+                <a class="underline underline-offset-4" href="<?php echo 'http://localhost/university_event_portal/signin.php' ?>"><small>Login here!</small></a>
+            </div>
+            <div class="fixed bottom-0 w-full">
+                <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php' ?>
+            </div>
+        </div>
+    <?php
+    }
+    ?>
+    
 </body>
 </html>

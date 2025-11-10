@@ -31,9 +31,14 @@
     else{
 
             //find the extact user from the database
-            $base_query = "SELECT * FROM `user` INNER JOIN `user_role` ON `user`.`user_role_id` = `user_role`.`role_id`";
-
-            $user_result = Database::search($base_query . " WHERE `email` = '".$loginEmail."' ");
+            if($userRole == 'admin' || $userRole == 'super admin'){
+                $base_query = "SELECT * FROM `admin` INNER JOIN `user_role` ON `admin`.`user_role_id` = `user_role`.`role_id`";
+            }
+            else{
+                $base_query = "SELECT * FROM `user` INNER JOIN `user_role` ON `user`.`user_role_id` = `user_role`.`role_id`";
+            }
+            
+            $user_result = Database::search($base_query . " WHERE `email` = '".$loginEmail."'  AND `role_name` = '".$userRole."'");
 
             if(($user_result -> num_rows) == 1){
                 $user_result = Database::search($base_query . " WHERE `email` = '".$loginEmail."' AND `password` = '".$loginPassword."'");
@@ -44,8 +49,23 @@
                     $_SESSION['logged_in_user'] = $user_result->fetch_assoc();
                     $user_role = $_SESSION['logged_in_user']['role_name'];
 
-                    if($user_role == 'internal student'){
+                    if($user_role == 'super admin'){
+                        echo("superAdminDashboard");
+                    }
+                    else if($user_role == 'admin'){
+                        echo("adminDashboard");
+                    }
+                    else if($user_role == 'internal student'){
                         echo("studentDashboard");
+                    }
+                    else if($user_role == 'external user'){
+                        echo("studentDashboard");
+                    }
+                    else if($user_role == 'sponsor'){
+                        echo("sponsorDashboard");
+                    }
+                    else if($user_role == 'staff member'){
+                        echo("staffDashboard");
                     }
                     
                 }
@@ -58,7 +78,7 @@
             }
             else{
                 $error['error_code'] = "CM";
-                $error['error_msg'] = "User not found! check your email";
+                $error['error_msg'] = "User not found! check your user type & email";
                 $error_json = json_encode($error);
                 echo($error_json);
             }
