@@ -130,15 +130,15 @@
 
             ?><div class="px-4 py-1 font-semibold rounded-full cursor-pointer text-primary bg-primary/25" id="cat0">All</div><?php
 
-                                                                                                                                        for ($i = 0; $i < $category_num; $i++) {
-                                                                                                                                            $category_data = $category_rs->fetch_assoc();
+                                                                                                                                for ($i = 0; $i < $category_num; $i++) {
+                                                                                                                                    $category_data = $category_rs->fetch_assoc();
 
-                                                                                                                                        ?>
+                                                                                                                                ?>
                 <div class="px-4 py-1 font-semibold bg-white rounded-full cursor-pointer text-primary bg-primary/25" id="cat<?php echo $category_data['category_id']; ?>"><?php
                                                                                                                                                                             echo $category_data['category_name']; ?>
                 </div>
             <?php
-                                                                                                                                        }
+                                                                                                                                }
             ?>
 
         </div>
@@ -151,37 +151,33 @@
             $event_num = $event_rs->num_rows;
             for ($i = 0; $i < $event_num; $i++) {
                 $event_data = $event_rs->fetch_assoc();
-                
-              ?>
+
+            ?>
                 <!-- Event Card -->
-            <div class="p-4 bg-white rounded-[10px] shadow-lg w-full h-fit flex flex-col gap-3">
-                <div>
-                    <img src="./assets/Event_Images/event_img_placeholder.png" class="w-full" alt="event-img">
+                <div class="p-4 bg-white rounded-[10px] shadow-lg w-full h-fit flex flex-col gap-3">
+                    <div>
+                        <img src="./assets/Event_Images/event_img_placeholder.png" class="w-full" alt="event-img">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-start gap-3">
+                            <small class="px-3 py-1 font-semibold rounded-full text-myLightBlue bg-myLightBlue/25"><?php echo ucfirst($event_data['event_participation_eligibilty_name']); ?></small>
+                            <small class="px-3 py-1 font-semibold rounded-full text-primary bg-primary/25"><?php echo ucfirst($event_data['event_happening_status_name']); ?></small>
+                            <small class="px-3 py-1 font-semibold rounded-full text-sucess-green bg-sucess-green/25"><?php echo ucfirst($event_data['event_payment_status_name']); ?></small>
+                        </div>
+                        <div class="pt-3">
+                            <small class="font-medium text-secondary"><?php echo $event_data['category_name']; ?></small>
+                        </div>
+                        <p class="pb-3 text-lg font-semibold"><?php echo $event_data['event_name']; ?></p>
+                        <div class="flex items-center justify-between py-3">
+                            <div class="flex items-center justify-center gap-3 text-sm font-medium"><img src="./assets/icons/calender.png" alt="calender.png"><?php echo $event_data['event_date']; ?></div>
+                            <div class="flex items-center justify-center gap-3 text-sm font-medium"><img src="./assets/icons/clock.png" alt="clock.png"><?php echo date('h:i A', strtotime($event_data['event_time'])); ?></div>
+                        </div>
+                        <div class="flex items-center justify-start gap-3 text-sm font-medium"><img src="./assets/icons/location.png" alt="location.png"><?php echo $event_data['event_venue']; ?></div>
+                    </div>
                 </div>
-                <div>
-                    <div class="flex items-center justify-start gap-3">
-                        <small class="px-3 py-1 font-semibold rounded-full text-myLightBlue bg-myLightBlue/25"><?php echo ucfirst($event_data ['event_participation_eligibilty_name']); ?></small>
-                        <small class="px-3 py-1 font-semibold rounded-full text-primary bg-primary/25"><?php echo ucfirst($event_data['event_happening_status_name']); ?></small>
-                        <small class="px-3 py-1 font-semibold rounded-full text-sucess-green bg-sucess-green/25"><?php echo ucfirst($event_data['event_payment_status_name']); ?></small>
-                    </div>
-                    <div class="pt-3">
-                        <small class="font-medium text-secondary"><?php echo $event_data['category_name'];?></small>
-                    </div>
-                    <p class="pb-3 text-lg font-semibold"><?php echo $event_data['event_name']; ?></p>
-                    <div class="flex items-center justify-between py-3">
-                        <div class="flex items-center justify-center gap-3 text-sm font-medium"><img src="./assets/icons/calender.png" alt="calender.png"><?php echo $event_data['event_date']; ?></div>
-                        <div class="flex items-center justify-center gap-3 text-sm font-medium"><img src="./assets/icons/clock.png" alt="clock.png"><?php echo date('h:i A', strtotime($event_data['event_time'])); ?></div>
-                    </div>
-                    <div class="flex items-center justify-start gap-3 text-sm font-medium"><img src="./assets/icons/location.png" alt="location.png"><?php echo $event_data['event_venue']; ?></div>
-                </div>
-            </div>
-              <?php
+            <?php
             }
             ?>
-            
-
-
-
         </div>
 
         <!-- Pagination -->
