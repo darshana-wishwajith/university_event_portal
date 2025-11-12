@@ -57,7 +57,7 @@
 
     <script>
         // Sample Data
-        const data = Array.from({ length: 8 }, (_, i) => ({
+        const data = Array.from({ length: 50 }, (_, i) => ({
             name: `Event ${i + 1}`,
             author: `User ${((i % 5) + 1)}`,
             shared: 'Department',
@@ -65,7 +65,7 @@
             status: ['Approved', 'Pending', 'Rejected'][i % 3]
         }));
 
-        const rowsPerPage = 9;
+        const rowsPerPage = 7;
         let currentPage = 1;
 
         function renderTable() {
