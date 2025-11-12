@@ -154,7 +154,7 @@
 
             ?>
                 <!-- Event Card -->
-                <div class="p-4 bg-white rounded-[10px] shadow-lg w-full h-fit flex flex-col gap-3">
+                <div class="cursor-pointer p-4 bg-white rounded-[10px] shadow-lg w-full h-fit flex flex-col gap-3" onclick="viewEventDetailsPage(<?php echo $event_data['event_id']; ?>);">
                     <div>
                         <img src="<?php echo $event_data['event_image_path']; ?>" class="w-full" alt="event-img">
                     </div>
@@ -183,7 +183,7 @@
         <!-- Pagination -->
         <div class="flex items-center justify-center gap-3 my-10 text-sm md:text-base">
             <div class="pageBtn">Prev</div>
-            <div class="pageBtnActive">1</div>
+            <div class="pageBtnActive" onclick="eventLoader();">1</div>
             <div class="pageBtn">2</div>
             <div class="pageBtn">3</div>
             <div class="pageBtn">Next</div>

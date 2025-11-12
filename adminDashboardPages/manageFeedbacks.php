@@ -4,8 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Manage Feedbacks</title>
-    <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
 </head>
 <body class="bg-[#f7f6f3] font-sans">
     <div class="max-w-4xl mx-auto mt-4 mb-6">

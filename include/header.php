@@ -4,7 +4,7 @@
 <header class="hidden shadow-lg bg-section-bg md:block" id="navbar">
     <div class="flex items-center justify-between h-[80px] px-[100px]">
         <div>
-            <a href="#"><img src="./assets/primary-logo.png" alt="logo"></a>
+            <a href="index.php"><img src="./assets/primary-logo.png" alt="logo"></a>
         </div>
         <?php
         if (isset($_SESSION['logged_in_user'])) {

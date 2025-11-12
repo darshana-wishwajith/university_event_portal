@@ -10,6 +10,7 @@
 <body>
     <?php
     session_start();
+    
     if (isset($_SESSION['logged_in_user'])) {
         $user_role = $_SESSION['logged_in_user']['role_name'];
         $user_role;

@@ -298,3 +298,28 @@ function searchEvent(){
     const eventSearchBar = document.getElementById("eventSearchBar").value;
     alert(eventSearchBar);
 }
+
+function eventLoader(page){
+    // Handle the event when a specific page is loaded
+    console.log("Event loaded for page:", page);    
+}
+
+function viewEventDetailsPage(eventID){
+    const request = new XMLHttpRequest();
+    request.onreadystatechange = function() {
+        if (this.readyState === 4 && this.status === 200) {
+            console.log("Event Details fetched for event ID:", eventID);
+            window.location = "eventReview.php?eventId=" + eventID;
+        }   
+    };
+    request.open("GET", "eventReview.php?eventId=" + eventID, true);
+    request.send();
+}
+
+function viewEventPayment(eventId){
+    window.location = "paidEventPage.php?eventId=" + eventId;
+}
+
+function downloadTicket(){
+    alert("Ticket downloaded successfully!");
+}
