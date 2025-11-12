@@ -156,7 +156,7 @@
                 <!-- Event Card -->
                 <div class="p-4 bg-white rounded-[10px] shadow-lg w-full h-fit flex flex-col gap-3">
                     <div>
-                        <img src="./assets/Event_Images/event_img_placeholder.png" class="w-full" alt="event-img">
+                        <img src="<?php echo $event_data['event_image_path']; ?>" class="w-full" alt="event-img">
                     </div>
                     <div>
                         <div class="flex items-center justify-start gap-3">
