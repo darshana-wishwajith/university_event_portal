@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Admin Dashboard - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>  
+    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>
 </head>
 <body>
     <?php
@@ -147,8 +147,8 @@
     <div class="mt-5">
         <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . '/include/footer.php'?>
     </div>
-    <script src="/university_event_portal/script.js"></script>
-    <script src="/university_event_portal/api/logout.js"></script>
+    <script src="script.js"></script>
+    <script src="logout.js"></script>
 
     <?php
         } else {
