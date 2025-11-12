@@ -23,9 +23,11 @@
                     </div>
 
                     <div class="py-5">
-                        <label for="forgotPWEmail" class="font-semibold pb-[10px]">Email Address</label>
+                        <label for="forgotPWEmail" class="font-semibold pb-[10px]" >Email Address</label>
                         <br>
                         <input type="email" id="forgotPWEmail" required class="text-input" placeholder="example@gmail.com">
+                        <!-- Email Error Message -->
+                        <p class="hidden font-semibold text-red-500" id="fpEmailErrorMsg">Error</p>
                     </div>
                     
                     <div>
@@ -42,6 +44,6 @@
             </div>
         </div>
     </div>
-    <script src="script.js"></script>
+    <script src="api/sendOTP.js" type="module"></script>
 </body>
 </html>
