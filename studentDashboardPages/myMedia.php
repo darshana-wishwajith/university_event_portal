@@ -55,7 +55,7 @@
                     <div class="mb-2 text-base font-semibold text-red-600"><span id="likes1">10</span> LIKES</div>
                     <button onclick="like('likes1')"
                         class="flex items-center gap-2 px-4 py-2 font-medium text-blue-800 border border-gray-300 rounded hover:bg-blue-50">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             class="w-5 h-5">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M14 9l-3-3m1 6V4m-8 16a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12z" />
@@ -123,9 +123,11 @@
     <!-- JS for Likes -->
     <script>
         function like(id) {
+            
             let el = document.getElementById(id);
             let likes = parseInt(el.textContent.replace(/[^\d]/g, ""));
             el.textContent = (likes + 1);
+
         }
     </script>
 </body>
