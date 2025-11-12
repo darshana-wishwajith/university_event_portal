@@ -320,6 +320,10 @@ function viewEventPayment(eventId){
     window.location = "paidEventPage.php?eventId=" + eventId;
 }
 
-function downloadTicket(){
-    alert("Ticket downloaded successfully!");
+function downloadTicket(eventId){
+    window.location = "ticketReview.php?eventId=" + eventId;
+}
+
+function downloadTKT(){
+    alert("Ticket Downloaded Successfully!");
 }

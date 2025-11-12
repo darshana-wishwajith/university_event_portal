@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <title>Manage Participants</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         // Custom Tailwind configuration to handle custom colors and the `active` state for page buttons
         tailwind.config = {
@@ -99,7 +98,7 @@
             </svg>
             Filter
         </button>
-        <div class="search-bar flex-1 flex justify-center items-center gap-2">
+        <div class="flex items-center justify-center flex-1 gap-2 search-bar">
             <input
                 class="search-input w-[380px] h-[3em] rounded-md border border-orange-400 text-[0.8rem] pl-[18px] bg-white outline-none mr-[0.3em] text-primary-dark"
                 type="text" placeholder="Find Users...." />
@@ -115,11 +114,11 @@
         <table class="w-full border-separate border-spacing-0 [&>tbody>tr]:my-5">
             <thead>
                 <tr class="bg-header-bg text-[0.8rem]">
-                    <th class="text-left font-bold p-4 pl-5">Name</th>
-                    <th class="text-left font-bold p-4 pl-5">Email</th>
-                    <th class="text-left font-bold p-4 pl-5">Type</th>
-                    <th class="text-left font-bold p-4 pl-5">Status</th>
-                    <th class="text-left font-bold p-4 pl-5">Action</th>
+                    <th class="p-4 pl-5 font-bold text-left">Name</th>
+                    <th class="p-4 pl-5 font-bold text-left">Email</th>
+                    <th class="p-4 pl-5 font-bold text-left">Type</th>
+                    <th class="p-4 pl-5 font-bold text-left">Status</th>
+                    <th class="p-4 pl-5 font-bold text-left">Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -291,7 +290,7 @@
             class="modal-content bg-white rounded-2xl w-[350px] h-[350px] max-w-[90vw] p-6 shadow-modal relative text-base">
             <span class="close-btn absolute top-3.5 right-5 text-2xl text-gray-500 cursor-pointer"
                 id="closeModal">&times;</span>
-            <div class="profile-header flex items-center gap-4 mb-4">
+            <div class="flex items-center gap-4 mb-4 profile-header">
                 <div class="profile-img w-[58px] h-[58px] rounded-full bg-[#fcf0e4] flex items-center justify-center">
                     <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
                         <circle cx="24" cy="24" r="24" fill="#f58220" />
@@ -300,13 +299,13 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="profile-name font-bold text-lg">User Name</div>
+                    <div class="text-lg font-bold profile-name">User Name</div>
                     <div class="profile-email text-sm text-gray-500 my-[2px]">user1@gmail.com</div>
                     <button
                         class="activate-btn bg-green-light text-[#16b818] border-none rounded-lg font-semibold text-[0.85rem] py-[2px] px-3 mt-1 outline-none">Activate</button>
                 </div>
             </div>
-            <div class="profile-info flex justify-between mb-4">
+            <div class="flex justify-between mb-4 profile-info">
                 <div class="text-center">
                     <div class="label text-gray-600 text-[0.82rem] mb-[2px]">First Seen</div>
                     <div class="value font-semibold text-[0.92rem]">2025.06.16</div>
@@ -320,7 +319,7 @@
                     <div class="value font-semibold text-[0.92rem]">Internal</div>
                 </div>
             </div>
-            <div class="edit-fields mt-3 text-base flex flex-col gap-1">
+            <div class="flex flex-col gap-1 mt-3 text-base edit-fields">
                 <label class="flex items-center gap-2 text-[#4e4e4e]">Name
                     <input type="text" value="User"
                         class="border border-gray-300 bg-[#fbfbfb] rounded-md p-1 px-2 text-sm ml-1 w-[120px] mr-[5px]">
@@ -328,7 +327,7 @@
                         class="border border-gray-300 bg-[#fbfbfb] rounded-md p-1 px-2 text-sm ml-1 w-[120px] mr-[5px]">
                 </label>
             </div>
-            <div class="edit-fields mt-3 text-base flex flex-col gap-1">
+            <div class="flex flex-col gap-1 mt-3 text-base edit-fields">
                 <label class="flex items-center gap-2 text-[#4e4e4e]">Department
                     <input type="text" value="Technology"
                         class="border border-gray-300 bg-[#fbfbfb] rounded-md p-1 px-2 text-sm ml-1 w-[120px]">
