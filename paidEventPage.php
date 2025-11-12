@@ -94,7 +94,7 @@
                         onclick="window.location.href='index.php'">Cancel</button>
                     <button
                         class="px-6 py-2 font-bold text-white transition bg-green-500 rounded-lg btn-pay text-12px hover:bg-green-600"
-                        id="payNowBtn" onclick="downloadTicket();">Pay Now</button>
+                        id="payNowBtn" onclick="downloadTicket(<?php echo $_SESSION['event_details']['event_id']; ?>);">Pay Now</button>
                 </div>
             </div>
         </div>

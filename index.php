@@ -156,7 +156,7 @@
                 <!-- Event Card -->
                 <div class="cursor-pointer p-4 bg-white rounded-[10px] shadow-lg w-full h-fit flex flex-col gap-3" onclick="viewEventDetailsPage(<?php echo $event_data['event_id']; ?>);">
                     <div>
-                        <img src="<?php echo $event_data['event_image_path']; ?>" class="w-full" alt="event-img">
+                        <img class="w-full rounded" src="<?php echo $event_data['event_image_path']; ?>" class="w-full" alt="event-img">
                     </div>
                     <div>
                         <div class="flex items-center justify-start gap-3">

@@ -37,5 +37,6 @@
 
     <!-- Javascript -->
     <script src="./api/404.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
