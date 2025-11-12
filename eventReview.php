@@ -3,14 +3,15 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Kadapatha - A Film Reviewing Event</title>
+    <title>Event Details</title>
     <!-- TailwindCSS CDN & Customizations -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
 </head>
 
 <body class="p-0 m-0 font-sans bg-gray-900">
     <?php
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
+        
+        include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
     ?>
 
     <main class="max-w-full p-10 mx-auto mt-0 bg-white shadow-2xl">
@@ -18,6 +19,9 @@
         $event_rs = Database::search("SELECT * FROM `event` INNER JOIN `event_categories` ON event.category_id = event_categories.category_id INNER JOIN `event_happening_status` ON event.event_happening_status = event_happening_status.event_happening_status_id INNER JOIN `event_participation_eligibilty` ON event.event_participation_eligibilty = event_participation_eligibilty.event_participation_eligibilty_id INNER JOIN `event_payment_status` ON event.event_payment_status = event_payment_status.event_payment_status_id INNER JOIN `event_image` ON event.event_image_id = event_image.event_image_id WHERE `event`.`event_id`='" . $_GET['eventId'] . "' ORDER BY `event_date` DESC");
 
         $event_data = $event_rs->fetch_assoc();
+        $_SESSION['event_details'] = $event_data;
+        // setcookie("eventData", json_encode($event_data), time() + (86400), "/");
+        
         ?>
         <!-- Top Info Section -->
         <div class="flex flex-row gap-10 mb-10">
@@ -77,7 +81,7 @@
                 </div>
                 <div class="flex gap-4 mt-4">
                     <button class="px-6 py-2 font-semibold text-white bg-green-500 rounded-lg hover:bg-green-600"
-                        id="payRegisterBtn">Pay For Register</button>
+                        id="payRegisterBtn" onclick="viewEventPayment(<?php echo $event_data['event_id']; ?>);">Pay For Register</button>
                     <button class="px-6 py-2 font-semibold text-gray-400 bg-gray-200 rounded-lg cursor-not-allowed"
                         disabled id="downloadTicketBtn">Download Ticket</button>
                 </div>
@@ -219,9 +223,7 @@
 
 
     <script>
-        document.getElementById('payRegisterBtn').onclick = function() {
-            alert('Registration payment functionality coming soon!');
-        };
+    
         document.getElementById('downloadTicketBtn').onclick = function() {
             alert('Ticket download will be available once registration is complete.');
         };
@@ -238,6 +240,7 @@
     <?php
     include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php';
     ?>
+    <script src="script.js"></script>
 </body>
 
 </html>
