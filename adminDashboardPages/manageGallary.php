@@ -80,9 +80,7 @@
             <div class="bg-gray-300 rounded-lg h-72"></div>
             <div class="bg-gray-300 rounded-lg h-72"></div>
             <div class="bg-gray-300 rounded-lg h-72"></div>
-            <div class="bg-gray-300 rounded-lg h-72"></div>
-            <div class="bg-gray-300 rounded-lg h-72"></div>
-            <div class="bg-gray-300 rounded-lg h-72"></div>
+      
         </div>
 
         <!-- Ongoing Events -->
