@@ -315,3 +315,11 @@ function viewEventDetailsPage(eventID){
     request.open("GET", "eventReview.php?eventId=" + eventID, true);
     request.send();
 }
+
+function viewEventPayment(eventId){
+    window.location = "paidEventPage.php?eventId=" + eventId;
+}
+
+function downloadTicket(){
+    alert("Ticket downloaded successfully!");
+}
