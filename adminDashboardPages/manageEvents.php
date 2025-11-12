@@ -5,15 +5,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Manage Events Table</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- TailwindCSS CDN & Customizations -->
+    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
 </head>
 
-<body class="bg-[#fafafa] p-8 text-gray-700">
+<body class="bg-[#fafafa] text-gray-700">
 
     <div class="max-w-6xl mx-auto">
 
         <!-- Search & Filters -->
-        <div class="flex flex-wrap gap-4 mb-6 items-center">
+        <div class="flex flex-wrap items-center gap-4 mb-6">
             <input id="searchInput" type="text" placeholder="Search event name..."
                 class="px-4 py-2 border border-gray-700 rounded-lg w-64 focus:outline-none focus:ring-2 focus:ring-orange-400; focus:border-white" />
 
@@ -27,7 +28,7 @@
         </div>
 
         <!-- Table Header -->
-        <div class="grid grid-cols-6 bg-gray-200 rounded-t-lg px-6 py-3 text-sm font-semibold text-gray-700">
+        <div class="grid grid-cols-6 px-6 py-3 text-sm font-semibold text-gray-700 bg-gray-200 rounded-t-lg">
             <div>Event Name</div>
             <div>Author</div>
             <div>Shared with</div>
@@ -37,20 +38,20 @@
         </div>
 
         <!-- Table Rows Container -->
-        <div id="tableBody" class="space-y-3 mt-2"></div>
+        <div id="tableBody" class="mt-2 space-y-3"></div>
 
         <!-- Pagination -->
-        <div class="flex justify-center items-center gap-3 mt-6 text-sm" id="pagination"></div>
+        <div class="flex items-center justify-center gap-3 mt-6 text-sm" id="pagination"></div>
     </div>
 
     <!-- Event Details -->
-    <div id="modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center">
+    <div id="modal" class="fixed inset-0 items-center justify-center hidden bg-black/40">
         <div class="bg-white rounded-lg p-6 w-[420px] shadow-lg">
-            <h2 class="text-lg font-semibold mb-3">Event Details</h2>
+            <h2 class="mb-3 text-lg font-semibold">Event Details</h2>
             <p id="modalContent" class="text-sm text-gray-600"></p>
-            <div class="text-right mt-5">
+            <div class="mt-5 text-right">
                 <button onclick="closeModal()"
-                    class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">Close</button>
+                    class="px-4 py-2 text-white bg-orange-500 rounded-lg hover:bg-orange-600">Close</button>
             </div>
         </div>
     </div>
@@ -87,14 +88,14 @@
                 let statusColor = item.status === 'Approved' ? 'text-green-600' : item.status === 'Pending' ? 'text-yellow-600' : 'text-red-600';
 
                 tableBody.innerHTML += `
-      <div class="rounded-lg bg-white shadow-sm border border-gray-100 px-6 py-3 grid grid-cols-6 items-center text-sm hover:shadow-md transition">
+      <div class="grid items-center grid-cols-6 px-6 py-3 text-sm transition bg-white border border-gray-100 rounded-lg shadow-sm hover:shadow-md">
         <div>${item.name}</div>
         <div>${item.author}</div>
         <div>${item.shared}</div>
         <div>${item.date}</div>
         <div class="font-medium ${statusColor}">${item.status}</div>
         <div class="text-right">
-          <button onclick="openModal('${item.name}', '${item.status}')" class="px-4 py-1 border border-orange-500 text-orange-500 rounded-lg hover:bg-orange-500 hover:text-white transition">View</button>
+          <button onclick="openModal('${item.name}', '${item.status}')" class="px-4 py-1 text-orange-500 transition border border-orange-500 rounded-lg hover:bg-orange-500 hover:text-white">View</button>
         </div>
       </div>`;
             });
@@ -108,9 +109,9 @@
             pagination.innerHTML = '';
 
             if (currentPage > 1) {
-                pagination.innerHTML += `<button onclick="changePage(${currentPage - 1})" class="px-4 py-2 border border-orange-400 text-orange-500 rounded-lg">Prev</button>`;
+                pagination.innerHTML += `<button onclick="changePage(${currentPage - 1})" class="px-4 py-2 text-orange-500 border border-orange-400 rounded-lg">Prev</button>`;
             } else {
-                pagination.innerHTML += `<button class="px-4 py-2 border border-gray-400 text-gray-500 rounded-lg">Prev</button>`;
+                pagination.innerHTML += `<button class="px-4 py-2 text-gray-500 border border-gray-400 rounded-lg">Prev</button>`;
             }
 
 
@@ -119,9 +120,9 @@
             }
 
             if (totalPages == currentPage) {
-                pagination.innerHTML += `<button class="px-4 py-2 border border-gray-400 text-gray-500 rounded-lg">Next</button>`;
+                pagination.innerHTML += `<button class="px-4 py-2 text-gray-500 border border-gray-400 rounded-lg">Next</button>`;
             } else {
-                pagination.innerHTML += `<button onclick="changePage(${currentPage + 1})" class="px-4 py-2 border border-orange-400 text-orange-500 rounded-lg">Next</button>`;
+                pagination.innerHTML += `<button onclick="changePage(${currentPage + 1})" class="px-4 py-2 text-orange-500 border border-orange-400 rounded-lg">Next</button>`;
             }
 
         }

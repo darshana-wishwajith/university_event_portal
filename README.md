@@ -45,6 +45,13 @@ Target completion: **End of August 2025**
 
 ---
 
+## Project Installation
+
+- Setup Environment Variables according to `.env.example`
+- Run Code `composer install`
+
+---
+
 ## 👥 Team 404
 
 We are a group of seven first-year IT students collaborating on this project as part of our **ICT 1108 Skill Development Project** at the Faculty of Technology, Rajarata University of Sri Lanka.
