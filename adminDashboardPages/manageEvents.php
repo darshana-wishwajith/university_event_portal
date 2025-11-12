@@ -5,8 +5,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Manage Events Table</title>
-    <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
 </head>
 
 <body class="bg-[#fafafa] text-gray-700">
@@ -58,7 +56,7 @@
 
     <script>
         // Sample Data
-        const data = Array.from({ length: 8 }, (_, i) => ({
+        const data = Array.from({ length: 50 }, (_, i) => ({
             name: `Event ${i + 1}`,
             author: `User ${((i % 5) + 1)}`,
             shared: 'Department',
@@ -66,7 +64,7 @@
             status: ['Approved', 'Pending', 'Rejected'][i % 3]
         }));
 
-        const rowsPerPage = 9;
+        const rowsPerPage = 7;
         let currentPage = 1;
 
         function renderTable() {

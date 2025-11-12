@@ -16,7 +16,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Events Page</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
 
     <style>
         /* Custom glow animation */
@@ -40,43 +40,43 @@
     </style>
 </head>
 
-<body class="bg-gray-100 font-sans">
+<body class="font-sans bg-gray-100">
 
     <!-- Header -->
-    <header class="flex justify-between items-center bg-gray-100 p-4">
+    <header class="flex items-center justify-between p-4 bg-gray-100">
         <button
-            class="border border-gray-300 bg-white px-3 py-1 rounded text-sm flex items-center gap-1 hover:bg-gray-50">
+            class="flex items-center gap-1 px-3 py-1 text-sm bg-white border border-gray-300 rounded hover:bg-gray-50">
             ⚙ Filter
         </button>
 
         <div class="flex items-center">
             <input type="text" placeholder="Find My Events..."
-                class="px-3 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-1 focus:ring-orange-400 w-56" />
-            <button class="bg-orange-500 text-white px-4 py-2 rounded-r-md hover:bg-orange-600 text-sm">
+                class="w-56 px-3 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-1 focus:ring-orange-400" />
+            <button class="px-4 py-2 text-sm text-white bg-orange-500 rounded-r-md hover:bg-orange-600">
                 🔍 Search
             </button>
         </div>
     </header>
 
     <!-- Events Section -->
-    <main class="max-w-7xl mx-auto mt-6 bg-white rounded-lg p-6">
+    <main class="p-6 mx-auto mt-6 bg-white rounded-lg max-w-7xl">
 
         <!-- Tabs -->
-        <div class="flex justify-evenly border-b border-gray-200 mb-6">
-            <button class="tab-btn px-6 py-3 text-orange-500 font-semibold border-b-2 border-orange-500 glow"
+        <div class="flex mb-6 border-b border-gray-200 justify-evenly">
+            <button class="px-6 py-3 font-semibold text-orange-500 border-b-2 border-orange-500 tab-btn glow"
                 data-tab="upcoming">
                 Upcoming Events
             </button>
-            <button class="tab-btn px-6 py-3 text-gray-600 hover:text-orange-400 transition" data-tab="ongoing">
+            <button class="px-6 py-3 text-gray-600 transition tab-btn hover:text-orange-400" data-tab="ongoing">
                 Ongoing Events
             </button>
-            <button class="tab-btn px-6 py-3 text-gray-600 hover:text-orange-400 transition" data-tab="past">
+            <button class="px-6 py-3 text-gray-600 transition tab-btn hover:text-orange-400" data-tab="past">
                 Past Events
             </button>
         </div>
 
         <!-- Upcoming Events -->
-        <div id="upcoming" class="event-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="upcoming" class="grid grid-cols-1 gap-6 event-grid sm:grid-cols-2 lg:grid-cols-3">
             <div class="bg-gray-300 rounded-lg h-72"></div>
             <div class="bg-gray-300 rounded-lg h-72"></div>
             <div class="bg-gray-300 rounded-lg h-72"></div>
@@ -86,14 +86,14 @@
         </div>
 
         <!-- Ongoing Events -->
-        <div id="ongoing" class="event-grid hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="ongoing" class="grid grid-cols-1 gap-6 event-grid sm:grid-cols-2 lg:grid-cols-3">
             <div class="bg-gray-300 rounded-lg h-72"></div>
             <div class="bg-gray-300 rounded-lg h-72"></div>
             <div class="bg-gray-300 rounded-lg h-72"></div>
         </div>
 
         <!-- Past Events -->
-        <div id="past" class="event-grid hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="past" class="grid grid-cols-1 gap-6 event-grid sm:grid-cols-2 lg:grid-cols-3">
             <div class="bg-gray-300 rounded-lg h-72"></div>
             <div class="bg-gray-300 rounded-lg h-72"></div>
         </div>
