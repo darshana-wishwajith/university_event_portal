@@ -134,7 +134,6 @@ function superAdminDashboardViewChanger(view){
     }
 }
 
-
 //Super Admin Dashboard
 
 function studentDashboardViewChanger(view){
@@ -242,15 +241,15 @@ function sponsorDashboardViewChanger(view){
 }
 //Sponsor Dashboard
 
-function openNotificationPanel(){
-   notificationCenter.classList.remove("!hidden");
-   event.stopPropagation();
-}
+// function openNotificationPanel(){
+//    notificationCenter.classList.remove("!hidden");
+//    event.stopPropagation();
+// }
 
-const notificationCenter = document.getElementById("notificationCenter");
-document.addEventListener('click', () => {
-    notificationCenter.classList.add("!hidden");
-});
+// const notificationCenter = document.getElementById("notificationCenter");
+// document.addEventListener('click', () => {
+//     notificationCenter.classList.add("!hidden");
+// });
 
 
 function gotoDashboard(userRole){
@@ -272,3 +271,30 @@ function gotoDashboard(userRole){
 }
 
 
+function facultyFilterChange(value){
+    // localStorage.setItem("selectedFaculty", value);
+    document.cookie = "selectedFaculty=" + value + "; path=/";
+    location.reload();
+}
+
+function departmentFilterChange(value){
+    document.cookie = "selectedDepartment=" + value + "; path=/";
+    location.reload();
+}
+
+function dateFilterChange(value){
+    document.cookie = "selectedDate=" + value + "; path=/";
+    location.reload();
+}
+
+function clearFilters(){
+    document.cookie = "selectedFaculty=0; path=/";
+    document.cookie = "selectedDepartment=0; path=/";
+    document.cookie = "selectedDate=0; path=/";
+    window.location = "index.php";
+}   
+
+function searchEvent(){
+    const eventSearchBar = document.getElementById("eventSearchBar").value;
+    alert(eventSearchBar);
+}

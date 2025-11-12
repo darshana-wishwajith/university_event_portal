@@ -6,7 +6,7 @@
     <title>Settings</title>
     <!-- TailwindCSS CDN & Customizations -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-</head>
+</head> 
 <body>
     <h1>Settings</h1>
 </body>

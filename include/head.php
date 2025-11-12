@@ -32,10 +32,11 @@
   }
 
   @layer base {
-    body { @apply font-sans text-[15px] text-[--color-body] bg-[--color-background];}
+    body { @apply font-sans text-[14px] text-[--color-body] bg-[--color-background];}
     h2   { @apply text-4xl font-semibold; }
     h3   { @apply text-3xl font-semibold; }
     small { @apply !text-[10px]; }
+    div { @apply md:text-[14px] text-[10px]; }
 
     .pageBtn{
       @apply bg-white border border-primary text-primary rounded-[10px] flex justify-center items-center w-fit h-[40px] px-4 font-semibold cursor-pointer hover:bg-primary hover:text-white;
@@ -64,4 +65,8 @@
   }
 </style>
 
-<?php    $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' .'database/DBConnection.php' ?>
+<!-- Include Database Connection -->
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' .'database/DBConnection.php' ?>
+
+<!-- Include Email Sending Functionality -->
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' .'email/sending.php' ?>

@@ -32,8 +32,8 @@
                     </td>
                 </tr>
                 <tr class="transition bg-white hover:shadow-lg">
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 1</td>
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 1</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 2</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 2</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Department</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Date</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Approved</td>
@@ -42,8 +42,8 @@
                     </td>
                 </tr>
                 <tr class="transition bg-white hover:shadow-lg">
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 1</td>
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 1</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 3</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 3</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Department</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Date</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Approved</td>
@@ -52,8 +52,8 @@
                     </td>
                 </tr>
                 <tr class="transition bg-white hover:shadow-lg">
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 1</td>
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 1</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 4</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 4</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Department</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Date</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Approved</td>
@@ -62,8 +62,8 @@
                     </td>
                 </tr>
                 <tr class="transition bg-white hover:shadow-lg">
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 1</td>
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 1</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 5</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 5</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Department</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Date</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Approved</td>
@@ -72,8 +72,8 @@
                     </td>
                 </tr>
                 <tr class="transition bg-white hover:shadow-lg">
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 1</td>
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 1</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 6</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 6</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Department</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Date</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Approved</td>
@@ -82,8 +82,8 @@
                     </td>
                 </tr>
                 <tr class="transition bg-white hover:shadow-lg">
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 1</td>
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 1</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 7</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 7</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Department</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Date</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Approved</td>
@@ -92,8 +92,8 @@
                     </td>
                 </tr>
                 <tr class="transition bg-white hover:shadow-lg">
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 1</td>
-                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 1</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Event 8</td>
+                    <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">User 8</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Department</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Date</td>
                     <td class="px-4 py-3 text-[#232220] text-xs font-semibold border-b border-[#efefef]">Approved</td>
