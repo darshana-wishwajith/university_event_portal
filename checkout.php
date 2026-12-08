@@ -47,7 +47,7 @@
 
         <div class="flex flex-col lg:flex-row items-start gap-8">
             <!-- Payment details -->
-            <section class="card flex-1 w-full flex flex-col gap-5 p-6">
+            <section class="card flex-1 min-w-0 w-full flex flex-col gap-5 p-6">
                 <div>
                     <h3 class="text-neutral-900">Payment details</h3>
                     <p class="text-sm text-neutral-500 mt-1">This is a simulated payment. No real money is charged.</p>

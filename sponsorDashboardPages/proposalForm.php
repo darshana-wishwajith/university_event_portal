@@ -35,7 +35,7 @@
 
 <div class="flex flex-col lg:flex-row items-start gap-6">
     <!-- The form -->
-    <section class="card flex-1 w-full flex flex-col gap-5 p-6">
+    <section class="card flex-1 min-w-0 w-full flex flex-col gap-5 p-6">
         <h4 class="text-neutral-900">Proposal details</h4>
         <input type="hidden" id="sponsorshipId" value="<?php echo $proposal != null ? $proposal['sponsorship_id'] : 0; ?>">
 

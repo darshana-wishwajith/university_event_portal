@@ -29,57 +29,55 @@
             </div>
 
             <!-- Filters -->
-            <div class="flex flex-col xl:flex-row gap-3 xl:items-end">
-                <div class="flex-1">
+            <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-[minmax(0,2fr)_repeat(5,minmax(0,1fr))] gap-4 items-end">
+                <div class="col-span-2 md:col-span-3 xl:col-span-1">
                     <label for="eventSearchBar" class="field-label">Search</label>
                     <div class="flex items-center gap-2.5 h-11 px-3.5 rounded-[10px] bg-white border border-neutral-200 focus-within:border-primary-500 focus-within:ring-4 focus-within:ring-primary-500/20">
                         <?php echo icon('search', 'w-5 h-5 text-neutral-400'); ?>
                         <input type="search" id="eventSearchBar" value="<?php echo e($startSearch); ?>" placeholder="Search events, clubs, venues" class="flex-1 h-full bg-transparent outline-none text-sm">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-                    <div class="xl:w-[180px]">
-                        <label for="categoryFilter" class="field-label">Category</label>
-                        <select id="categoryFilter" class="input" onchange="loadEvents(1);">
-                            <option value="0">All categories</option>
-                            <?php while ($category = $category_rs->fetch_assoc()) { ?>
-                                <option value="<?php echo (int)$category['category_id']; ?>" <?php echo $startCategory == $category['category_id'] ? 'selected' : ''; ?>><?php echo e($category['category_name']); ?></option>
-                            <?php } ?>
-                        </select>
-                    </div>
-                    <div class="xl:w-[190px]">
-                        <label for="facultyFilter" class="field-label">Faculty</label>
-                        <select id="facultyFilter" class="input" onchange="facultyFilterChange(this.value);">
-                            <option value="0">All faculties</option>
-                            <?php while ($faculty = $faculty_rs->fetch_assoc()) { ?>
-                                <option value="<?php echo (int)$faculty['faculty_id']; ?>"><?php echo e(ucwords($faculty['faculty_name'])); ?></option>
-                            <?php } ?>
-                        </select>
-                    </div>
-                    <div class="xl:w-[190px]">
-                        <label for="departmentFilter" class="field-label">Department</label>
-                        <select id="departmentFilter" class="input" onchange="loadEvents(1);" disabled>
-                            <option value="0">All departments</option>
-                        </select>
-                    </div>
-                    <div class="xl:w-[160px]">
-                        <label for="dateFilter" class="field-label">Date</label>
-                        <select id="dateFilter" class="input" onchange="loadEvents(1);">
-                            <option value="upcoming">Upcoming</option>
-                            <option value="week">Next 7 days</option>
-                            <option value="month">Next 30 days</option>
-                            <option value="past">Past events</option>
-                            <option value="all">Any time</option>
-                        </select>
-                    </div>
-                    <div class="xl:w-[150px]">
-                        <label for="priceFilter" class="field-label">Price</label>
-                        <select id="priceFilter" class="input" onchange="loadEvents(1);">
-                            <option value="0">Free &amp; paid</option>
-                            <option value="1">Free</option>
-                            <option value="2">Paid</option>
-                        </select>
-                    </div>
+                <div class="min-w-0">
+                    <label for="categoryFilter" class="field-label">Category</label>
+                    <select id="categoryFilter" class="input" onchange="loadEvents(1);">
+                        <option value="0">All categories</option>
+                        <?php while ($category = $category_rs->fetch_assoc()) { ?>
+                            <option value="<?php echo (int)$category['category_id']; ?>" <?php echo $startCategory == $category['category_id'] ? 'selected' : ''; ?>><?php echo e($category['category_name']); ?></option>
+                        <?php } ?>
+                    </select>
+                </div>
+                <div class="min-w-0">
+                    <label for="facultyFilter" class="field-label">Faculty</label>
+                    <select id="facultyFilter" class="input" onchange="facultyFilterChange(this.value);">
+                        <option value="0">All faculties</option>
+                        <?php while ($faculty = $faculty_rs->fetch_assoc()) { ?>
+                            <option value="<?php echo (int)$faculty['faculty_id']; ?>"><?php echo e(ucwords($faculty['faculty_name'])); ?></option>
+                        <?php } ?>
+                    </select>
+                </div>
+                <div class="min-w-0">
+                    <label for="departmentFilter" class="field-label">Department</label>
+                    <select id="departmentFilter" class="input" onchange="loadEvents(1);" disabled>
+                        <option value="0">All departments</option>
+                    </select>
+                </div>
+                <div class="min-w-0">
+                    <label for="dateFilter" class="field-label">Date</label>
+                    <select id="dateFilter" class="input" onchange="loadEvents(1);">
+                        <option value="upcoming">Upcoming</option>
+                        <option value="week">Next 7 days</option>
+                        <option value="month">Next 30 days</option>
+                        <option value="past">Past events</option>
+                        <option value="all">Any time</option>
+                    </select>
+                </div>
+                <div class="min-w-0">
+                    <label for="priceFilter" class="field-label">Price</label>
+                    <select id="priceFilter" class="input" onchange="loadEvents(1);">
+                        <option value="0">Free &amp; paid</option>
+                        <option value="1">Free</option>
+                        <option value="2">Paid</option>
+                    </select>
                 </div>
             </div>
 

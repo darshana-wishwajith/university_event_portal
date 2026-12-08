@@ -178,7 +178,7 @@
                     </a>
                 </header>
 
-                <main class="flex-1 flex flex-col gap-6 p-5 md:p-7">
+                <main class="flex-1 min-w-0 flex flex-col gap-6 p-5 md:p-7">
         <?php
     }
 

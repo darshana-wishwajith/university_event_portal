@@ -48,7 +48,7 @@
 
 <div class="flex flex-col xl:flex-row items-start gap-6">
     <!-- Users by role: each bar's width is a percentage of the biggest group -->
-    <section class="card flex-1 w-full flex flex-col gap-5 p-6">
+    <section class="card flex-1 min-w-0 w-full flex flex-col gap-5 p-6">
         <h4 class="text-neutral-900">Users by role</h4>
         <?php foreach ($roles as $index => $role) { ?>
             <div class="flex flex-col gap-1.5">

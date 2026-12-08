@@ -48,7 +48,7 @@
         </nav>
 
         <!-- Open conversation -->
-        <section class="card flex-1 w-full flex flex-col gap-4 p-6">
+        <section class="card flex-1 min-w-0 w-full flex flex-col gap-4 p-6">
             <div class="flex items-center justify-between gap-3">
                 <div>
                     <h4 class="text-neutral-900"><?php echo e($open['event_name']); ?></h4>

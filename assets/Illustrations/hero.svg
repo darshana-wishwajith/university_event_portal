@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="480" viewBox="0 0 560 480" role="img" aria-label="A student with an event ticket and a calendar">
+  <!-- soft background shape -->
+  <ellipse cx="290" cy="250" rx="255" ry="200" fill="#FFF4EB"/>
+  <circle cx="470" cy="70" r="26" fill="#FFE3CC"/>
+  <circle cx="70" cy="380" r="16" fill="#FFE3CC"/>
+
+  <!-- ground -->
+  <path d="M30 442h500" stroke="#e6e6e6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- calendar board -->
+  <g>
+    <rect x="232" y="58" width="270" height="236" rx="18" fill="#fff" stroke="#e6e6e6" stroke-width="2"/>
+    <path d="M232 76a18 18 0 0 1 18-18h234a18 18 0 0 1 18 18v28H232z" fill="#F58220"/>
+    <rect x="276" y="46" width="10" height="26" rx="5" fill="#3f3d56"/>
+    <rect x="448" y="46" width="10" height="26" rx="5" fill="#3f3d56"/>
+    <rect x="252" y="76" width="90" height="10" rx="5" fill="#fff" opacity=".85"/>
+    <g fill="#f0f0f0">
+      <rect x="252" y="122" width="38" height="34" rx="8"/><rect x="300" y="122" width="38" height="34" rx="8"/><rect x="348" y="122" width="38" height="34" rx="8"/><rect x="396" y="122" width="38" height="34" rx="8"/><rect x="444" y="122" width="38" height="34" rx="8"/>
+      <rect x="252" y="166" width="38" height="34" rx="8"/><rect x="300" y="166" width="38" height="34" rx="8"/><rect x="396" y="166" width="38" height="34" rx="8"/><rect x="444" y="166" width="38" height="34" rx="8"/>
+      <rect x="252" y="210" width="38" height="34" rx="8"/><rect x="300" y="210" width="38" height="34" rx="8"/><rect x="348" y="210" width="38" height="34" rx="8"/><rect x="396" y="210" width="38" height="34" rx="8"/><rect x="444" y="210" width="38" height="34" rx="8"/>
+      <rect x="252" y="254" width="38" height="24" rx="8"/><rect x="300" y="254" width="38" height="24" rx="8"/>
+    </g>
+    <!-- the event day -->
+    <rect x="348" y="166" width="38" height="34" rx="8" fill="#F58220"/>
+    <path d="M358 183l6 6 12-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="300" y="210" width="38" height="34" rx="8" fill="#FFD7B5"/>
+  </g>
+
+  <!-- ticket with QR code -->
+  <g transform="rotate(-8 170 300)">
+    <rect x="62" y="252" width="230" height="112" rx="14" fill="#fff" stroke="#e6e6e6" stroke-width="2"/>
+    <path d="M62 266a14 14 0 0 1 14-14h12v112H76a14 14 0 0 1-14-14z" fill="#F58220"/>
+    <rect x="104" y="274" width="96" height="10" rx="5" fill="#3f3d56"/>
+    <rect x="104" y="294" width="70" height="8" rx="4" fill="#d6d6e3"/>
+    <rect x="104" y="310" width="82" height="8" rx="4" fill="#d6d6e3"/>
+    <rect x="104" y="332" width="48" height="16" rx="8" fill="#FFE3CC"/>
+    <path d="M214 258v100" stroke="#e6e6e6" stroke-width="2" stroke-dasharray="6 6"/>
+    <g fill="#3f3d56">
+      <rect x="228" y="276" width="20" height="20" rx="3"/><rect x="258" y="276" width="20" height="20" rx="3"/><rect x="228" y="318" width="20" height="20" rx="3"/>
+      <rect x="258" y="306" width="8" height="8"/><rect x="270" y="318" width="8" height="8"/><rect x="258" y="330" width="8" height="8"/><rect x="270" y="306" width="8" height="8" fill="#F58220"/><rect x="232" y="302" width="8" height="8"/><rect x="244" y="306" width="8" height="8"/>
+    </g>
+    <g fill="#fff"><rect x="233" y="281" width="10" height="10" rx="2"/><rect x="263" y="281" width="10" height="10" rx="2"/><rect x="233" y="323" width="10" height="10" rx="2"/></g>
+  </g>
+
+  <!-- notification bubble -->
+  <g>
+    <rect x="70" y="150" width="150" height="54" rx="14" fill="#fff" stroke="#e6e6e6" stroke-width="2"/>
+    <circle cx="96" cy="177" r="14" fill="#E7F6EC"/>
+    <path d="M89 177l5 5 9-9" stroke="#12B76A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="118" y="167" width="80" height="8" rx="4" fill="#3f3d56"/>
+    <rect x="118" y="181" width="56" height="7" rx="3.5" fill="#d6d6e3"/>
+  </g>
+
+  <!-- location pin -->
+  <g transform="translate(176 92)">
+    <path d="M18 0C8 0 0 8 0 18c0 13 18 30 18 30s18-17 18-30C36 8 28 0 18 0z" fill="#F58220"/>
+    <circle cx="18" cy="18" r="7" fill="#fff"/>
+  </g>
+
+  <!-- student -->
+  <g>
+    <!-- legs and shoes -->
+    <path d="M384 330h18l-2 104h-14z" fill="#2f2e43"/>
+    <path d="M408 330h18l-4 104h-14z" fill="#2f2e43"/>
+    <path d="M380 434h22a4 4 0 0 1 4 4v4h-30v-2a6 6 0 0 1 4-6z" fill="#090814"/>
+    <path d="M406 434h22a4 4 0 0 1 4 4v4h-30v-2a6 6 0 0 1 4-6z" fill="#090814"/>
+    <!-- back arm -->
+    <path d="M380 258c-10 10-14 34-12 58" stroke="#F58220" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <circle cx="368" cy="320" r="8" fill="#9f616a"/>
+    <!-- body -->
+    <path d="M378 246c8-8 44-8 52 0l6 90h-64z" fill="#F58220"/>
+    <path d="M396 244h16l-8 14z" fill="#fff" opacity=".9"/>
+    <!-- bag strap -->
+    <path d="M384 248l46 80" stroke="#3f3d56" stroke-width="5" stroke-linecap="round"/>
+    <!-- neck and head -->
+    <rect x="398" y="226" width="12" height="20" rx="4" fill="#9f616a"/>
+    <circle cx="404" cy="206" r="22" fill="#9f616a"/>
+    <path d="M381 210c-4-22 8-35 24-35s28 12 25 31c-6-7-14-11-23-11-11 0-21 6-26 15z" fill="#2f2e43"/>
+    <!-- front arm holding the phone -->
+    <path d="M428 256c12 8 20 20 24 34" stroke="#F58220" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <path d="M452 290l-14 -12" stroke="#9f616a" stroke-width="12" stroke-linecap="round"/>
+    <rect x="428" y="250" width="24" height="42" rx="5" fill="#3f3d56" transform="rotate(-14 440 271)"/>
+    <rect x="432" y="256" width="16" height="28" rx="2" fill="#FFD7B5" transform="rotate(-14 440 271)"/>
+    <circle cx="444" cy="268" r="8" fill="#9f616a"/>
+  </g>
+
+  <!-- small plant -->
+  <g>
+    <path d="M482 442h36l-5-30h-26z" fill="#3f3d56"/>
+    <path d="M500 412c-2-22 4-40 18-50-2 18-8 36-18 50z" fill="#F58220"/>
+    <path d="M500 412c-8-18-22-26-34-26 6 14 18 24 34 26z" fill="#FFB27A"/>
+  </g>
+
+  <!-- confetti -->
+  <circle cx="140" cy="88" r="5" fill="#F58220"/>
+  <circle cx="520" cy="200" r="5" fill="#3f3d56"/>
+  <rect x="44" y="240" width="12" height="12" rx="3" fill="#FFB27A" transform="rotate(20 50 246)"/>
+  <circle cx="216" cy="420" r="4" fill="#F58220"/>
+</svg>

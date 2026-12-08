@@ -36,7 +36,7 @@
 <input type="hidden" id="eventId" value="<?php echo eventValue($event, 'event_id', 0); ?>">
 
 <div class="flex flex-col lg:flex-row items-start gap-6">
-    <div class="flex-1 w-full flex flex-col gap-6">
+    <div class="flex-1 min-w-0 w-full flex flex-col gap-6">
         <!-- Basic information -->
         <section class="card flex flex-col gap-5 p-6">
             <h4 class="text-neutral-900">Basic information</h4>
@@ -147,7 +147,7 @@
         <!-- Poster -->
         <section class="card flex flex-col gap-4 p-6">
             <h4 class="text-neutral-900">Poster</h4>
-            <img id="posterPreview" src="<?php echo $event != null ? e(eventImage($event)) : ''; ?>" alt="" class="<?php echo $event != null ? '' : 'hidden'; ?> w-full h-[170px] object-cover rounded-xl bg-primary-100">
+            <img id="posterPreview" <?php echo $event != null ? 'src="' . e(eventImage($event)) . '"' : ''; ?> alt="" class="<?php echo $event != null ? '' : 'hidden'; ?> w-full h-[170px] object-cover rounded-xl bg-primary-100">
             <label for="poster" class="flex flex-col items-center gap-2 p-5 rounded-xl border-2 border-dashed border-neutral-200 text-center cursor-pointer hover:border-primary-300 hover:bg-primary-50/40">
                 <span class="flex items-center justify-center w-11 h-11 rounded-full bg-primary-50 text-primary-600"><?php echo icon('upload', 'w-5 h-5'); ?></span>
                 <span class="text-sm font-semibold text-neutral-800">Click to choose an image</span>

@@ -44,7 +44,7 @@
 
 <div class="flex flex-col xl:flex-row items-start gap-6">
     <!-- Bar chart made with plain divs: the height of each bar is a percentage of the highest week -->
-    <section class="card flex-1 w-full flex flex-col gap-5 p-6">
+    <section class="card flex-1 min-w-0 w-full flex flex-col gap-5 p-6">
         <div>
             <h4 class="text-neutral-900">Registrations</h4>
             <p class="text-xs text-neutral-500">Last 8 weeks</p>

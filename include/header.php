@@ -13,7 +13,7 @@
         'sponsor' => ['Become a sponsor', 'becomeSponsor.php'],
     ];
 ?>
-<header class="sticky top-0 z-40 bg-white border-b border-neutral-100">
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-100">
     <div class="flex items-center gap-8 h-20 px-5 md:px-10 xl:px-[120px] max-w-[1440px] mx-auto">
         <!-- Logo -->
         <a href="<?php echo BASE_URL; ?>index.php" aria-label="University Event Portal home"><?php echo logo('light', 'M'); ?></a>

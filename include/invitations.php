@@ -44,7 +44,7 @@
 
         $html = '<div class="card flex flex-col gap-4 p-5">';
         $html .= '<div class="flex items-start justify-between gap-3">';
-        $html .= '<div class="min-w-0"><p class="overline text-primary-700">Role: ' . e($invitation['role']) . '</p>';
+        $html .= '<div class="min-w-0"><p class="eyebrow text-primary-700">Role: ' . e($invitation['role']) . '</p>';
         $html .= '<h4 class="text-neutral-900 leading-snug">' . e($invitation['event_name']) . '</h4></div>';
         $html .= badge($isWaiting ? 'Pending' : $invitation['status']);
         $html .= '</div>';

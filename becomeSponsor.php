@@ -37,7 +37,7 @@
     <main class="flex-1 w-full px-5 md:px-10 xl:px-[120px] pt-12 pb-16 max-w-[1440px] mx-auto flex flex-col gap-10">
         <!-- Dark hero -->
         <section class="flex flex-col gap-5 p-8 md:p-14 rounded-3xl bg-neutral-900">
-            <p class="overline text-primary-300">For organisations</p>
+            <p class="eyebrow text-primary-300">For organisations</p>
             <h1 class="text-3xl md:text-4xl text-white max-w-[760px]">Reach thousands of students at Rajarata University</h1>
             <p class="text-base leading-6 text-neutral-300 max-w-[640px]">Sponsor events that match your brand, track your proposals and talk to organisers in one dashboard.</p>
             <div class="flex flex-wrap gap-3">
