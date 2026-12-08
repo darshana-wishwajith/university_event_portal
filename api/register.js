@@ -1,185 +1,160 @@
-//Input fields
-const usertype = document.getElementById("usertype");
-const userTypeErrorMsg = document.getElementById("usertypeErrorMsg");
+// Register page: a form in 2 steps
+// Step 1 = about you, Step 2 = faculty details and password
 
-const fname = document.getElementById("fname");
-const fnameErrorMsg = document.getElementById("fnameErrorMsg");
+// Fields on each step (used to know which step has an error from the server)
+const step1Fields = ["fname", "lname", "regemail", "dob"];
 
-const lname = document.getElementById("lname");
-const lnameErrorMsg = document.getElementById("lnameErrorMsg");
-
-const dob = document.getElementById("dob");
-const dobErrorMsg = document.getElementById("dobErrorMsg");
-
-const gender1 = document.getElementById("gender1");
-const gender2 = document.getElementById("gender2");
-let selectedGender = "";
-if (gender1.checked) {
-  selectedGender = gender1.value;
-} else {
-  selectedGender = gender2.value;
+// The account type that is picked: 2 = student, 3 = external, 5 = sponsor
+function selectedUserType() {
+  return document.querySelector('input[name="usertype"]:checked').value;
 }
 
-gender1.addEventListener("change", (e) => {
-  if (e.target.checked) {
-    selectedGender = e.target.value;
+// Change the form when the account type changes
+function userTypeChange() {
+  const isStudent = selectedUserType() == 2;
+
+  // Only students have a faculty, department and registration number
+  document.getElementById("studentFields").classList.toggle("hidden", !isStudent);
+  document.getElementById("regNumberField").classList.toggle("hidden", !isStudent);
+  document.getElementById("whatsappField").classList.toggle("col-span-2", !isStudent);
+
+  // Students use their university email, others can use any email
+  document.getElementById("emailLabel").textContent = isStudent ? "University email" : "Email address";
+  document.getElementById("emailHelper").classList.toggle("hidden", !isStudent);
+  document.getElementById("regemail").placeholder = isStudent ? "itt2023123@tec.rjt.ac.lk" : "you@example.com";
+}
+
+// Show step 1 or step 2
+function showStep(step) {
+  document.getElementById("step1").classList.toggle("hidden", step != 1);
+  document.getElementById("step1").classList.toggle("flex", step == 1);
+  document.getElementById("step2").classList.toggle("hidden", step != 2);
+  document.getElementById("step2").classList.toggle("flex", step == 2);
+
+  document.getElementById("stepBar2").className = "h-1 flex-1 rounded-full " + (step == 2 ? "bg-primary-600" : "bg-neutral-200");
+  document.getElementById("stepText").textContent = step == 1 ? "Step 1 of 2 · About you" : "Step 2 of 2 · Academic details and password";
+}
+
+// Check the step 1 fields before moving on
+function goToStep2() {
+  let hasError = false;
+  step1Fields.forEach(clearFieldError);
+
+  if (document.getElementById("fname").value.trim().length < 2) {
+    setFieldError("fname", "Enter your first name.");
+    hasError = true;
   }
-});
-gender2.addEventListener("change", (e) => {
-  if (e.target.checked) {
-    selectedGender = e.target.value;
+  if (document.getElementById("lname").value.trim().length < 2) {
+    setFieldError("lname", "Enter your last name.");
+    hasError = true;
   }
-});
-const genderErrorMsg = document.getElementById("genderErrorMsg");
+  const email = document.getElementById("regemail").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setFieldError("regemail", "Enter a valid email address.");
+    hasError = true;
+  }
+  if (document.getElementById("dob").value == "") {
+    setFieldError("dob", "Enter your date of birth.");
+    hasError = true;
+  }
 
-const regemail = document.getElementById("regemail");
-const regemailErrorMsg = document.getElementById("regemailErrorMsg");
-
-const faculty = document.getElementById("faculty");
-const facultyErrorMsg = document.getElementById("facultyErrorMsg");
-
-const department = document.getElementById("department");
-const departmentErrorMsg = document.getElementById("departmentErrorMsg");
-
-const wanumber = document.getElementById("wanumber");
-const wanumberErrorMsg = document.getElementById("wanumberErrorMsg");
-
-const regPassword = document.getElementById("regPassword");
-const regPasswordErrorMsg = document.getElementById("regPasswordErrorMsg");
-
-const agreement = document.getElementById("agreement");
-const agreementErrorMsg = document.getElementById("agreementErrorMsg");
-
-const commonErrorMsg = document.getElementById("commonErrorMsg");
-const commonErrorMsgContainer = document.getElementById(
-  "commonErrorMsgContainer"
-);
-
-// let inputFieldErrors = false;
-
-// setInterval(
-//     () => {
-//         // console.log(inputFieldErrors);
-//         if(inputFieldErrors){
-//             document.getElementById("registerBtn").classList.remove("cursor-pointer");
-//             document.getElementById("registerBtn").classList.add("cursor-not-allowed");
-//         }
-//         else{
-//             document.getElementById("registerBtn").classList.remove("cursor-not-allowed");
-//             document.getElementById("registerBtn").classList.add("cursor-pointer");
-//         }
-//     }
-//     , 1000);
-
-// //This function validates the input fields before send the form data to the server
-// function validateInput(inputFieldId){
-
-//     let inputField = document.getElementById(inputFieldId);
-//     let errorMsg = document.getElementById(inputFieldId+"ErrorMsg");
-//     let value = inputField.value;
-
-//     if(value == "" || value == null || value == undefined){
-//         inputField.classList.add("border-error");
-//         errorMsg.classList.remove("hidden");
-//         errorMsg.innerHTML = `${inputField.name} is required!`;
-//         inputFieldErrors = true;
-//     }
-//     else{
-//         inputField.classList.remove("border-error");
-//         errorMsg.classList.add("hidden");
-//         inputFieldErrors = false;
-//     }
-// }
-
-// change input fileds according to user type
-
-usertype.addEventListener("change", (e) => {
-  const selectedValue = e.target.value;
-  changeInput(selectedValue);
-});
-
-function changeInput(value) {
-  console.log(value);
-  const specificInputes = document.getElementById("specificInputes");
-  if (value == 2 || value == 4) {
-    // Student or Lecturer
-    specificInputes.classList.remove("hidden");
-  } else {
-    specificInputes.classList.add("hidden");
+  if (!hasError) {
+    showStep(2);
   }
 }
 
-//Load repartments according to faculty
-document.getElementById("faculty").addEventListener("change", (e) => {
-  loadDepartments(e.target.value);
-});
+function goToStep1() {
+  showStep(1);
+}
 
+// Load the departments of the chosen faculty into the department list
 function loadDepartments(facultyID) {
-  let cache = {};
-  if (!cache[facultyID]) {
-    const request = new XMLHttpRequest();
-    document.getElementById("department").innerHTML =
-      "<option>Loading...</option>";
-    request.onreadystatechange = function () {
-      if (this.readyState == 4 && this.status == 200) {
-        const response = this.responseText;
-        cache[facultyID] = response;
-        document.getElementById("department").innerHTML = response;
-      }
-    };
-    request.open(
-      "GET",
-      `backend/getDepartments.php?facultyID=${facultyID}`,
-      true
-    );
-    request.send();
-  } else {
-    console.log(cache);
-    document.getElementById("department").innerHTML = cache[facultyID];
+  const department = document.getElementById("department");
+
+  if (facultyID == "") {
+    department.innerHTML = '<option value="">Select a faculty first</option>';
+    department.disabled = true;
+    return;
   }
+
+  department.innerHTML = "<option>Loading...</option>";
+  const request = new XMLHttpRequest();
+  request.onreadystatechange = function () {
+    if (this.readyState == 4 && this.status == 200) {
+      department.innerHTML = '<option value="">Select your department</option>' + this.responseText;
+      department.disabled = false;
+    }
+  };
+  request.open("GET", "backend/getDepartments.php?facultyID=" + facultyID, true);
+  request.send();
 }
 
+// Send the whole form to the server
 function register() {
-  if (agreement.checked == false) {
-    commonErrorMsgContainer.classList.remove("hidden");
-    commonErrorMsg.classList.remove("hidden");
-    commonErrorMsg.innerHTML = "You must agree to the terms and conditions!";
+  const allFields = ["fname", "lname", "regemail", "dob", "faculty", "department", "regnumber", "wanumber", "regPassword", "agreement"];
+  allFields.forEach(function (id) {
+    if (document.getElementById(id + "Error")) {
+      clearFieldError(id);
+    }
+  });
+  hideFormAlert("formAlert");
+
+  if (!document.getElementById("agreement").checked) {
+    setFieldError("agreement", "You must agree to the terms and privacy policy.");
     return;
-  } else {
-    commonErrorMsgContainer.classList.add("hidden");
-    commonErrorMsg.classList.add("hidden");
   }
 
-  // Get the selected gender radio button value
-  const selectedGender = document.querySelector('input[name="gender"]:checked');
+  const registerBtn = document.getElementById("registerBtn");
+
+  const formData = new FormData();
+  formData.append("usertype", selectedUserType());
+  formData.append("fname", document.getElementById("fname").value);
+  formData.append("lname", document.getElementById("lname").value);
+  formData.append("dob", document.getElementById("dob").value);
+  formData.append("gender", document.getElementById("gender").value);
+  formData.append("regemail", document.getElementById("regemail").value);
+  formData.append("faculty", document.getElementById("faculty").value);
+  formData.append("department", document.getElementById("department").value);
+  formData.append("regnumber", document.getElementById("regnumber").value);
+  formData.append("wanumber", document.getElementById("wanumber").value);
+  formData.append("regPassword", document.getElementById("regPassword").value);
 
   const request = new XMLHttpRequest();
   request.onreadystatechange = function () {
-    if(this.readyState == 4 && this.status == 200){
-      const response = this.responseText;
-      const jsonResponse = JSON.parse(response);
-      if (jsonResponse.success) {
-        alert("Registration successful! Please sign in to continue.");
-        window.location.href = "signin.php";
-      } else if (!jsonResponse.success) {
-        commonErrorMsgContainer.classList.remove("hidden");
-        commonErrorMsg.classList.remove("hidden");
-        commonErrorMsg.innerHTML = jsonResponse.message;
+    if (this.readyState == 4 && this.status == 200) {
+      const response = JSON.parse(this.responseText);
+
+      if (response.success) {
+        // Sponsors wait for an admin, everyone else can sign in now
+        window.location.href = response.redirect;
+        return;
       }
+
+      setButtonLoading(registerBtn, false);
+
+      // Show each error under its field
+      let errorOnStep1 = false;
+      for (const field in response.errors) {
+        if (document.getElementById(field + "Error")) {
+          setFieldError(field, response.errors[field]);
+        }
+        if (step1Fields.includes(field)) {
+          errorOnStep1 = true;
+        }
+      }
+
+      // Go back to step 1 if the problem is there (for example the email is already used)
+      if (errorOnStep1) {
+        showStep(1);
+      }
+      showFormAlert("formAlert", "Please check the form", response.message);
     }
   };
-  
+
+  setButtonLoading(registerBtn, true, "Creating account...");
   request.open("POST", "backend/registerProcess.php", true);
-  const formData = new FormData();
-  formData.append("usertype", usertype.value);
-  formData.append("fname", fname.value);
-  formData.append("lname", lname.value);
-  formData.append("dob", dob.value);
-  formData.append("gender", selectedGender.value); // Use .value to get the selected value
-  formData.append("regemail", regemail.value);
-  formData.append("faculty", faculty.value);
-  formData.append("department", department.value);
-  formData.append("wanumber", wanumber.value);
-  formData.append("regPassword", regPassword.value);
   request.send(formData);
 }
+
+// Set up the form for the account type picked when the page opened
+userTypeChange();

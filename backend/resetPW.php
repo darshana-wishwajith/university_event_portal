@@ -15,6 +15,10 @@ if (strlen($newPassword) < 8) {
     echo json_encode(["success" => false, "message" => "Password must be at least 8 characters long."]);
     exit();
 }
+if (!preg_match('/[0-9]/', $newPassword) || !preg_match('/[^A-Za-z0-9]/', $newPassword)) {
+    echo json_encode(["success" => false, "message" => "Add at least one number and one symbol."]);
+    exit();
+}
 
 $email = $_SESSION['otp_email'];
 $table = $_SESSION['otp_table'] == 'admin' ? 'admin' : 'user';

@@ -452,3 +452,97 @@ function openAnnouncement(card) {
 
   openModal("announcementModal");
 }
+
+// ============================================
+// Form helpers used by the sign in, register and password pages
+// ============================================
+
+// Show a red message under an input and give the input a red border
+function setFieldError(inputId, message) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(inputId + "Error");
+  input.classList.add("input-error");
+  error.textContent = message;
+  error.classList.remove("hidden");
+}
+
+// Remove the red message and border from an input
+function clearFieldError(inputId) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(inputId + "Error");
+  input.classList.remove("input-error");
+  if (error) {
+    error.classList.add("hidden");
+  }
+}
+
+// Show the message box above a form (made by formAlert() in PHP)
+function showFormAlert(id, title, text) {
+  const alertBox = document.getElementById(id);
+  alertBox.querySelector("[data-title]").textContent = title;
+  alertBox.querySelector("[data-text]").textContent = text;
+  alertBox.classList.remove("hidden");
+}
+
+// Hide the message box above a form
+function hideFormAlert(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+// Show or hide the text in a password input when the eye button is clicked
+function togglePassword(inputId, button) {
+  const input = document.getElementById(inputId);
+  const isHidden = input.type == "password";
+
+  input.type = isHidden ? "text" : "password";
+  button.querySelector(".eye-open").classList.toggle("hidden", isHidden);
+  button.querySelector(".eye-closed").classList.toggle("hidden", !isHidden);
+  button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+}
+
+// Give a password a score from 0 to 4
+function passwordScore(password) {
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+  return score;
+}
+
+// Fill the strength bars under a password input
+function passwordStrength(inputId) {
+  const password = document.getElementById(inputId).value;
+  const bars = document.getElementById(inputId + "Meter").children;
+  const label = document.getElementById(inputId + "Strength");
+  const score = passwordScore(password);
+
+  // Words and colours for each score
+  const names = ["Too short", "Weak password", "Fair password", "Good password", "Strong password"];
+  const colors = ["bg-danger-500", "bg-danger-500", "bg-warning-500", "bg-success-500", "bg-success-500"];
+  const textColors = ["text-danger-700", "text-danger-700", "text-warning-700", "text-success-700", "text-success-700"];
+
+  for (let i = 0; i < bars.length; i++) {
+    bars[i].className = "h-1 flex-1 rounded-full " + (i < score ? colors[score] : "bg-neutral-200");
+  }
+
+  if (password == "") {
+    label.className = "mt-1.5 text-xs text-neutral-500";
+    label.textContent = "At least 8 characters with a number and a symbol.";
+  } else {
+    label.className = "mt-1.5 text-xs " + textColors[score];
+    label.textContent = names[score];
+  }
+}
+
+// Show the loading text on a button while waiting for the server
+function setButtonLoading(button, isLoading, text) {
+  if (isLoading) {
+    button.dataset.text = button.innerHTML;
+    button.innerHTML = text;
+    button.disabled = true;
+  } else {
+    button.innerHTML = button.dataset.text;
+    button.disabled = false;
+  }
+}

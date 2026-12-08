@@ -1,54 +1,48 @@
+<?php
+// Only open this page after the code was verified
+include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+if (!isset($_SESSION['otp_verified'])) {
+    header('Location: forgotPassword.php');
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>
+    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php'; ?>
 </head>
+
 <body>
-    <div class="container mx-auto">
-        <div class="flex w-full h-screen p-[50px] gap-[50px] columns-1 md:columns-2">
-            <!-- left column -->
-            <div class="items-center justify-center hidden w-full rounded md:flex bg-primary/10">
-                <img src="./assets/Illustrations/fogot_password.png" alt="fogot_password" class="w-[50%]">
-            </div>
-            <!-- right column  -->
-            <div class="flex flex-col items-center justify-center w-full">
-                <div> 
-                    <div>
-                        <img src="./assets/logo.png" alt="logo" class="!w-[150px] pb-4">
-                        <h3 class="text-primary fw-bold">Reset Password</h3>
-                    </div>
+    <?php authLayoutStart('signin', 'recover'); ?>
 
-                    <div class="py-5">
-                        <label for="newPW" class="font-semibold pb-[10px]" >New Password</label>
-                        <br>
-                        <input type="password" id="newPW" required class="text-input" placeholder="********"><br>
-                        <!-- Email Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="newPWErrorMsg">Error</p>
-                        <label for="confirmPW" class="font-semibold pb-[10px]" >Confirm Password</label>
-                        <br>
-                        <input type="password" id="confirmPW" required class="text-input" placeholder="********"><br>
-                        <!-- Email Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="confirmPWErrorMsg">Error</p>
-                    </div>
-                    
-                    <div>
-                        <button type="submit" id="changePasswordBtn" class="primary-btn">Change Password</button>
-                    </div>
+    <?php echo formHead('Set a new password', 'Your new password must be different from the old one.'); ?>
 
-                    <div class="flex gap-3 py-[20px] items-center">
-                        <img src="./assets/icons/back.png" alt="signin">
-                        <a href="./signin.php">Back to Sign In</a>
-                    </div>
-                    <!-- Copyright statement -->
-                    <p class="text-[10px] pt-5 text-secondary text-start fixed bottom-[10px] rounded">&copy; 2025 All Rights Reserved | University Event Portal | V1.0</p>
-                </div>
-            </div>
+    <?php echo formAlert(); ?>
+
+    <?php echo passwordField('newPW', 'New password', 'Enter a new password', 'At least 8 characters with a number and a symbol.', true); ?>
+    <?php echo passwordField('confirmPW', 'Confirm password', 'Type the password again'); ?>
+
+    <button class="btn btn-primary w-full" id="changePasswordBtn" onclick="resetPassword();">Reset password</button>
+
+    <?php authLayoutEnd(); ?>
+
+    <!-- Shown after the password was changed -->
+    <div id="passwordUpdated" data-modal class="hidden fixed inset-0 z-50 items-center justify-center bg-neutral-900/50 p-4">
+        <div class="flex flex-col items-center gap-5 w-full max-w-[440px] p-7 rounded-[20px] bg-white shadow-xl text-center">
+            <span class="flex items-center justify-center w-14 h-14 rounded-full bg-success-50 text-success-600"><?php echo icon('check-circle', 'w-[26px] h-[26px]'); ?></span>
+            <h3 class="text-neutral-900">Password updated</h3>
+            <p class="text-sm text-neutral-600">Your password was changed. Sign in with your new password to continue.</p>
+            <a href="signin.php?reset=1" class="btn btn-primary w-full">Back to sign in</a>
         </div>
     </div>
-    <script src="api/resetPW.js" type="module"></script>
+
+    <script src="script.js"></script>
+    <script src="api/passwordReset.js"></script>
 </body>
+
 </html>
