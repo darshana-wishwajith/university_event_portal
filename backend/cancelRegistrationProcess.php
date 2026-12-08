@@ -1,7 +1,7 @@
 <?php
     // Cancel the signed in user's registration for an event (screen 03.08)
     // The seat is freed, the ticket stops working and a paid ticket is refunded (simulated).
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/registration.php';
+    include dirname(__DIR__) . '/' . 'include/registration.php';
 
     $user = currentUser();
     $eventId = (int)($_POST['eventId'] ?? 0);

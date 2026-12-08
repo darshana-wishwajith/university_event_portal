@@ -1,7 +1,7 @@
 <?php
     // Reusable pieces of the v2 design (event card, announcement card, empty state...)
     // Each function returns HTML, so a page can simply "echo" it.
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+    include_once dirname(__DIR__) . '/' . 'include/helpers.php';
 
     // The SELECT used everywhere we list events.
     // It joins every lookup table and also counts registrations, approved sponsors and their money.

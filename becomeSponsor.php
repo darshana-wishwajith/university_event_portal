@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <title>Become a sponsor - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
+    <?php include_once __DIR__ . '/' . 'include/components.php'; ?>
 </head>
 
 <body class="flex flex-col min-h-screen">
     <?php
     $activePage = 'sponsor';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
+    include __DIR__ . '/' . 'include/header.php';
 
     // Upcoming events that still need sponsorship money
     $event_rs = Database::search(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() AND `event`.`budget_goal` IS NOT NULL ORDER BY `event`.`event_date` ASC LIMIT 3");
@@ -82,9 +82,9 @@
         </section>
     </main>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
-    <script src="script.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
 </body>
 
 </html>

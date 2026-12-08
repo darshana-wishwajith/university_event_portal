@@ -1,6 +1,6 @@
 <?php
 // Already signed in: go straight to the dashboard
-include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+include_once __DIR__ . '/' . 'include/helpers.php';
 if (currentUser() != null) {
   header('Location: ' . dashboardFor(currentUser()['role_name']));
   exit();
@@ -13,8 +13,8 @@ if (currentUser() != null) {
   <meta charset="UTF-8">
   <title>Sign In - University Event Portal</title>
   <!-- TailwindCSS CDN & Customizations -->
-  <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-  <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php'; ?>
+  <?php include __DIR__ . '/' . 'include/head.php'; ?>
+  <?php include_once __DIR__ . '/' . 'include/authLayout.php'; ?>
 </head>
 
 <body>
@@ -68,8 +68,8 @@ if (currentUser() != null) {
 
   <?php authLayoutEnd(); ?>
 
-  <script src="script.js"></script>
-  <script src="api/signin.js"></script>
+  <script src="<?php echo assetUrl('script.js'); ?>"></script>
+  <script src="<?php echo assetUrl('api/signin.js'); ?>"></script>
 </body>
 
 </html>

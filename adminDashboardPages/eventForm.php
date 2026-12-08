@@ -1,6 +1,6 @@
 <?php
     // Create event (screen 07.03). With ?id= it edits an event (screen 07.04).
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php';
+    include_once dirname(__DIR__) . '/' . 'include/authLayout.php';
     $event = null;
 
     if (isset($_GET['id'])) {

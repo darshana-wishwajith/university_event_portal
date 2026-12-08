@@ -11,8 +11,8 @@
     // Without a web server there is no DOCUMENT_ROOT, so we set it ourselves
     $_SERVER['DOCUMENT_ROOT'] = realpath(__DIR__ . '/../..');
 
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/registration.php';
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
+    include dirname(__DIR__) . '/' . 'include/registration.php';
+    include_once dirname(__DIR__) . '/' . 'email/templates.php';
 
     // Registrations for events that happen tomorrow and did not get a reminder yet
     $rs = Database::search("SELECT `event_registration`.`user_email`, `user`.`f_name`, `event`.*

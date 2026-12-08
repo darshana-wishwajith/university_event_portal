@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <title>Browse events - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
 </head>
 
 <body class="flex flex-col min-h-screen">
     <?php
     $activePage = 'events';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
+    include __DIR__ . '/' . 'include/header.php';
 
     // Filters can come from the landing page (search box or category chip)
     $startSearch = $_GET['search'] ?? '';
@@ -86,10 +86,10 @@
         </div>
     </main>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
-    <script src="script.js"></script>
-    <script src="api/events.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
+    <script src="<?php echo assetUrl('api/events.js'); ?>"></script>
 </body>
 
 </html>

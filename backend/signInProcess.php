@@ -1,7 +1,7 @@
 <?php
     //Database connection and helper functions
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/helpers.php';
 
     //get user login credentials from $_POST super global variable
     $loginEmail = trim($_POST['loginEmail'] ?? '');

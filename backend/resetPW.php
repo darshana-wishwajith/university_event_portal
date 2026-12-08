@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
+include dirname(__DIR__) . '/' . 'database/DBConnection.php';
 
 // Only allow a reset after the OTP was verified in this session
 if (!isset($_SESSION['otp_verified']) || !isset($_SESSION['otp_email'])) {

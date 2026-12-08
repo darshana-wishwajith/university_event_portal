@@ -1,1 +1,11 @@
+# Open index.php when someone visits the folder
+DirectoryIndex index.php
+
+# Page shown for a missing address.
+# On a host where the files are directly in htdocs, change this to: ErrorDocument 404 /404.php
 ErrorDocument 404 /university_event_portal/404.php
+
+# Never let anyone download the settings file (it has the database and email passwords)
+<FilesMatch "^\.env|^composer\.(json|lock)$">
+    Require all denied
+</FilesMatch>

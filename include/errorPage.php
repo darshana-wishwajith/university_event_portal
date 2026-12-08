@@ -18,11 +18,11 @@
     <meta charset="UTF-8">
     <title><?php echo $errorCode; ?> - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include dirname(__DIR__) . '/' . 'include/head.php'; ?>
 </head>
 
 <body class="flex flex-col min-h-screen">
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php'; ?>
+    <?php include dirname(__DIR__) . '/' . 'include/header.php'; ?>
 
     <main class="flex-1 flex flex-col items-center justify-center gap-5 px-5 py-16 text-center">
         <?php if ($errorCode == 404) { ?>
@@ -44,9 +44,9 @@
         </div>
     </main>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include dirname(__DIR__) . '/' . 'include/footer.php'; ?>
 
-    <script src="<?php echo BASE_URL; ?>script.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
 </body>
 
 </html>

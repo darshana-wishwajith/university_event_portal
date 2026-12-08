@@ -3,7 +3,7 @@
     // A proposal is saved in 2 tables:
     //   sponsorship_request = the details (amount, type, status...)
     //   sponsorship         = which sponsor sent it and for which event
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php';
+    include_once dirname(__DIR__) . '/' . 'include/components.php';
 
     // The kinds of sponsorship a sponsor can pick
     const SPONSORSHIP_TYPES = ['Cash sponsorship', 'Prize sponsorship', 'In-kind (goods)', 'Food and refreshments', 'Media and printing'];
@@ -133,7 +133,7 @@
     }
     // Email to the sponsor when an admin approves or rejects the proposal (screen 09.05)
     function sendSponsorDecisionEmail($sponsorshipId) {
-        include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
+        include_once dirname(__DIR__) . '/' . 'email/templates.php';
         $proposal = findProposal($sponsorshipId, 'admin');
         $isApproved = $proposal['approval_status'] == PROPOSAL_APPROVED;
 

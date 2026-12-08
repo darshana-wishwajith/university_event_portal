@@ -1,7 +1,7 @@
 <?php
     // Mark notifications as read
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/helpers.php';
 
     $user = currentUser();
     if ($user == null) {

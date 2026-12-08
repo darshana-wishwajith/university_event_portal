@@ -1,7 +1,7 @@
 <?php
     // Download the participants of an event as a CSV file that opens in Excel (screen 07.06)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/adminTools.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/adminTools.php';
 
     $user = currentUser();
     $eventId = (int)($_GET['event'] ?? 0);

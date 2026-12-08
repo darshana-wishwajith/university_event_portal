@@ -45,8 +45,8 @@
         }
 
         $folder = 'assets/Uploads/Gallery/';
-        if (!is_dir($_SERVER['DOCUMENT_ROOT'] . BASE_URL . $folder)) {
-            mkdir($_SERVER['DOCUMENT_ROOT'] . BASE_URL . $folder, 0777, true);
+        if (!is_dir(ROOT_PATH . $folder)) {
+            mkdir(ROOT_PATH . $folder, 0777, true);
         }
 
         for ($i = 0; $i < count($files['name']); $i++) {
@@ -54,7 +54,7 @@
 
             // A new random name, so two files with the same name don't overwrite each other
             $path = $folder . 'event' . $eventId . '-' . bin2hex(random_bytes(8)) . '.' . $extension;
-            move_uploaded_file($files['tmp_name'][$i], $_SERVER['DOCUMENT_ROOT'] . BASE_URL . $path);
+            move_uploaded_file($files['tmp_name'][$i], ROOT_PATH . $path);
 
             $imagePath = $extension == 'mp4' ? null : $path;
             $videoPath = $extension == 'mp4' ? $path : null;

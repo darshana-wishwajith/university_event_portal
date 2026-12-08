@@ -1,0 +1,2 @@
+# The SQL files and database settings are not web pages, so block them from the browser
+Require all denied

@@ -1,7 +1,7 @@
 <?php
     // Admins create, edit and delete events (screens 07.03, 07.04 and 07.08)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/adminTools.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/adminTools.php';
 
     $user = currentUser();
     if ($user == null || !in_array($user['role_name'], ['admin', 'super admin'])) {
@@ -144,7 +144,7 @@
     if ($file != null && $file['error'] == UPLOAD_ERR_OK) {
         $folder = 'assets/Uploads/EventCard/';
         $fileName = 'poster_' . uniqid() . '.' . $extension;
-        move_uploaded_file($file['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . $folder . $fileName);
+        move_uploaded_file($file['tmp_name'], dirname(__DIR__) . '/' . $folder . $fileName);
         Database::prepared("INSERT INTO `event_image` (`event_image_path`) VALUES (?)", "s", [$folder . $fileName]);
         $imageId = Database::$connection->insert_id;
     }

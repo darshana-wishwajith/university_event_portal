@@ -1,6 +1,6 @@
 <?php
     // Checkout for paid events (screens 03.03 checkout, 03.04 processing, 03.05 failed)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/registration.php';
+    include __DIR__ . '/' . 'include/registration.php';
 
     $eventId = (int)($_GET['eventId'] ?? 0);
 
@@ -34,11 +34,11 @@
     <meta charset="UTF-8">
     <title>Checkout - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
 </head>
 
 <body class="flex flex-col min-h-screen">
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php'; ?>
+    <?php include __DIR__ . '/' . 'include/header.php'; ?>
 
     <main class="flex-1 w-full px-5 md:px-10 xl:px-[120px] pt-10 pb-16 max-w-[1440px] mx-auto flex flex-col gap-8">
         <a href="eventReview.php?eventId=<?php echo $eventId; ?>" class="flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-neutral-900 w-fit"><?php echo icon('chevron-left', 'w-4 h-4'); ?> Back to event</a>
@@ -147,10 +147,10 @@
         </div>
     </div>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
-    <script src="script.js"></script>
-    <script src="api/checkout.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
+    <script src="<?php echo assetUrl('api/checkout.js'); ?>"></script>
 </body>
 
 </html>

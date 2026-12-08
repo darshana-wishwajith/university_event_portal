@@ -1,6 +1,6 @@
 <?php
 
-include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
+include dirname(__DIR__) . '/' . 'database/DBConnection.php';
 
 // Retrieve and clean the form data
 $usertype = $_POST['usertype'] ?? '';

@@ -1,7 +1,7 @@
 <?php
     // Event details page (screens 01.04 free, 01.05 paid, 01.06 closed or full)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php';
+    include __DIR__ . '/' . 'database/DBConnection.php';
+    include __DIR__ . '/' . 'include/components.php';
 
     // Only accept a number as the event id
     $eventId = (int)($_GET['eventId'] ?? 0);
@@ -69,13 +69,13 @@
     <meta charset="UTF-8">
     <title><?php echo e($event_data['event_name']); ?> - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
 </head>
 
 <body class="flex flex-col min-h-screen">
     <?php
     $activePage = 'events';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
+    include __DIR__ . '/' . 'include/header.php';
     ?>
 
     <main class="flex-1 w-full px-5 md:px-10 xl:px-[120px] pt-8 pb-16 max-w-[1440px] mx-auto">
@@ -239,7 +239,7 @@
         </div>
     </main>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
     <?php if ($profile != null) { ?>
         <!-- Registration popup (screen 03.01) -->
@@ -307,7 +307,7 @@
         </div>
     <?php } ?>
 
-    <script src="script.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
     <script>
         // Open the registration popup
         function openRegistration() {
@@ -350,9 +350,17 @@
 
         // Copy the page address so it can be pasted in a chat
         function copyEventLink(button) {
-            navigator.clipboard.writeText(window.location.href);
-            button.setAttribute("aria-label", "Link copied");
-            alert("Link copied. You can paste it anywhere.");
+            // The clipboard can be blocked by the browser, so show the link if copying fails
+            if (!navigator.clipboard) {
+                prompt("Copy this link:", window.location.href);
+                return;
+            }
+            navigator.clipboard.writeText(window.location.href).then(function () {
+                button.setAttribute("aria-label", "Link copied");
+                alert("Link copied. You can paste it anywhere.");
+            }).catch(function () {
+                prompt("Copy this link:", window.location.href);
+            });
         }
     </script>
 </body>

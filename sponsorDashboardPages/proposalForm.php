@@ -1,6 +1,6 @@
 <?php
     // New sponsorship request (screen 06.03). With ?id= it edits a draft or pending proposal.
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php';
+    include_once dirname(__DIR__) . '/' . 'include/authLayout.php';
     $email = $user['email'];
     $proposal = null;
 

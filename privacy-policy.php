@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Privacy Policy – University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php' ?>  
+    <?php include __DIR__ . '/' . 'include/head.php' ?>  
   </head>
   <body class="flex flex-col min-h-screen">
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php'; ?>
+    <?php include __DIR__ . '/' . 'include/header.php'; ?>
 
     <main class="flex-1 w-full max-w-3xl mx-auto px-5 md:px-10 pt-12 pb-16 text-neutral-700 leading-relaxed">
       <h2 class="text-neutral-900">Privacy Policy</h2>
@@ -74,8 +74,8 @@
       </p>
     </main>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
-    <script src="script.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
   </body>
 </html>

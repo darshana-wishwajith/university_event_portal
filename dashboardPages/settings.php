@@ -1,7 +1,7 @@
 <?php
     // Settings (screen 04.10): edit profile, change password and email choices.
     // Shared by every dashboard. Admins only have a name and a password.
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php';
+    include_once dirname(__DIR__) . '/' . 'include/authLayout.php';
 
     $isAdmin = in_array($user['role_name'], ['admin', 'super admin']);
 

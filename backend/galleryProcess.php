@@ -1,8 +1,8 @@
 <?php
     // Admins approve, hide and upload gallery media (screens 07.14 and 07.15)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/adminTools.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/mediaUpload.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/adminTools.php';
+    include dirname(__DIR__) . '/' . 'include/mediaUpload.php';
 
     $user = currentUser();
     if ($user == null || !in_array($user['role_name'], ['admin', 'super admin'])) {

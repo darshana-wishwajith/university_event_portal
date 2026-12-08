@@ -1,9 +1,9 @@
 <?php
     // Sponsor dashboard (screens 06.01 to 06.06)
     // Each menu item is a separate file, picked with ?page=
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/dashboardLayout.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/sponsorships.php';
+    include __DIR__ . '/' . 'database/DBConnection.php';
+    include __DIR__ . '/' . 'include/dashboardLayout.php';
+    include __DIR__ . '/' . 'include/sponsorships.php';
 
     $user = requireRole(['sponsor']);
 
@@ -33,14 +33,14 @@
     <meta charset="UTF-8">
     <title>Sponsor Dashboard - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
 </head>
 
 <body>
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . $pages[$page]; ?>
+    <?php include __DIR__ . '/' . $pages[$page]; ?>
 
-    <script src="script.js"></script>
-    <script src="api/dashboard.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
+    <script src="<?php echo assetUrl('api/dashboard.js'); ?>"></script>
 </body>
 
 </html>

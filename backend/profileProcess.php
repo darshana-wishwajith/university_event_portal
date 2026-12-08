@@ -1,7 +1,7 @@
 <?php
     // Save changes from the Settings page: profile, password and email choices
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/helpers.php';
 
     $user = currentUser();
     if ($user == null) {

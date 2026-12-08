@@ -1,6 +1,6 @@
 <?php
     // My tickets (screens 04.04 and 03.07)
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/registration.php';
+    include_once dirname(__DIR__) . '/' . 'include/registration.php';
 
     $email = $user['email'];
     $tab = ($_GET['tab'] ?? 'active') == 'used' ? 'used' : 'active';

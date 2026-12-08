@@ -1,7 +1,7 @@
 <?php
     // Send a message about a sponsorship proposal. Used by sponsors and by admins.
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/sponsorships.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/sponsorships.php';
 
     $user = currentUser();
     if ($user == null) {

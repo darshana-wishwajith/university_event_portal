@@ -7,13 +7,48 @@
         session_start();
     }
 
-    // Base path of the project inside htdocs (used for links and includes)
-    define('BASE_URL', '/university_event_portal/');
+    // Folder of the project on the server's disk, for example D:/xampp/htdocs/university_event_portal/
+    if (!defined('ROOT_PATH')) {
+        define('ROOT_PATH', dirname(__DIR__) . '/');
+    }
+
+    // Web path of the project, used for links.
+    // On XAMPP it is /university_event_portal/ and on a host where the files sit in htdocs it is /
+    // It is worked out from the folder, or you can set BASE_PATH in .env.
+    function findBasePath() {
+        if (!empty($_ENV['BASE_PATH'])) {
+            return '/' . trim($_ENV['BASE_PATH'], '/') . '/';
+        }
+        $documentRoot = str_replace("\\", '/', (string)realpath($_SERVER['DOCUMENT_ROOT'] ?? ''));
+        $projectFolder = str_replace("\\", '/', dirname(__DIR__));
+        if ($documentRoot != '' && stripos($projectFolder, $documentRoot) === 0) {
+            $base = trim(substr($projectFolder, strlen($documentRoot)), '/');
+            return $base == '' ? '/' : '/' . $base . '/';
+        }
+        return '/';
+    }
+    if (!defined('BASE_URL')) {
+        define('BASE_URL', findBasePath());
+    }
 
     // Full address of the portal, used for links inside emails.
     // Set APP_URL in .env when the site runs somewhere else.
     function siteUrl() {
-        return $_ENV['APP_URL'] ?? ('http://localhost' . BASE_URL);
+        if (!empty($_ENV['APP_URL'])) {
+            return rtrim($_ENV['APP_URL'], '/') . '/';
+        }
+        // Otherwise use the address the visitor opened
+        $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off';
+        $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+        return ($https ? 'https://' : 'http://') . $host . BASE_URL;
+    }
+
+    // Link to a JS or CSS file with its last change time added (?v=...).
+    // When the file changes the link changes too, so browsers don't keep using an old cached copy.
+    function assetUrl($file) {
+        $path = ROOT_PATH . $file;
+        $version = file_exists($path) ? filemtime($path) : 1;
+        return BASE_URL . $file . '?v=' . $version;
     }
 
     // Escape text before showing it in HTML, so user input can't run as code

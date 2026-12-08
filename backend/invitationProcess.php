@@ -1,7 +1,7 @@
 <?php
     // A staff member accepts or declines an invitation (screen 05.03)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/invitations.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/invitations.php';
 
     $user = currentUser();
     if ($user == null || $user['role_name'] != 'staff member') {
