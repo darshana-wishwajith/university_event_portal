@@ -99,7 +99,7 @@
                 </div>
 
                 <div class="flex flex-col gap-2">
-                    <p class="overline text-primary-600"><?php echo e($event_data['category_name']); ?> &middot; <?php echo e(organiserName($event_data)); ?></p>
+                    <p class="eyebrow text-primary-600"><?php echo e($event_data['category_name']); ?> &middot; <?php echo e(organiserName($event_data)); ?></p>
                     <h1 class="text-3xl md:text-4xl text-neutral-900"><?php echo e($event_data['event_name']); ?></h1>
                 </div>
 

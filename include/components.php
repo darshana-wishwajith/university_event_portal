@@ -92,7 +92,7 @@
 
         // Body: organiser, title, date, time and venue
         $html .= '<div class="flex flex-col flex-1 gap-3 p-[18px]">';
-        $html .= '<p class="overline text-primary-700">' . e($event['category_name']) . ' &middot; ' . e(organiserName($event)) . '</p>';
+        $html .= '<p class="eyebrow text-primary-700 truncate">' . e($event['category_name']) . ' &middot; ' . e(organiserName($event)) . '</p>';
         $html .= '<h4 class="text-neutral-900 leading-snug line-clamp-2">' . e($event['event_name']) . '</h4>';
         $html .= '<div class="flex flex-col gap-2 text-[13px] text-neutral-600">';
         $html .= '<span class="flex items-center gap-2">' . icon('calendar', 'w-4 h-4 text-neutral-500') . e(niceDate($event['event_date'])) . '</span>';
@@ -260,12 +260,12 @@
                                 <p class="text-xs text-neutral-500">' . e($ticket['registration_number'] ?? 'Guest') . '</p>
                             </div>
                         </div>
-                        <span class="overline px-2.5 py-1 rounded-full bg-neutral-900 text-white">Admit 1</span>
+                        <span class="eyebrow px-2.5 py-1 rounded-full bg-neutral-900 text-white">Admit 1</span>
                     </div>
                 </div>
             </div>
             <div class="flex flex-col items-center justify-center gap-2.5 p-5 sm:w-[200px] bg-primary-50 border-t-2 sm:border-t-0 sm:border-l-2 border-dashed border-neutral-300">
-                <p class="overline text-primary-700">' . ($isValid ? 'Scan at entrance' : 'Not valid') . '</p>
+                <p class="eyebrow text-primary-700">' . ($isValid ? 'Scan at entrance' : 'Not valid') . '</p>
                 <div class="p-2 rounded-[10px] border border-neutral-200 bg-white">
                     <div class="ticket-qr w-[128px] h-[128px]" data-code="' . e($ticket['ticket_code']) . '"></div>
                 </div>

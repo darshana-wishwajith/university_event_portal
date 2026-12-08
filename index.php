@@ -13,16 +13,6 @@
         .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
         .reveal.shown { opacity: 1; transform: none; }
 
-        /* The small cards next to the hero event move up and down slowly */
-        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .floaty { animation: floaty 5s ease-in-out infinite; }
-        .floaty-late { animation: floaty 6s ease-in-out 1.5s infinite; }
-
-        /* Thin grid lines behind the hero */
-        .hero-grid {
-            background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-            background-size: 48px 48px;
-        }
     </style>
 </head>
 
@@ -56,26 +46,20 @@
 
     <main class="flex-1">
         <!-- ============ Hero ============ -->
-        <section class="relative overflow-hidden bg-neutral-900">
-            <!-- Background: grid lines and two soft orange lights -->
-            <div class="absolute inset-0 hero-grid"></div>
-            <div class="absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full bg-primary-500/30 blur-[120px]"></div>
-            <div class="absolute -bottom-48 right-0 w-[560px] h-[560px] rounded-full bg-primary-600/25 blur-[140px]"></div>
-
-            <div class="relative flex flex-col lg:flex-row items-center gap-14 px-5 md:px-10 xl:px-[120px] pt-16 pb-20 lg:pt-24 lg:pb-28 max-w-[1440px] mx-auto">
-                <div class="flex flex-col gap-6 flex-1">
-                    <span class="self-start inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-primary-200">
-                        <span class="w-2 h-2 rounded-full bg-primary-400 animate-pulse"></span>
+        <section class="bg-white border-b border-neutral-100">
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-12 lg:gap-16 px-5 md:px-10 xl:px-[120px] py-14 lg:py-20 max-w-[1440px] mx-auto">
+                <div class="flex flex-col gap-6 min-w-0">
+                    <span class="self-start inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 text-xs font-semibold text-primary-700">
+                        <?php echo icon('calendar', 'w-4 h-4'); ?>
                         Rajarata University of Sri Lanka
                     </span>
-                    <h1 class="text-[40px] md:text-6xl leading-[1.08] tracking-tight text-white max-w-[640px]">
-                        Never miss what's happening
-                        <span class="bg-gradient-to-r from-primary-300 via-primary-400 to-primary-500 bg-clip-text text-transparent">on campus</span>
+                    <h1 class="text-[38px] md:text-[54px] leading-[1.1] tracking-tight text-neutral-900 max-w-[620px]">
+                        Never miss what's happening <span class="text-primary-500">on campus</span>
                     </h1>
-                    <p class="text-base md:text-lg leading-7 text-neutral-300 max-w-[540px]">Discover, register and get your QR ticket for every university event in one place, from tech expos and research weeks to film nights and sports meets.</p>
+                    <p class="text-base md:text-lg leading-7 text-neutral-600 max-w-[540px]">Discover, register and get your QR ticket for every university event in one place, from tech expos and research weeks to film nights and sports meets.</p>
 
                     <!-- Search goes to the browse page -->
-                    <form action="events.php" method="GET" class="flex items-center gap-2 max-w-[560px] p-1.5 pl-4 rounded-2xl bg-white shadow-2xl shadow-black/30">
+                    <form action="events.php" method="GET" class="flex items-center gap-2 max-w-[560px] p-1.5 pl-4 rounded-xl bg-white border border-neutral-200 shadow-sm focus-within:border-primary-500 focus-within:ring-4 focus-within:ring-primary-500/15">
                         <?php echo icon('search', 'w-5 h-5 text-neutral-400 shrink-0'); ?>
                         <input type="search" name="search" placeholder="Search events, clubs, venues..." class="flex-1 min-w-0 h-11 bg-transparent outline-none text-sm" aria-label="Search events">
                         <button type="submit" class="btn btn-primary">Search</button>
@@ -83,42 +67,26 @@
 
                     <div class="flex flex-wrap items-center gap-3">
                         <a href="events.php" class="btn btn-primary">Browse events <?php echo icon('arrow-right', 'w-[18px] h-[18px]'); ?></a>
-                        <a href="becomeSponsor.php" class="btn bg-white/10 border border-white/20 text-white hover:bg-white/20">Become a sponsor</a>
+                        <a href="becomeSponsor.php" class="btn btn-outline">Become a sponsor</a>
                     </div>
 
                     <!-- Stats -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 mt-2 border-t border-white/10 max-w-[560px]">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 mt-2 border-t border-neutral-100 max-w-[560px]">
                         <?php foreach ([[$eventCount, 'Events'], [$userCount, 'Members'], [$ticketCount, 'Tickets issued'], [$sponsorCount, 'Sponsors']] as $stat) { ?>
                             <div>
-                                <p class="text-2xl font-bold text-white" data-count="<?php echo (int)$stat[0]; ?>"><?php echo (int)$stat[0]; ?></p>
-                                <p class="text-xs text-neutral-400"><?php echo $stat[1]; ?></p>
+                                <p class="text-2xl font-bold text-neutral-900" data-count="<?php echo (int)$stat[0]; ?>"><?php echo (int)$stat[0]; ?></p>
+                                <p class="text-xs text-neutral-500"><?php echo $stat[1]; ?></p>
                             </div>
                         <?php } ?>
                     </div>
                 </div>
 
-                <!-- Featured (soonest) event with two small floating cards -->
+                <!-- The soonest event, on a soft panel -->
                 <?php if ($featured) { ?>
-                    <div class="relative w-full max-w-[360px] lg:mr-8">
-                        <div class="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-primary-400/40 to-transparent blur-xl"></div>
-                        <div class="relative">
-                            <p class="overline text-primary-200 mb-3">Coming up next</p>
+                    <div class="hidden lg:flex justify-center p-8 xl:p-10 rounded-[28px] bg-neutral-50 border border-neutral-100">
+                        <div class="w-full max-w-[360px] flex flex-col gap-3">
+                            <p class="eyebrow text-neutral-500">Coming up next</p>
                             <?php echo eventCard($featured); ?>
-                        </div>
-
-                        <div class="floaty hidden sm:flex absolute -left-16 top-24 items-center gap-3 p-3 pr-4 rounded-2xl bg-white shadow-xl">
-                            <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-success-50 text-success-600"><?php echo icon('check-circle', 'w-5 h-5'); ?></span>
-                            <span>
-                                <span class="block text-xs font-semibold text-neutral-900">Ticket confirmed</span>
-                                <span class="block text-[11px] text-neutral-500">QR code sent to your email</span>
-                            </span>
-                        </div>
-                        <div class="floaty-late hidden sm:flex absolute -right-10 bottom-28 items-center gap-3 p-3 pr-4 rounded-2xl bg-white shadow-xl">
-                            <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50 text-primary-600"><?php echo icon('users', 'w-5 h-5'); ?></span>
-                            <span>
-                                <span class="block text-xs font-semibold text-neutral-900"><?php echo (int)$featured['registered_count']; ?> registered</span>
-                                <span class="block text-[11px] text-neutral-500">Join them today</span>
-                            </span>
                         </div>
                     </div>
                 <?php } ?>
@@ -126,11 +94,12 @@
         </section>
 
         <!-- ============ Categories ============ -->
-        <section class="relative -mt-10 px-5 md:px-10 xl:px-[120px] max-w-[1440px] mx-auto">
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <section class="px-5 md:px-10 xl:px-[120px] pt-14 w-full max-w-[1440px] mx-auto">
+            <h3 class="mb-5 text-neutral-900">Browse by category</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 <?php while ($category = $category_rs->fetch_assoc()) {
                     $iconName = $categoryIcons[strtolower($category['category_name'])] ?? 'calendar'; ?>
-                    <a href="events.php?category=<?php echo (int)$category['category_id']; ?>" class="group flex items-center gap-3 p-4 rounded-2xl bg-white border border-neutral-100 shadow-lg shadow-neutral-900/5 hover:-translate-y-1 hover:border-primary-200 transition">
+                    <a href="events.php?category=<?php echo (int)$category['category_id']; ?>" class="group flex items-center gap-3 p-4 rounded-2xl bg-white border border-neutral-200 hover:border-primary-300 hover:shadow-md transition">
                         <span class="flex items-center justify-center w-11 h-11 shrink-0 rounded-xl bg-primary-50 text-primary-600 group-hover:bg-primary-500 group-hover:text-white transition-colors"><?php echo icon($iconName, 'w-5 h-5'); ?></span>
                         <span class="min-w-0">
                             <span class="block text-sm font-semibold text-neutral-900 truncate"><?php echo e($category['category_name']); ?></span>
@@ -141,12 +110,12 @@
             </div>
         </section>
 
-        <div class="flex flex-col gap-24 px-5 md:px-10 xl:px-[120px] py-20 max-w-[1440px] mx-auto">
+        <div class="flex flex-col gap-24 px-5 md:px-10 xl:px-[120px] pt-16 pb-20 max-w-[1440px] mx-auto">
             <!-- ============ Upcoming events ============ -->
             <section class="reveal flex flex-col gap-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <p class="overline text-primary-600">What's on</p>
+                        <p class="eyebrow text-primary-600">What's on</p>
                         <h2 class="mt-2 text-3xl md:text-4xl text-neutral-900">Upcoming events</h2>
                         <p class="mt-2 text-neutral-600">Handpicked events from every faculty, society and club.</p>
                     </div>
@@ -167,7 +136,7 @@
             <!-- ============ How it works ============ -->
             <section class="reveal flex flex-col gap-10">
                 <div class="text-center max-w-[600px] mx-auto">
-                    <p class="overline text-primary-600">How it works</p>
+                    <p class="eyebrow text-primary-600">How it works</p>
                     <h2 class="mt-2 text-3xl md:text-4xl text-neutral-900">From notice board to dashboard</h2>
                     <p class="mt-3 text-neutral-600">No more missed posters or paper forms. Three steps and you're in.</p>
                 </div>
@@ -192,7 +161,7 @@
             <!-- ============ For every role ============ -->
             <section class="reveal grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                 <div class="flex flex-col gap-4">
-                    <p class="overline text-primary-600">Built for everyone</p>
+                    <p class="eyebrow text-primary-600">Built for everyone</p>
                     <h2 class="text-3xl md:text-4xl text-neutral-900">One portal for the whole university</h2>
                     <p class="text-neutral-600 leading-7">Students, staff, organisers and sponsors each get their own dashboard with exactly the tools they need.</p>
                     <div class="flex flex-wrap gap-3 pt-2">
@@ -222,7 +191,7 @@
             <section class="reveal flex flex-col gap-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <p class="overline text-primary-600">Notice board</p>
+                        <p class="eyebrow text-primary-600">Notice board</p>
                         <h2 class="mt-2 text-3xl md:text-4xl text-neutral-900">Latest announcements</h2>
                         <p class="mt-2 text-neutral-600">Campus notices that don't need registration.</p>
                     </div>

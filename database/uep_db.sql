@@ -5,7 +5,7 @@
 --   phpMyAdmin > Import > choose uep_db.sql, or
 --   mysql -u root -p < database/uep_db.sql
 --
--- It already includes every change from database/migrations (01 to 11).
+-- It already includes every change from database/migrations (01 to 12).
 -- All sample accounts use the password  Test@1234  (see README.md).
 -- =====================================================================
 
@@ -201,6 +201,8 @@ DROP TABLE IF EXISTS `department`;
 CREATE TABLE `department` (
   `department_id` int NOT NULL,
   `department_name` varchar(45) NOT NULL,
+  `short_name` varchar(10) DEFAULT NULL,
+  `degree_programme` varchar(150) DEFAULT NULL,
   `faculty` int NOT NULL,
   PRIMARY KEY (`department_id`),
   KEY `fk_department_faculty_idx` (`faculty`),
@@ -214,7 +216,7 @@ CREATE TABLE `department` (
 
 LOCK TABLES `department` WRITE;
 /*!40000 ALTER TABLE `department` DISABLE KEYS */;
-INSERT INTO `department` VALUES (1,'infomation & communication technology',1),(2,'electrical & electronic technology',1),(3,'meterials technology',1),(4,'bio process technology',1),(5,'food technology',1),(6,'physical sciences',2),(7,'biological sciences',2),(8,'chemical sciences',2),(9,'computing',2),(10,'health promotion',2),(11,'archaeology and heritage management',3),(12,'english language teaching',3),(13,'Social Sciences',3),(14,'languages',3),(15,'humanities',3),(16,'environmental management',3),(17,'economics',3),(18,'information technology',3),(19,'accountancy and finance',4),(20,'human resource management',4),(21,'tourism and hospitality management',4),(22,'marketing management',4),(23,'business management',4),(24,'information systems',4),(25,'anatomy',5),(26,'biochemistry',5),(27,'community medicine',5),(28,'family medicine',5),(29,'forensic medicine',5),(30,'gynaecology and obstetrics',5),(31,'medical education',5),(32,'medicine',5),(33,'microbiology',5),(34,'pathology',5),(35,'Paediatrics',5),(36,'parasitology',5),(37,'pharmacology',5),(38,'physiology',5),(39,'psychiatry',5),(40,'radiology & anesthesiology',5),(41,'surgery',5),(42,'Agricultural Engineering',6),(43,'Soil Science',6),(44,'Agricultural Systems',6),(45,'Animal and Food Sciences',6),(46,'Plant Sciences',6);
+INSERT INTO `department` VALUES (1,'information & communication technology','ICT','Bachelor of Information and Communication Technology Honours',1),(2,'electrical & electronic technology','EET','Bachelor of Engineering Technology Honours in Electrical and Electronic Technology',1),(3,'materials technology','MTT','Bachelor of Engineering Technology Honours in Materials Technology',1),(4,'bioprocess technology','BPT','Bachelor of Biosystems Technology Honours in Bioprocess Technology',1),(5,'food technology','FDT','Bachelor of Biosystems Technology Honours in Food Technology',1),(6,'physical sciences',NULL,NULL,2),(7,'biological sciences',NULL,NULL,2),(8,'chemical sciences',NULL,NULL,2),(9,'computing',NULL,NULL,2),(10,'health promotion',NULL,NULL,2),(11,'archaeology and heritage management',NULL,NULL,3),(12,'english language teaching',NULL,NULL,3),(13,'Social Sciences',NULL,NULL,3),(14,'languages',NULL,NULL,3),(15,'humanities',NULL,NULL,3),(16,'environmental management',NULL,NULL,3),(17,'economics',NULL,NULL,3),(18,'information technology',NULL,NULL,3),(19,'accountancy and finance',NULL,NULL,4),(20,'human resource management',NULL,NULL,4),(21,'tourism and hospitality management',NULL,NULL,4),(22,'marketing management',NULL,NULL,4),(23,'business management',NULL,NULL,4),(24,'information systems',NULL,NULL,4),(25,'anatomy',NULL,NULL,5),(26,'biochemistry',NULL,NULL,5),(27,'community medicine',NULL,NULL,5),(28,'family medicine',NULL,NULL,5),(29,'forensic medicine',NULL,NULL,5),(30,'gynaecology and obstetrics',NULL,NULL,5),(31,'medical education',NULL,NULL,5),(32,'medicine',NULL,NULL,5),(33,'microbiology',NULL,NULL,5),(34,'pathology',NULL,NULL,5),(35,'Paediatrics',NULL,NULL,5),(36,'parasitology',NULL,NULL,5),(37,'pharmacology',NULL,NULL,5),(38,'physiology',NULL,NULL,5),(39,'psychiatry',NULL,NULL,5),(40,'radiology & anesthesiology',NULL,NULL,5),(41,'surgery',NULL,NULL,5),(42,'Agricultural Engineering',NULL,NULL,6),(43,'Soil Science',NULL,NULL,6),(44,'Agricultural Systems',NULL,NULL,6),(45,'Animal and Food Sciences',NULL,NULL,6),(46,'Plant Sciences',NULL,NULL,6);
 /*!40000 ALTER TABLE `department` ENABLE KEYS */;
 UNLOCK TABLES;
 

@@ -156,7 +156,7 @@
   .badge-neutral { @apply bg-neutral-100 text-neutral-600; }
 
   /* Small uppercase label above titles */
-  @utility overline {
+  @utility eyebrow {
     @apply text-[11px] font-semibold uppercase tracking-[0.06em];
   }
 

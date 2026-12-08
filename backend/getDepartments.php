@@ -11,7 +11,12 @@
     for($i=1; $i<=$department_count; $i++){
         $department_data = $departments_result->fetch_assoc();
         ?>
-            <option value="<?php echo $department_data['department_id']; ?>"><?php echo ucwords($department_data['department_name']); ?></option>
+            <option value="<?php echo $department_data['department_id']; ?>"><?php echo ucwords($department_data['department_name']); ?><?php
+                // Show the short code too, for example (ICT)
+                if ($department_data['short_name'] != '') {
+                    echo ' (' . $department_data['short_name'] . ')';
+                }
+            ?></option>
         <?php
     }
 ?>
