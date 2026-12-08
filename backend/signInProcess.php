@@ -53,6 +53,12 @@
         exit();
     }
 
+    // Admins that the super admin switched off can't sign in either
+    if(isset($user_data['is_active']) && $user_data['is_active'] == 0){
+        echo json_encode(["success" => true, "redirect" => "accountStatus.php?state=deactivated"]);
+        exit();
+    }
+
     // Never keep the password in the session
     unset($user_data['password']);
     unset($user_data['verification_code']);

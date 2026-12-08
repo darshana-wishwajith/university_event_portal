@@ -84,19 +84,6 @@
         return strtoupper($letters);
     }
 
-    // Short role name under the person's name in the top bar
-    function roleLabel($roleName) {
-        $labels = [
-            'internal student' => 'Student',
-            'external user' => 'External user',
-            'staff member' => 'Academic staff',
-            'sponsor' => 'Sponsor',
-            'admin' => 'Admin',
-            'super admin' => 'Super Admin',
-        ];
-        return $labels[$roleName] ?? ucwords($roleName);
-    }
-
     // "Good morning", "Good afternoon" or "Good evening" depending on the time
     function greeting() {
         $hour = (int)date('G');

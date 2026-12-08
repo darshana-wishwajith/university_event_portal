@@ -175,6 +175,19 @@
         return $user['f_name'] . ' ' . $user['l_name'];
     }
 
+    // Short role name under the person's name in the top bar
+    function roleLabel($roleName) {
+        $labels = [
+            'internal student' => 'Student',
+            'external user' => 'External user',
+            'staff member' => 'Academic staff',
+            'sponsor' => 'Sponsor',
+            'admin' => 'Admin',
+            'super admin' => 'Super Admin',
+        ];
+        return $labels[$roleName] ?? ucwords($roleName);
+    }
+
     // Format money like "LKR 1,500"
     function money($amount) {
         return 'LKR ' . number_format((float)$amount);

@@ -133,4 +133,30 @@
             </div>
         </div>';
     }
+    // A random temporary password like "Uep-4f9a2c71!" (it has a number and a symbol, like our rules ask)
+    function makeTemporaryPassword() {
+        return 'Uep-' . bin2hex(random_bytes(4)) . '!';
+    }
+
+    // Emails sent by the super admin about an account.
+    // $type: 'new' (account created), 'reset' (new password) or 'approved' (sponsor account approved)
+    function sendAccountEmail($email, $name, $type, $temporaryPassword = '') {
+        include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
+
+        if ($type == 'approved') {
+            $subject = "Your sponsor account is ready";
+            $intro = "Hi " . e($name) . ", an admin approved your sponsor account. You can now sign in and send sponsorship proposals.";
+            $content = '';
+        } else {
+            $subject = $type == 'new' ? "Your University Event Portal account" : "Your password was reset";
+            $intro = $type == 'new'
+                ? "Hi " . e($name) . ", an account was made for you. Sign in with this temporary password and change it in Settings."
+                : "Hi " . e($name) . ", the super admin reset your password. Sign in with this temporary password and change it in Settings.";
+            $content = emailFacts(['Email' => e($email), 'Temporary password' => e($temporaryPassword)]);
+        }
+
+        $html = emailTemplate($subject, $intro, $content, "Sign in", siteUrl() . "signin.php");
+        $mail = new Email();
+        return $mail->send($subject, $html, $email);
+    }
 ?>
