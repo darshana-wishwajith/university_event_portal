@@ -53,6 +53,13 @@
                 <input type="tel" id="phone" class="input" maxlength="10" value="<?php echo e($profile['whatsapp_number']); ?>">
                 <p class="field-error hidden" id="phoneError"></p>
             </div>
+            <?php if ($user['role_name'] == 'sponsor') { ?>
+                <div>
+                    <label for="organisation" class="field-label">Organisation</label>
+                    <input type="text" id="organisation" class="input" maxlength="100" value="<?php echo e($profile['organisation']); ?>">
+                    <p class="field-error hidden" id="organisationError"></p>
+                </div>
+            <?php } ?>
             <?php if (isset($department_rs)) { ?>
                 <div>
                     <label for="department" class="field-label">Department</label>
@@ -114,10 +121,13 @@
             clearFieldError("adminName");
             data.name = document.getElementById("adminName").value;
         <?php } else { ?>
-            ["fname", "lname", "phone"].forEach(clearFieldError);
+            ["fname", "lname", "phone", "organisation"].forEach(clearFieldError);
             data.fname = document.getElementById("fname").value;
             data.lname = document.getElementById("lname").value;
             data.phone = document.getElementById("phone").value;
+            if (document.getElementById("organisation")) {
+                data.organisation = document.getElementById("organisation").value;
+            }
             if (document.getElementById("department")) {
                 data.department = document.getElementById("department").value;
             }

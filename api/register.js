@@ -17,6 +17,7 @@ function userTypeChange() {
   document.getElementById("studentFields").classList.toggle("hidden", !isStudent);
   document.getElementById("regNumberField").classList.toggle("hidden", !isStudent);
   document.getElementById("whatsappField").classList.toggle("col-span-2", !isStudent);
+  document.getElementById("organisationField").classList.toggle("hidden", selectedUserType() != 5);
 
   // Students use their university email, others can use any email
   document.getElementById("emailLabel").textContent = isStudent ? "University email" : "Email address";
@@ -91,7 +92,7 @@ function loadDepartments(facultyID) {
 
 // Send the whole form to the server
 function register() {
-  const allFields = ["fname", "lname", "regemail", "dob", "faculty", "department", "regnumber", "wanumber", "regPassword", "agreement"];
+  const allFields = ["fname", "lname", "regemail", "dob", "faculty", "department", "regnumber", "organisation", "wanumber", "regPassword", "agreement"];
   allFields.forEach(function (id) {
     if (document.getElementById(id + "Error")) {
       clearFieldError(id);
@@ -116,6 +117,7 @@ function register() {
   formData.append("faculty", document.getElementById("faculty").value);
   formData.append("department", document.getElementById("department").value);
   formData.append("regnumber", document.getElementById("regnumber").value);
+  formData.append("organisation", document.getElementById("organisation").value);
   formData.append("wanumber", document.getElementById("wanumber").value);
   formData.append("regPassword", document.getElementById("regPassword").value);
 

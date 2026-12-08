@@ -135,6 +135,13 @@ if (currentUser() != null) {
             </div>
         </div>
 
+        <!-- Only sponsors give their company name -->
+        <div id="organisationField" class="hidden">
+            <label for="organisation" class="field-label">Organisation</label>
+            <input type="text" id="organisation" class="input" placeholder="Your company name" maxlength="100">
+            <p class="field-error hidden" id="organisationError"></p>
+        </div>
+
         <div class="grid grid-cols-2 gap-3">
             <div id="regNumberField">
                 <label for="regnumber" class="field-label">Registration no.</label>

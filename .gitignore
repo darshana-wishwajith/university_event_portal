@@ -4,3 +4,4 @@ vendor
 *.bak.php
 email/outbox/
 assets/Uploads/Gallery/
+assets/Uploads/Proposals/

@@ -16,10 +16,10 @@
                     `department`.`department_name`,
                     (SELECT COUNT(*) FROM `event_registration` r
                         WHERE r.`event_event_id` = `event`.`event_id` AND r.`status` = 'registered') AS `registered_count`,
-                    (SELECT COALESCE(SUM(sr.`amount`), 0) FROM `Sponsorship` s
+                    (SELECT COALESCE(SUM(sr.`amount`), 0) FROM `sponsorship` s
                         INNER JOIN `sponsorship_request` sr ON s.`sponsorship_request` = sr.`sponsorship_request_id`
                         WHERE s.`event_event_id` = `event`.`event_id` AND sr.`approval_status` = 2) AS `sponsored_amount`,
-                    (SELECT COUNT(*) FROM `Sponsorship` s
+                    (SELECT COUNT(*) FROM `sponsorship` s
                         INNER JOIN `sponsorship_request` sr ON s.`sponsorship_request` = sr.`sponsorship_request_id`
                         WHERE s.`event_event_id` = `event`.`event_id` AND sr.`approval_status` = 2) AS `sponsor_count`
                 FROM `event`

@@ -134,6 +134,7 @@
             'send' => '<path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/>',
             'qr' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>',
             'menu' => '<path d="M3 6h18M3 12h18M3 18h18"/>',
+            'paperclip' => '<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
             'wallet' => '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 11h-5a2 2 0 0 0 0 4h5z"/>',
             'trending-up' => '<path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6"/>',
         ];

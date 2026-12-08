@@ -14,6 +14,9 @@
 
     // Line under the name: registration number, faculty and department for students
     $details = [];
+    if ($profile['organisation']) {
+        $details[] = $profile['organisation'];
+    }
     if ($profile['registration_number']) {
         $details[] = $profile['registration_number'];
     }
@@ -29,8 +32,8 @@
 
     // Two numbers that fit each role
     if ($user['role_name'] == 'sponsor') {
-        $stat1 = ['briefcase', 'Proposals sent', Database::prepared("SELECT COUNT(*) AS `total` FROM `Sponsorship` WHERE `user_email` = ?", "s", [$email])->fetch_assoc()['total']];
-        $stat2 = ['check-circle', 'Approved', Database::prepared("SELECT COUNT(*) AS `total` FROM `Sponsorship` INNER JOIN `sponsorship_request` ON `Sponsorship`.`sponsorship_request` = `sponsorship_request`.`sponsorship_request_id` WHERE `user_email` = ? AND `approval_status` = 2", "s", [$email])->fetch_assoc()['total']];
+        $stat1 = ['briefcase', 'Proposals sent', Database::prepared("SELECT COUNT(*) AS `total` FROM `sponsorship` WHERE `user_email` = ?", "s", [$email])->fetch_assoc()['total']];
+        $stat2 = ['check-circle', 'Approved', Database::prepared("SELECT COUNT(*) AS `total` FROM `sponsorship` INNER JOIN `sponsorship_request` ON `sponsorship`.`sponsorship_request` = `sponsorship_request`.`sponsorship_request_id` WHERE `user_email` = ? AND `approval_status` = 2", "s", [$email])->fetch_assoc()['total']];
     } else {
         $stat1 = ['calendar', 'Events attended', Database::prepared("SELECT COUNT(*) AS `total` FROM `event_registration` INNER JOIN `event` ON `event_registration`.`event_event_id` = `event`.`event_id` WHERE `user_email` = ? AND `status` = 'registered' AND `event_date` < CURDATE()", "s", [$email])->fetch_assoc()['total']];
         $stat2 = ['message', 'Reviews', Database::prepared("SELECT COUNT(*) AS `total` FROM `event_feedback` WHERE `user` = ?", "s", [$email])->fetch_assoc()['total']];

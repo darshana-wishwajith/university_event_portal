@@ -12,6 +12,7 @@ $regemail = trim($_POST['regemail'] ?? '');
 $faculty = $_POST['faculty'] ?? '';
 $department = $_POST['department'] ?? '';
 $regnumber = strtoupper(trim($_POST['regnumber'] ?? ''));
+$organisation = trim($_POST['organisation'] ?? '');
 $wanumber = trim($_POST['wanumber'] ?? '');
 $regPassword = $_POST['regPassword'] ?? '';
 
@@ -62,6 +63,11 @@ if ($usertype == "2") {
     }
 }
 
+// Sponsors must give the name of their company
+if ($usertype == "5" && (strlen($organisation) < 2 || strlen($organisation) > 100)) {
+    $errors['organisation'] = "Enter your organisation name.";
+}
+
 // Sri Lankan mobile numbers have 10 digits, for example 0712345678
 if (!preg_match('/^0[0-9]{9}$/', $wanumber)) {
     $errors['wanumber'] = "Enter a 10 digit number like 0712345678.";
@@ -84,6 +90,9 @@ if ($usertype != "2") {
     $department = null;
     $regnumber = null;
 }
+if ($usertype != "5") {
+    $organisation = null;
+}
 
 // New sponsors wait for an admin to approve them (1 = active, 3 = pending)
 $status = $usertype == "5" ? 3 : 1;
@@ -92,9 +101,9 @@ $status = $usertype == "5" ? 3 : 1;
 $hashedPassword = password_hash($regPassword, PASSWORD_DEFAULT);
 
 Database::prepared(
-    "INSERT INTO `user` (`user_role_id`, `f_name`, `l_name`, `dob`, `gender_id`, `email`, `faculty_id`, `department_id`, `registration_number`, `whatsapp_number`, `password`, `status_id`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-    "isssisiisssi",
-    [$usertype, $fname, $lname, $dob, $gender, $regemail, $faculty, $department, $regnumber, $wanumber, $hashedPassword, $status]
+    "INSERT INTO `user` (`user_role_id`, `f_name`, `l_name`, `dob`, `gender_id`, `email`, `faculty_id`, `department_id`, `registration_number`, `organisation`, `whatsapp_number`, `password`, `status_id`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "isssisiissssi",
+    [$usertype, $fname, $lname, $dob, $gender, $regemail, $faculty, $department, $regnumber, $organisation, $wanumber, $hashedPassword, $status]
 );
 
 // Sponsors see the "awaiting approval" page, others go to sign in

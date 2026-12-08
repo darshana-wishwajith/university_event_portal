@@ -226,3 +226,74 @@ function answerInvitation(invitationId, answer, button) {
     }
   });
 }
+
+// ---------- Sponsor proposals ----------
+
+// Save a draft or submit the proposal form. A FormData is used because it can carry the file.
+function saveProposal(action, button) {
+  ["proposalEvent", "amount", "offer", "returnRequest", "attachment"].forEach(clearFieldError);
+  hideFormAlert("proposalAlert");
+
+  const formData = new FormData();
+  formData.append("action", action);
+  formData.append("sponsorshipId", document.getElementById("sponsorshipId").value);
+  formData.append("eventId", document.getElementById("proposalEvent").value);
+  formData.append("amount", document.getElementById("amount").value);
+  formData.append("type", document.getElementById("sponsorshipType").value);
+  formData.append("offer", document.getElementById("offer").value);
+  formData.append("returnRequest", document.getElementById("returnRequest").value);
+
+  const file = document.getElementById("attachment").files[0];
+  if (file) {
+    formData.append("attachment", file);
+  }
+
+  setButtonLoading(button, true, action == "draft" ? "Saving..." : "Sending...");
+  sendToServer("backend/proposalProcess.php", formData, function (result) {
+    setButtonLoading(button, false);
+    if (result.success) {
+      window.location = result.redirect;
+    } else if (result.errors) {
+      for (const field in result.errors) {
+        setFieldError(field, result.errors[field]);
+      }
+      showFormAlert("proposalAlert", "Check the form", "Some details need fixing before we can save.");
+    } else {
+      alert(result.message);
+    }
+  });
+}
+
+// Withdraw a proposal from the popup
+function withdrawProposal(sponsorshipId) {
+  const button = document.getElementById("withdrawBtn");
+  setButtonLoading(button, true, "Withdrawing...");
+  sendToServer("backend/proposalProcess.php", { action: "withdraw", sponsorshipId: sponsorshipId }, function (result) {
+    setButtonLoading(button, false);
+    closeModal("withdrawModal");
+    if (result.success) {
+      location.reload();
+    } else {
+      alert(result.message);
+    }
+  });
+}
+
+// ---------- Messages (sponsors and admins) ----------
+function sendChatMessage(sponsorshipId) {
+  const button = document.getElementById("sendMessageBtn");
+  const message = document.getElementById("chatMessage").value;
+  clearFieldError("chatMessage");
+
+  setButtonLoading(button, true, "Sending...");
+  sendToServer("backend/messageProcess.php", { sponsorshipId: sponsorshipId, message: message }, function (result) {
+    setButtonLoading(button, false);
+    if (result.success) {
+      location.reload();
+    } else if (result.errors) {
+      setFieldError("chatMessage", result.errors.chatMessage);
+    } else {
+      alert(result.message);
+    }
+  });
+}

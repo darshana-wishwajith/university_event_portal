@@ -20,10 +20,10 @@
 
     // Approved sponsors of this event
     $sponsor_rs = Database::prepared(
-        "SELECT `user`.`f_name`, `user`.`l_name`, `sponsorship_request`.`amount` FROM `Sponsorship`
-         INNER JOIN `sponsorship_request` ON `Sponsorship`.`sponsorship_request` = `sponsorship_request`.`sponsorship_request_id`
-         INNER JOIN `user` ON `Sponsorship`.`user_email` = `user`.`email`
-         WHERE `Sponsorship`.`event_event_id` = ? AND `sponsorship_request`.`approval_status` = 2",
+        "SELECT `user`.`f_name`, `user`.`l_name`, `user`.`organisation`, `sponsorship_request`.`amount` FROM `sponsorship`
+         INNER JOIN `sponsorship_request` ON `sponsorship`.`sponsorship_request` = `sponsorship_request`.`sponsorship_request_id`
+         INNER JOIN `user` ON `sponsorship`.`user_email` = `user`.`email`
+         WHERE `sponsorship`.`event_event_id` = ? AND `sponsorship_request`.`approval_status` = 2",
         "i", [$eventId]);
 
     // Approved feedback for this event, newest first
@@ -114,7 +114,7 @@
                         <p class="text-[13px] text-neutral-500 mb-4"><?php echo $sponsor_rs->num_rows; ?> sponsor<?php echo $sponsor_rs->num_rows == 1 ? ' has' : 's have'; ?> backed this event</p>
                         <div class="flex flex-wrap gap-3">
                             <?php while ($sponsor = $sponsor_rs->fetch_assoc()) { ?>
-                                <span class="flex items-center justify-center h-14 px-5 rounded-xl bg-neutral-50 text-sm font-semibold text-neutral-600"><?php echo e($sponsor['f_name'] . ' ' . $sponsor['l_name']); ?></span>
+                                <span class="flex items-center justify-center h-14 px-5 rounded-xl bg-neutral-50 text-sm font-semibold text-neutral-600"><?php echo e($sponsor['organisation'] ?? ($sponsor['f_name'] . ' ' . $sponsor['l_name'])); ?></span>
                             <?php } ?>
                         </div>
                     </section>

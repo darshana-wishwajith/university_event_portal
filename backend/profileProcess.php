@@ -43,9 +43,20 @@
             if (!preg_match('/^0[0-9]{9}$/', $phone)) {
                 $errors['phone'] = "Enter a 10 digit number like 0712345678.";
             }
+            // Sponsors also have a company name
+            $isSponsor = $user['role_name'] == 'sponsor';
+            $organisation = trim($_POST['organisation'] ?? '');
+            if ($isSponsor && (strlen($organisation) < 2 || strlen($organisation) > 100)) {
+                $errors['organisation'] = "Enter your organisation name.";
+            }
             if (count($errors) > 0) {
                 echo json_encode(["success" => false, "errors" => $errors]);
                 exit();
+            }
+
+            if ($isSponsor) {
+                Database::prepared("UPDATE `user` SET `organisation` = ? WHERE `email` = ?", "ss", [$organisation, $email]);
+                $_SESSION['logged_in_user']['organisation'] = $organisation;
             }
 
             Database::prepared("UPDATE `user` SET `f_name` = ?, `l_name` = ?, `whatsapp_number` = ? WHERE `email` = ?", "ssss", [$fname, $lname, $phone, $email]);
