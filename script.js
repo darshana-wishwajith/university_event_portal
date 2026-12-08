@@ -453,10 +453,12 @@ function loadEvents(page = 1) {
 function facultyFilterChange(id) {
   // 1. Fetch Departments
   const xhr = new XMLHttpRequest();
-  xhr.open("GET", "departmentFilterProcess.php?f_id=" + id, true);
+  xhr.open("GET", "backend/getDepartments.php?facultyID=" + id, true);
   xhr.onreadystatechange = function () {
     if (this.readyState === 4 && this.status === 200) {
-      document.getElementById("departmentFilter").innerHTML = this.responseText;
+      // Keep "Department" as the first option so the filter can be cleared
+      document.getElementById("departmentFilter").innerHTML =
+        '<option value="0">Department</option>' + this.responseText;
       // 2. Load Events after departments are updated
       loadEvents(1);
     }
