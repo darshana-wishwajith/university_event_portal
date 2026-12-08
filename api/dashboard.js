@@ -179,3 +179,50 @@ function markAllRead(button) {
     location.reload();
   });
 }
+
+// ---------- Staff invitations ----------
+let openInvitationId = 0;
+
+// Fill the details popup with the data saved on the clicked button
+function openInvitation(button) {
+  const invitation = JSON.parse(button.dataset.invitation);
+  openInvitationId = invitation.id;
+
+  document.getElementById("invitationEvent").textContent = invitation.event;
+  document.getElementById("invitationFrom").textContent = invitation.from;
+  document.getElementById("invitationRole").textContent = invitation.role;
+  document.getElementById("invitationDate").textContent = invitation.date;
+  document.getElementById("invitationTime").textContent = invitation.time;
+  document.getElementById("invitationVenue").textContent = invitation.venue;
+  document.getElementById("invitationMessage").textContent = invitation.message || "No message.";
+
+  // Answered invitations can only be read, not changed
+  const note = document.getElementById("invitationNote");
+  const isWaiting = invitation.status == "invited";
+  note.value = invitation.note || "";
+  note.disabled = !isWaiting;
+  document.getElementById("invitationButtons").classList.toggle("hidden", !isWaiting);
+  clearFieldError("invitationNote");
+
+  openModal("invitationModal");
+}
+
+// Accept or decline. The note box only exists on the Invitations page
+function answerInvitation(invitationId, answer, button) {
+  const note = document.getElementById("invitationNote");
+  const data = { invitationId: invitationId, answer: answer, note: note ? note.value : "" };
+
+  setButtonLoading(button, true, answer == "accepted" ? "Accepting..." : "Declining...");
+  sendToServer("backend/invitationProcess.php", data, function (result) {
+    setButtonLoading(button, false);
+    if (result.success) {
+      location.reload();
+    } else if (result.errors) {
+      for (const field in result.errors) {
+        setFieldError(field, result.errors[field]);
+      }
+    } else {
+      alert(result.message);
+    }
+  });
+}
