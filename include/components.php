@@ -61,7 +61,7 @@
     function eventImage($event) {
         $path = $event['event_image_path'] ?? '';
         if ($path == '') {
-            $path = 'assets/Event_Images/event_img_placeholder.png';
+            $path = 'assets/Event_Images/event_img_placeholder.jpg';
         }
         return BASE_URL . $path;
     }
