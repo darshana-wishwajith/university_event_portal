@@ -6,10 +6,17 @@
 
     // Sign in first, then come back to this ticket
     if (currentUser() == null) {
-        header('Location: signin.php?redirect=' . urlencode('ticket.php?code=' . $code));
+        $back = isset($_GET['event']) ? 'ticket.php?event=' . (int)$_GET['event'] : 'ticket.php?code=' . $code;
+        header('Location: signin.php?redirect=' . urlencode($back));
         exit();
     }
     $user = currentUser();
+
+    // ticket.php?event=5 opens the newest ticket of this user for event 5
+    if (isset($_GET['event'])) {
+        $ticket_rs = Database::prepared("SELECT `ticket_code` FROM `event_ticket` WHERE `ticket_user_id` = ? AND `ticket_event_id` = ? ORDER BY `event_ticket_id` DESC LIMIT 1", "si", [$user['email'], (int)$_GET['event']]);
+        $code = $ticket_rs->fetch_assoc()['ticket_code'] ?? '';
+    }
 
     // Only the owner of the ticket can see it
     $ticket = findTicket($code);

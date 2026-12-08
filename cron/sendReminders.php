@@ -21,7 +21,8 @@
         INNER JOIN `event` ON `event_registration`.`event_event_id` = `event`.`event_id`
         WHERE `event`.`event_date` = DATE_ADD(CURDATE(), INTERVAL 1 DAY)
         AND `event_registration`.`status` = 'registered'
-        AND `event_registration`.`reminder_sent` = 0");
+        AND `event_registration`.`reminder_sent` = 0
+        AND `user`.`email_reminders` = 1");
 
     $sent = 0;
     while ($row = $rs->fetch_assoc()) {
@@ -41,6 +42,7 @@
         if ($mail->send("Reminder: " . $row['event_name'] . " is tomorrow", $html, $row['user_email'])) {
             // Remember it, so the same person doesn't get the reminder twice
             Database::prepared("UPDATE `event_registration` SET `reminder_sent` = 1 WHERE `user_email` = ? AND `event_event_id` = ?", "si", [$row['user_email'], $row['event_id']]);
+            addNotification($row['user_email'], 'Reminder: ' . $row['event_name'] . ' is tomorrow', 'Starts ' . niceTime($row['event_time']) . ' at ' . $row['event_venue'] . '. Bring your ticket.', 'bell', 'eventReview.php?eventId=' . $row['event_id'], 'reminder');
             $sent++;
         }
     }

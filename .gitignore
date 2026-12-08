@@ -3,3 +3,4 @@ vendor
 # Local backups that may contain passwords
 *.bak.php
 email/outbox/
+assets/Uploads/Gallery/

@@ -10,5 +10,9 @@ if (isset($_GET['logout']) && $_GET['logout'] == 'true') {
         header('Location: signin.php');
         exit();
     }
+    if (isset($_GET['redirect']) && $_GET['redirect'] == 'home') {
+        header('Location: index.php');
+        exit();
+    }
 }
 ?>

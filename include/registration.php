@@ -69,6 +69,10 @@
         $ticketCode = 'UEP-' . date('Y') . '-' . str_pad($ticketId, 5, '0', STR_PAD_LEFT);
         Database::prepared("UPDATE `event_ticket` SET `ticket_code` = ? WHERE `event_ticket_id` = ?", "si", [$ticketCode, $ticketId]);
 
+        // Tell the user in the dashboard too
+        $event = findEvent($eventId);
+        addNotification($email, 'Ticket ready', 'Your ticket for ' . $event['event_name'] . ' is ready.', 'ticket', 'ticket.php?code=' . $ticketCode);
+
         return $ticketCode;
     }
 

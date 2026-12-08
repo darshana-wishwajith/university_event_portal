@@ -569,7 +569,9 @@ function drawTicketQRCodes() {
 
 // Save the ticket on the page as a PDF file
 function downloadTicket(button) {
-  const ticket = document.querySelector(".ticket");
+  // Pages with many tickets put each one in a box with data-ticket-wrap
+  const wrap = button.closest("[data-ticket-wrap]");
+  const ticket = wrap ? wrap.querySelector(".ticket") : document.querySelector(".ticket");
   const code = ticket.querySelector(".ticket-qr").dataset.code;
   setButtonLoading(button, true, "Preparing PDF...");
 
@@ -580,4 +582,14 @@ function downloadTicket(button) {
     pdf.save(code + ".pdf");
     setButtonLoading(button, false);
   });
+}
+
+// ============================================
+// Dashboards
+// ============================================
+
+// Open or close the sidebar on small screens
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("-translate-x-full");
+  document.getElementById("sidebarScrim").classList.toggle("hidden");
 }

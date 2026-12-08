@@ -282,4 +282,12 @@
         return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' . urlencode($eventName)
             . '&dates=' . $start . '/' . $end . '&location=' . urlencode($venue) . '&ctz=Asia/Colombo';
     }
+
+    // Save a notification for a user (used by many backend files)
+    function addNotification($email, $title, $body, $iconName = 'bell', $link = '', $type = 'general') {
+        Database::prepared(
+            "INSERT INTO `notification` (`user_email`, `title`, `body`, `icon`, `type`, `link`) VALUES (?, ?, ?, ?, ?, ?)",
+            "ssssss", [$email, $title, $body, $iconName, $type, $link]
+        );
+    }
 ?>
