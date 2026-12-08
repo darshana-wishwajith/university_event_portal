@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fogot Password - University Event Portal</title>
+    <title>Forgot Password - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
     <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>
 </head>
@@ -12,7 +12,7 @@
         <div class="flex w-full h-screen p-[50px] gap-[50px] columns-1 md:columns-2">
             <!-- left column -->
             <div class="items-center justify-center hidden w-full rounded md:flex bg-primary/10">
-                <img src="./assets/Illustrations/fogot_password.png" alt="fogot_password" class="w-[50%]">
+                <img src="./assets/Illustrations/fogot_password.png" alt="forgot_password" class="w-[50%]">
             </div>
             <!-- right column  -->
             <div class="flex flex-col items-center justify-center w-full">

@@ -82,7 +82,7 @@
 
             <!-- Fogot Password -->
             <div>
-              <a href="./forgotPaasword.php" class="font-semibold underline text-primary">Forgot Password ?</a>
+              <a href="./forgotPassword.php" class="font-semibold underline text-primary">Forgot Password ?</a>
             </div>
           </div>
 

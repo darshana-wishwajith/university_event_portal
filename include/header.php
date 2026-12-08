@@ -1,26 +1,34 @@
 <?php session_start(); ?>
 
 <!-- PC navbar -->
-<header class="hidden shadow-lg bg-section-bg md:block" id="navbar">
-    <div class="flex items-center justify-between h-[80px] px-[100px]">
+<header class="hidden bg-section-bg md:block sticky top-0 z-50 shadow-sm" id="navbar">
+    <div class="flex items-center justify-between h-[80px] px-[100px] max-w-[1920px] mx-auto">
+        <!-- Logo -->
         <div>
-            <a href="index.php"><img src="./assets/primary-logo.png" alt="logo"></a>
+            <a href="index.php"><img src="./assets/primary-logo.png" alt="logo" class="h-10"></a>
         </div>
+        
+        <!-- Center Links -->
+        <div class="flex-1 flex justify-center">
+            <a href="#" class="text-primary font-semibold hover:opacity-80 transition-opacity">Gallery</a>
+        </div>
+
+        <!-- Right Action -->
         <?php
         if (isset($_SESSION['logged_in_user'])) {
             $user_role = $_SESSION['logged_in_user']['role_name'];
             ?>
-                <div class="w-[200px]">
-                    <button class="container primary-btn" onclick="gotoDashboard('<?php echo $user_role; ?>')">
-                        <img src="./assets/icons/dashboard.png" alt="dashboard_icon"> Dashboard
+                <div class="w-fit">
+                    <button class="primary-btn !w-auto px-8 !h-[48px] !rounded text-base flex items-center gap-2 shadow-md hover:shadow-lg transform transition-transform hover:-translate-y-0.5" onclick="gotoDashboard('<?php echo $user_role; ?>')">
+                        Dashboard <span class="pl-2 border-l border-white/30 ml-1">&rarr;</span>
                     </button>
                 </div>
             <?php
         } else {
         ?>
-            <div class="w-[200px]">
-                <button class="container primary-btn" onclick="gotoLogin()">
-                    <img src="./assets/icons/signin.png" alt="sign_in_icon"> Sign In
+            <div class="w-fit">
+                <button class="primary-btn !w-auto px-8 !h-[48px] !rounded text-base flex items-center gap-2 shadow-md hover:shadow-lg transform transition-transform hover:-translate-y-0.5" onclick="gotoLogin()">
+                    Sign in <span class="pl-2 border-l border-white/30 ml-2">&rarr;</span>
                 </button>
             </div>
 
