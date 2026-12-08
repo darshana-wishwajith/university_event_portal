@@ -1,180 +1,182 @@
+<?php
+// Already signed in: go straight to the dashboard
+include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+if (currentUser() != null) {
+    header('Location: ' . dashboardFor(currentUser()['role_name']));
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php' ?>
+    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php'; ?>
 </head>
 
 <body>
-    <div class="container mx-auto">
-        <div class="flex items-center w-full h-full columns-1 md:columns-2">
-            <!-- left column -->
-            <div class="h-screen md:w-full lg:p-[50px] flex items">
-                <div class="flex-col items-center justify-center hidden h-full gap-5 rounded md:flex bg-primary/10">
-                    <h2 class="font-bold text-center text-primary">Register</h2>
-                    <p>Please enter your details to be a user in our system</p>
-                    <img src="./assets/Illustrations/register.svg" alt="Register Ilustration" class="w-[50%] py-5">
-                    <div><img src="./assets/logo.png" alt="logo" class="w-[150px]"></div>
-                     <!-- Copyright statement -->
-                    <p class="text-[10px] text-secondary text-start">&copy; 2025 All Rights Reserved | University Event Portal | V1.0</p>
-                </div>
-            </div>
-            <!-- Right column -->
-            <div class="flex flex-col items-center justify-center w-full h-full">
-                <div class="w-[380px]">
-                    <h2 class="py-5 text-2xl font-bold text-primary">Welcome to University<br> Event Portal</h2>
-                    <div class="overflow-y-scroll h-[calc(100vh-300px)]">
-                        <!-- User type -->
-                        <div class="flex flex-col pt-3">
-                            <label for="usertype" class="pb-2 font-semibold">User Type</label>
-                            <select name="User Type" id="usertype" class=" text-input">
-                                <?php
-                                    $usertype_reslut = Database::search("SELECT * FROM `user_role` LIMIT 4 OFFSET 1");
-                                    $usertype_count = $usertype_reslut->num_rows;
+    <?php
+    // The 3 kinds of account people can create themselves (staff accounts are made by admins)
+    // [role id, title, icon]
+    $accountTypes = [
+        [2, 'Student', 'user'],
+        [3, 'External', 'users'],
+        [5, 'Sponsor', 'briefcase'],
+    ];
 
-                                    for($i=1; $i<=$usertype_count; $i++){
-                                        $usertype_data = $usertype_reslut->fetch_assoc();
-                                        ?>
-                                            <option value="<?php echo $usertype_data['role_id']; ?>"><?php echo ucwords($usertype_data['role_name']); ?></option>
-                                        <?php
-                                    }
-                                ?>
-                            </select>
-                            <!-- UserType Error Message -->
-                            <p class="hidden font-semibold text-error" id="userTypeErrorMsg">Error</p>
-                        </div>
+    // register.php?type=sponsor opens the form with "Sponsor" already picked
+    $selectedType = 2;
+    if (($_GET['type'] ?? '') == 'sponsor') {
+        $selectedType = 5;
+    } else if (($_GET['type'] ?? '') == 'external') {
+        $selectedType = 3;
+    }
 
-                        <!-- First Name -->
-                        <div class="flex flex-col pt-3">
-                            <label for="fname" class="pb-2 font-semibold">First Name</label>
-                            <input type="text" placeholder="John" class="text-input" required id="fname" name="First Name">
-                            <!--First Name Error Message -->
-                            <p class="hidden font-semibold text-error " id="fnameErrorMsg">First name is required!</p>
-                        </div>
+    $gender_rs = Database::search("SELECT * FROM `gender`");
+    $faculty_rs = Database::search("SELECT * FROM `faculty`");
 
-                        <!--Last Name -->
-                        <div class="flex flex-col pt-3">
-                            <label for="lname" class="pb-2 font-semibold">Last Name</label>
-                            <input type="text" placeholder="Doe" class="text-input" required id="lname" name="last Name">
-                            <!--Last Name Error Message -->
-                            <p class="hidden font-semibold text-error" id="lnameErrorMsg">Error</p>
-                        </div>
+    authLayoutStart('register', 'register');
+    ?>
 
-                        <!-- Date of Birth -->
-                        <div class="flex flex-col pt-3">
-                            <label for="dob" class="pb-2 font-semibold">Date of Birth</label>
-                            <input type="date" placeholder="S. John" class="text-input" required id="dob" name="Date of Birth">
-                            <!--Name Error Message -->
-                            <p class="hidden font-semibold text-error" id="dobErrorMsg">Error</p>
-                        </div>
-                        
-                        <!-- Gender -->
-                        <p class="pt-3 font-semibold">Gender</p>
-                        <div class="flex gap-4 py-3 font-semibold">
+    <div class="flex flex-col gap-2">
+        <h2 class="text-neutral-900">Create your account</h2>
+        <p class="text-sm text-neutral-500" id="stepText">Step 1 of 2 · About you</p>
+    </div>
 
-                            <?php
-                                $gender_result = Database::search("SELECT * FROM `gender`");
-                                $gender_count = $gender_result->num_rows;
+    <!-- Progress bar: the second part turns orange on step 2 -->
+    <div class="flex gap-2">
+        <span class="h-1 flex-1 rounded-full bg-primary-600"></span>
+        <span class="h-1 flex-1 rounded-full bg-neutral-200" id="stepBar2"></span>
+    </div>
 
-                                for($i=1; $i<=$gender_count; $i++){
-                                    $gender_data = $gender_result->fetch_assoc();
-                                    ?>
-                                        <div class="flex items-center gap-3">
-                                            <input type="radio" name="gender" id="gender<?php echo $gender_data['gender_id'];?>" class="accent-primary" <?php echo $gender_data['gender_id'] == 1 ? "checked" : ""?> value="<?php echo $gender_data['gender_id'];?>">
-                                            <label for="gender<?php echo $gender_data['gender_id'];?>"><?php echo ucwords($gender_data['gender_name']);?></label>
-                                        </div>
-                                    <?php
-                                }
-                            ?>
-                        </div>
+    <!-- Shown when the server finds a problem -->
+    <?php echo formAlert(); ?>
 
-                        <!-- Email Address -->
-                        <div class="flex flex-col pt-3">
-                            <label for="regemail" class="pb-2 font-semibold">Email Address</label>
-                            <input type="text" placeholder="user@rjt.ac.lk" class="text-input" required id="regemail" name="Email Address">
-                            <!-- Email Error Message -->
-                            <p class="hidden font-semibold text-error" id="regemailErrorMsg">Error</p>
-                        </div>
-
-                        <!-- Faculty -->
-                        <div id="specificInputes">
-                            <div class="flex flex-col pt-3">
-                            <label for="faculty" class="pb-2 font-semibold">Faculty</label>
-                            <select name="faculty" id="faculty" class="text-input" name="Faculty">
-                                <?php
-                                    $faculty_result = Database::search("SELECT * FROM `faculty`");
-                                    $faculty_count = $faculty_result->num_rows;
-
-                                    for($i=1; $i<=$faculty_count; $i++){
-                                        $faculty_data = $faculty_result->fetch_assoc();
-                                        ?>
-                                            <option value="<?php echo $faculty_data['faculty_id']; ?>"><?php echo ucwords($faculty_data['faculty_name']); ?></option>
-                                        <?php
-                                    }
-                                ?>
-                            </select>
-                            <!-- Faculty Error Message -->
-                            <p class="hidden font-semibold text-error" id="facultyErrorMsg">Error</p>
-                        </div>
-
-                        <!-- department -->
-                        <div class="flex flex-col pt-3">
-                            <label for="department" class="pb-2 font-semibold">Department</label>
-                            <select name="department" id="department" class="text-input" name="Department">
-                                <option value="0">Select Faculty First</option>
-                            </select>
-                            <!-- Department Error Message -->
-                            <p class="hidden font-semibold text-error" id="departmentErrorMsg">Error</p>
-                        </div>
-                        </div>
-
-                        <!-- Whatsapp Number -->
-                        <div class="flex flex-col pt-3">
-                            <label for="wanumber" class="pb-2 font-semibold">WhatsApp Number</label>
-                            <input type="text" placeholder="+94 77 123 456" class="text-input" required id="wanumber" name="WhatsApp Number">
-                            <!--Name Error Message -->
-                            <p class="hidden font-semibold text-error" id="wanumberErrorMsg">Error</p>
-                        </div>
-
-                    
-                        <!-- Password -->
-                        <div class="flex flex-col pt-3">
-                            <label for="regPassword" class="pb-2 font-semibold">Password</label>
-                            <input type="password" placeholder="********" class="text-input" required id="regPassword" name="Password">
-                            <!-- Password Error Message -->
-                            <p class="hidden font-semibold text-error" id="regPasswordErrorMsg">Error</p>
-                        </div>
-                    </div>
-
-                    <div class="flex justify-between py-5">
-                        <!--  Agreement -->
-                        <div class="flex flex-wrap gap-3">
-                            <input type="checkbox" name="agreement" id="agreement" class="accent-primary">
-                            <p class="py-3 text-sm font-semibold">I agree to <a href="./terms-and-conditions.php" class=" underline text-[#F65A11]">University Event Portal Terms<br> & Conditions</a> and <a href="./privacy-policy.php" class=" underline text-[#F65A11]">Privacy Policy</a> </p>
-                        </div>
-                    </div>
-
-                    <!-- Common Error Msg -->
-                    <div class="hidden w-full gap-3 p-3 my-3 font-semibold border rounded cflexbox text-error bg-error/5 text center border-error/10 text-wrap" id="commonErrorMsgContainer">
-                        <img src="./assets/icons/caution_red.png" alt="caution_red.png">
-                        <p class="" id="commonErrorMsg">Email address already exists! Please use a diffrent email address</p>
-                    </div>
-
-                    <div class="flex w-full items-center justify-center rounded bg-primary text-white h-[45px] gap-3 font-semibold hover:bg-primary/75 cursor-pointer shadow-lg transition-all duration-300 ease-in-out hover:scale-95" type="submit" id="registerBtn" onclick="register();"><span>Register</span> <img src="./assets/icons/signin.png" alt="signin icon"></div>
-
-
-                    <p class="py-3 font-semibold">Already have an account ? <a href="signin.php" class=" underline text-[#F65A11]">Sign In</a></p>
-
-                </div>
+    <!-- ========== Step 1: about you ========== -->
+    <div id="step1" class="flex flex-col gap-5">
+        <div>
+            <p class="field-label">I am a</p>
+            <div class="grid grid-cols-3 gap-3">
+                <?php foreach ($accountTypes as $type) { ?>
+                    <label class="flex flex-col items-center gap-2 p-3.5 rounded-xl border border-neutral-200 bg-white text-neutral-500 cursor-pointer has-checked:border-2 has-checked:border-primary-600 has-checked:bg-primary-50 has-checked:text-primary-700">
+                        <input type="radio" name="usertype" value="<?php echo $type[0]; ?>" class="sr-only" onchange="userTypeChange();" <?php echo $type[0] == $selectedType ? 'checked' : ''; ?>>
+                        <?php echo icon($type[2], 'w-[22px] h-[22px]'); ?>
+                        <span class="text-sm font-semibold text-neutral-900"><?php echo $type[1]; ?></span>
+                    </label>
+                <?php } ?>
             </div>
         </div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="fname" class="field-label">First name</label>
+                <input type="text" id="fname" class="input" placeholder="Darshana">
+                <p class="field-error hidden" id="fnameError"></p>
+            </div>
+            <div>
+                <label for="lname" class="field-label">Last name</label>
+                <input type="text" id="lname" class="input" placeholder="Wishwajith">
+                <p class="field-error hidden" id="lnameError"></p>
+            </div>
+        </div>
+
+        <div>
+            <label for="regemail" class="field-label" id="emailLabel">University email</label>
+            <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400"><?php echo icon('mail', 'w-[18px] h-[18px]'); ?></span>
+                <input type="email" id="regemail" class="input pl-10" placeholder="itt2023123@tec.rjt.ac.lk">
+            </div>
+            <p class="mt-1.5 text-xs text-neutral-500" id="emailHelper">Students must use their university email.</p>
+            <p class="field-error hidden" id="regemailError"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="dob" class="field-label">Date of birth</label>
+                <input type="date" id="dob" class="input" max="<?php echo date('Y-m-d'); ?>">
+                <p class="field-error hidden" id="dobError"></p>
+            </div>
+            <div>
+                <label for="gender" class="field-label">Gender</label>
+                <select id="gender" class="input">
+                    <?php while ($gender = $gender_rs->fetch_assoc()) { ?>
+                        <option value="<?php echo $gender['gender_id']; ?>"><?php echo ucwords($gender['gender_name']); ?></option>
+                    <?php } ?>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn btn-primary w-full" onclick="goToStep2();">Continue <?php echo icon('arrow-right', 'w-[18px] h-[18px]'); ?></button>
     </div>
+
+    <!-- ========== Step 2: academic details and password ========== -->
+    <div id="step2" class="hidden flex-col gap-5">
+        <!-- Only students belong to a faculty -->
+        <div id="studentFields" class="flex flex-col gap-5">
+            <div>
+                <label for="faculty" class="field-label">Faculty</label>
+                <select id="faculty" class="input" onchange="loadDepartments(this.value);">
+                    <option value="">Select your faculty</option>
+                    <?php while ($faculty = $faculty_rs->fetch_assoc()) { ?>
+                        <option value="<?php echo $faculty['faculty_id']; ?>"><?php echo ucwords($faculty['faculty_name']); ?></option>
+                    <?php } ?>
+                </select>
+                <p class="field-error hidden" id="facultyError"></p>
+            </div>
+            <div>
+                <label for="department" class="field-label">Department</label>
+                <select id="department" class="input" disabled>
+                    <option value="">Select a faculty first</option>
+                </select>
+                <p class="field-error hidden" id="departmentError"></p>
+            </div>
+        </div>
+
+        <!-- Only sponsors give their company name -->
+        <div id="organisationField" class="hidden">
+            <label for="organisation" class="field-label">Organisation</label>
+            <input type="text" id="organisation" class="input" placeholder="Your company name" maxlength="100">
+            <p class="field-error hidden" id="organisationError"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <div id="regNumberField">
+                <label for="regnumber" class="field-label">Registration no.</label>
+                <input type="text" id="regnumber" class="input" placeholder="ITT/2023/123">
+                <p class="field-error hidden" id="regnumberError"></p>
+            </div>
+            <div id="whatsappField">
+                <label for="wanumber" class="field-label">WhatsApp</label>
+                <input type="tel" id="wanumber" class="input" placeholder="0712345678" maxlength="10">
+                <p class="field-error hidden" id="wanumberError"></p>
+            </div>
+        </div>
+
+        <?php echo passwordField('regPassword', 'Create password', 'Enter a password', 'At least 8 characters with a number and a symbol.', true); ?>
+
+        <div>
+            <label class="flex items-start gap-2 text-sm text-neutral-700 cursor-pointer">
+                <input type="checkbox" id="agreement" class="w-4 h-4 mt-0.5 accent-primary-600">
+                <span>I agree to the <a href="terms-and-conditions.php" target="_blank" class="font-semibold text-primary-700 hover:underline">terms</a> and <a href="privacy-policy.php" target="_blank" class="font-semibold text-primary-700 hover:underline">privacy policy</a></span>
+            </label>
+            <p class="field-error hidden" id="agreementError"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <button class="btn btn-outline" onclick="goToStep1();"><?php echo icon('arrow-left', 'w-[18px] h-[18px]'); ?> Back</button>
+            <button class="btn btn-primary" id="registerBtn" onclick="register();">Create account</button>
+        </div>
+    </div>
+
+    <p class="text-sm text-neutral-500">Already have an account? <a href="signin.php" class="font-semibold text-primary-700 hover:underline">Sign in</a></p>
+
+    <?php authLayoutEnd(); ?>
+
     <script src="script.js"></script>
-    <script src="./api/register.js"></script>
+    <script src="api/register.js"></script>
 </body>
 
 </html>

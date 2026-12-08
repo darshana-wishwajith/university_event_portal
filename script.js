@@ -1,329 +1,193 @@
-// function toggleColorMode(){
-//     document.documentElement.classList.toggle('dark');
-//     alert("Color mode toggled");
-// }
-
-function gotoLogin(){
-    console.log("Redirecting to login page");
-    window.location = "signin.php";
+// Mobile menu on the public pages (navbar in include/header.php)
+function toggleMobileMenu() {
+  document.getElementById("burgerMenuIcon").classList.toggle("hidden");
+  document.getElementById("closeIcon").classList.toggle("hidden");
+  document.getElementById("offCanvasMobile").classList.toggle("hidden");
 }
 
-const burgerMenuIcon = document.getElementById("burgerMenuIcon");
-const closeIcon = document.getElementById("closeIcon");
-const offCanvasMobile = document.getElementById("offCanvasMobile");
-const mobileNav = document.getElementById("mobileNav");
+// ============================================
+// Popups (modals) used by many pages
+// ============================================
 
-function toggleMobileMenu(){
-
-    burgerMenuIcon.classList.toggle("hidden");
-    closeIcon.classList.toggle("hidden");   
-    offCanvasMobile.classList.toggle("-left-full");
-    offCanvasMobile.classList.toggle("left-0");
+// Show a popup by its id
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.classList.add("overflow-hidden");
 }
 
-function adminDashboardViewChanger(view){
-    const adminDashboardCreateEvent = document.getElementById("adminDashboardCreateEvent");
-    const adminDashboardOverview = document.getElementById("adminDashboardOverview");
-    const adminDashboardManageEvents = document.getElementById("adminDashboardManageEvents");
-    const adminDashboardManageGallery = document.getElementById("adminDashboardManageGallery");
-    const adminDashboardManageFeedbacks = document.getElementById("adminDashboardManageFeedbacks");
-    const adminDashboardManageSponsors = document.getElementById("adminDashboardManageSponsors");
-
-    const views = [adminDashboardCreateEvent, adminDashboardOverview, adminDashboardManageEvents, adminDashboardManageGallery, adminDashboardManageFeedbacks, adminDashboardManageSponsors];
-
-    adminCurrentPage = document.getElementById("adminCurrentPage");
-    const pages = ["Create Event", "Overview", "Manage Events", "Manage Gallery", "Manage Feedbacks", "Manage Sponsors"];
-
-    let iconID = "adminBtnIcon";
-    let btnID = "adminBtn";
-    for(let i=0; i<views.length; i++){
-
-        adminCurrentPage.innerHTML = pages[view];
-
-        view == i ? views[i].classList.remove("hidden") : views[i].classList.add("hidden");
-
-        if(view == i){
-            document.getElementById(btnID+i).classList.remove("border-border");
-            document.getElementById(btnID+i).classList.remove("text-secondary");
-            document.getElementById(btnID+i).classList.add("border-primary");
-            document.getElementById(btnID+i).classList.add("text-primary");
-
-            let active = document.getElementById(iconID+i).src.split('/')[6].includes('_active.png');
-            if(!active){
-                document.getElementById(iconID+i).src = `./assets/icons/${document.getElementById(iconID+i).src.split('/')[6].split('.')[0]}_active.png`;
-            }
-
-        }
-        else{
-            document.getElementById(btnID+i).classList.remove("border-primary");
-            document.getElementById(btnID+i).classList.remove("text-primary");
-            document.getElementById(btnID+i).classList.add("border-border");
-            document.getElementById(btnID+i).classList.add("text-secondary");
-
-            let active = document.getElementById(iconID+i).src.split('/')[6].includes('_active.png');
-            if(active){
-                document.getElementById(iconID+i).src = `./assets/icons/${document.getElementById(iconID+i).src.split('/')[6].split('.')[0].split('_')[0]}.png`;
-            }
-
-            burgerMenuIcon.classList.toggle("hidden");
-            closeIcon.classList.toggle("hidden");   
-            offCanvasMobile.classList.toggle("-left-full");
-            offCanvasMobile.classList.toggle("left-0");
-        }
-    }
+// Hide a popup by its id
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  document.body.classList.remove("overflow-hidden");
 }
 
-//Super Admin Dashboard
-function superAdminDashboardViewChanger(view){
+// Close any open popup with the Escape key
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    document.querySelectorAll("[data-modal].flex").forEach(function (modal) {
+      closeModal(modal.id);
+    });
+  }
+});
 
-    console.log("View changed to: "+view);
+// Show an announcement card's full text in the announcement popup
+function openAnnouncement(card) {
+  document.getElementById("announcementTitle").textContent = card.dataset.title;
+  document.getElementById("announcementDate").textContent = card.dataset.date;
+  document.getElementById("announcementBody").textContent = card.dataset.body;
 
-    const adminDashboardCreateEvent = document.getElementById("adminDashboardCreateEvent");
-    const adminDashboardOverview = document.getElementById("adminDashboardOverview");
-    const adminDashboardManageEvents = document.getElementById("adminDashboardManageEvents");
-    const adminDashboardManageGallery = document.getElementById("adminDashboardManageGallery");
-    const adminDashboardManageFeedbacks = document.getElementById("adminDashboardManageFeedbacks");
-    const adminDashboardManageSponsors = document.getElementById("adminDashboardManageSponsors");
-    const adminDashboardManageUsers = document.getElementById("adminDashboardManageUsers");
+  const image = document.getElementById("announcementImage");
+  if (card.dataset.image) {
+    image.src = card.dataset.image;
+    image.classList.remove("hidden");
+  } else {
+    image.classList.add("hidden");
+  }
 
-    const views = [adminDashboardCreateEvent, adminDashboardOverview, adminDashboardManageEvents, adminDashboardManageUsers, adminDashboardManageGallery, adminDashboardManageFeedbacks, adminDashboardManageSponsors];
-
-    adminCurrentPage = document.getElementById("adminCurrentPage");
-
-    //BreadCrumb links to current page
-    const pages = ["Create Event", "Overview", "Manage Events", "Manage Users", "Manage Gallery", "Manage Feedbacks", "Manage Sponsors"];
-
-    let iconID = "adminBtnIcon";
-    let btnID = "adminBtn";
-    for(let i=0; i<views.length; i++){
-
-        adminCurrentPage.innerHTML = pages[view];
-
-        view == i ? views[i].classList.remove("hidden") : views[i].classList.add("hidden");
-
-        if(view == i){
-            document.getElementById(btnID+i).classList.remove("border-border");
-            document.getElementById(btnID+i).classList.remove("text-secondary");
-            document.getElementById(btnID+i).classList.add("border-primary");
-            document.getElementById(btnID+i).classList.add("text-primary");
-
-            let active = document.getElementById(iconID+i).src.split('/')[6].includes('_active.png');
-            if(!active){
-                document.getElementById(iconID+i).src = `./assets/icons/${document.getElementById(iconID+i).src.split('/')[6].split('.')[0]}_active.png`;
-            }
-
-        }
-        else{
-            document.getElementById(btnID+i).classList.remove("border-primary");
-            document.getElementById(btnID+i).classList.remove("text-primary");
-            document.getElementById(btnID+i).classList.add("border-border");
-            document.getElementById(btnID+i).classList.add("text-secondary");
-
-            let active = document.getElementById(iconID+i).src.split('/')[6].includes('_active.png');
-            if(active){
-                document.getElementById(iconID+i).src = `./assets/icons/${document.getElementById(iconID+i).src.split('/')[6].split('.')[0].split('_')[0]}.png`;
-            }
-
-            burgerMenuIcon.classList.toggle("hidden");
-            closeIcon.classList.toggle("hidden");   
-            offCanvasMobile.classList.toggle("-left-full");
-            offCanvasMobile.classList.toggle("left-0");
-        }
-
-        toggleMobileMenu();
-    }
+  openModal("announcementModal");
 }
 
-//Super Admin Dashboard
+// ============================================
+// Form helpers used by the sign in, register and password pages
+// ============================================
 
-function studentDashboardViewChanger(view){
-    const studentDashboardOverview = document.getElementById("studentDashboardOverview");
-    const studentDashboardManageEvents = document.getElementById("studentDashboardManageEvents");
-    const studentDashboardManageGallery = document.getElementById("studentDashboardManageGallery");
-    const studentDashboardManageFeedbacks = document.getElementById("studentDashboardManageFeedbacks");
-
-    const views = [studentDashboardOverview, studentDashboardManageEvents, studentDashboardManageGallery, studentDashboardManageFeedbacks];
-
-    const pages = ["Overview", "My Events", "My Media", "My Feedbacks"];
-    const studentCurrentPage = document.getElementById("studentCurrentPage");
-
-
-    let iconID = "studentBtnIcon";
-    let btnID = "studentBtn";
-    for(let i=0; i<views.length; i++){
-        
-        studentCurrentPage.innerHTML = pages[view];
-
-        view == i ? views[i].classList.remove("hidden") : views[i].classList.add("hidden");
-
-        if(view == i){
-            document.getElementById(btnID+i).classList.remove("border-border");
-            document.getElementById(btnID+i).classList.remove("text-secondary");
-            document.getElementById(btnID+i).classList.add("border-primary");
-            document.getElementById(btnID+i).classList.add("text-primary");
-
-            let active = document.getElementById(iconID+i).src.split('/')[6].includes('_active.png');
-            if(!active){
-                document.getElementById(iconID+i).src = `./assets/icons/${document.getElementById(iconID+i).src.split('/')[6].split('.')[0]}_active.png`;
-            }
-
-        }
-        else{
-            document.getElementById(btnID+i).classList.remove("border-primary");
-            document.getElementById(btnID+i).classList.remove("text-primary");
-            document.getElementById(btnID+i).classList.add("border-border");
-            document.getElementById(btnID+i).classList.add("text-secondary");
-
-            let active = document.getElementById(iconID+i).src.split('/')[6].includes('_active.png');
-            if(active){
-                document.getElementById(iconID+i).src = `./assets/icons/${document.getElementById(iconID+i).src.split('/')[6].split('.')[0].split('_')[0]}.png`;
-            }
-
-            burgerMenuIcon.classList.toggle("hidden");
-            closeIcon.classList.toggle("hidden");   
-            offCanvasMobile.classList.toggle("-left-full");
-            offCanvasMobile.classList.toggle("left-0");
-        }
-    }
+// Show a red message under an input and give the input a red border
+function setFieldError(inputId, message) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(inputId + "Error");
+  input.classList.add("input-error");
+  error.textContent = message;
+  error.classList.remove("hidden");
 }
 
-//Sponsor Dashboard
-
-function sponsorDashboardViewChanger(view){
-
-    const sponsorDashboardOverview = document.getElementById("sponsorDashboardOverview");
-    const sponsorDashboardSponsorshipRequests = document.getElementById("sponsorDashboardSponsorshipRequests");
-    const sponsorDashboardmanageSponsorships = document.getElementById("sponsorDashboardmanageSponsorships");
-    const sponsorDashboardSettings = document.getElementById("sponsorDashboardSettings");
-
-    const views = [sponsorDashboardOverview, sponsorDashboardSponsorshipRequests, sponsorDashboardmanageSponsorships, sponsorDashboardSettings];
-
-    const pages = ["Overview", "Sponsorship Requests", "Manage Sponsorships", "Settings"];
-    const sponsorCurrentPage = document.getElementById("sponsorCurrentPage");
-
-
-    let iconID = "sponsorBtnIcon";
-    let btnID = "sponsorBtn";
-    for(let i=0; i<views.length; i++){
-        
-        sponsorCurrentPage.innerHTML = pages[view];
-
-        view == i ? views[i].classList.remove("hidden") : views[i].classList.add("hidden");
-    
-        if(view == i){
-            document.getElementById(btnID+i).classList.remove("border-border");
-            document.getElementById(btnID+i).classList.remove("text-secondary");
-            document.getElementById(btnID+i).classList.add("border-primary");
-            document.getElementById(btnID+i).classList.add("text-primary");
-
-            let active = document.getElementById(iconID+i).src.split('/')[6].includes('_active.png');
-            if(!active){
-                document.getElementById(iconID+i).src = `./assets/icons/${document.getElementById(iconID+i).src.split('/')[6].split('.')[0]}_active.png`;
-            }
-        }
-        else{
-            document.getElementById(btnID+i).classList.remove("border-primary");
-            document.getElementById(btnID+i).classList.remove("text-primary");
-            document.getElementById(btnID+i).classList.add("border-border");
-            document.getElementById(btnID+i).classList.add("text-secondary");
-
-            let active = document.getElementById(iconID+i).src.split('/')[6].includes('_active.png');
-            if(active){
-                document.getElementById(iconID+i).src = `./assets/icons/${document.getElementById(iconID+i).src.split('/')[6].split('.')[0].split('_')[0]}.png`;
-            }
-
-            burgerMenuIcon.classList.toggle("hidden");
-            closeIcon.classList.toggle("hidden");   
-            offCanvasMobile.classList.toggle("-left-full");
-            offCanvasMobile.classList.toggle("left-0");
-        }
-    }
-}
-//Sponsor Dashboard
-
-// function openNotificationPanel(){
-//    notificationCenter.classList.remove("!hidden");
-//    event.stopPropagation();
-// }
-
-// const notificationCenter = document.getElementById("notificationCenter");
-// document.addEventListener('click', () => {
-//     notificationCenter.classList.add("!hidden");
-// });
-
-
-function gotoDashboard(userRole){
-    if(userRole == 'super admin'){
-        window.location = "superAdminDashboard.php";
-    }
-    else if(userRole == 'admin'){
-        window.location = "adminDashboard.php";
-    }
-    else if(userRole == 'internal student' || userRole == 'external user'){
-        window.location = "studentDashboard.php";
-    }
-    else if(userRole == 'sponsor'){
-        window.location = "sponsorDashboard.php";
-    }
-    else if(userRole == 'staff member'){
-        window.location = "staffDashboard.php";
-    }   
+// Remove the red message and border from an input
+function clearFieldError(inputId) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(inputId + "Error");
+  input.classList.remove("input-error");
+  if (error) {
+    error.classList.add("hidden");
+  }
 }
 
-
-function facultyFilterChange(value){
-    // localStorage.setItem("selectedFaculty", value);
-    document.cookie = "selectedFaculty=" + value + "; path=/";
-    location.reload();
+// Show the message box above a form (made by formAlert() in PHP)
+function showFormAlert(id, title, text) {
+  const alertBox = document.getElementById(id);
+  alertBox.querySelector("[data-title]").textContent = title;
+  alertBox.querySelector("[data-text]").textContent = text;
+  alertBox.classList.remove("hidden");
 }
 
-function departmentFilterChange(value){
-    document.cookie = "selectedDepartment=" + value + "; path=/";
-    location.reload();
+// Hide the message box above a form
+function hideFormAlert(id) {
+  document.getElementById(id).classList.add("hidden");
 }
 
-function dateFilterChange(value){
-    document.cookie = "selectedDate=" + value + "; path=/";
-    location.reload();
+// Show or hide the text in a password input when the eye button is clicked
+function togglePassword(inputId, button) {
+  const input = document.getElementById(inputId);
+  const isHidden = input.type == "password";
+
+  input.type = isHidden ? "text" : "password";
+  button.querySelector(".eye-open").classList.toggle("hidden", isHidden);
+  button.querySelector(".eye-closed").classList.toggle("hidden", !isHidden);
+  button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
 }
 
-function clearFilters(){
-    document.cookie = "selectedFaculty=0; path=/";
-    document.cookie = "selectedDepartment=0; path=/";
-    document.cookie = "selectedDate=0; path=/";
-    window.location = "index.php";
-}   
-
-function searchEvent(){
-    const eventSearchBar = document.getElementById("eventSearchBar").value;
-    alert(eventSearchBar);
+// Give a password a score from 0 to 4
+function passwordScore(password) {
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+  return score;
 }
 
-function eventLoader(page){
-    // Handle the event when a specific page is loaded
-    console.log("Event loaded for page:", page);    
+// Fill the strength bars under a password input
+function passwordStrength(inputId) {
+  const password = document.getElementById(inputId).value;
+  const bars = document.getElementById(inputId + "Meter").children;
+  const label = document.getElementById(inputId + "Strength");
+  const score = passwordScore(password);
+
+  // Words and colours for each score
+  const names = ["Too short", "Weak password", "Fair password", "Good password", "Strong password"];
+  const colors = ["bg-danger-500", "bg-danger-500", "bg-warning-500", "bg-success-500", "bg-success-500"];
+  const textColors = ["text-danger-700", "text-danger-700", "text-warning-700", "text-success-700", "text-success-700"];
+
+  for (let i = 0; i < bars.length; i++) {
+    bars[i].className = "h-1 flex-1 rounded-full " + (i < score ? colors[score] : "bg-neutral-200");
+  }
+
+  if (password == "") {
+    label.className = "mt-1.5 text-xs text-neutral-500";
+    label.textContent = "At least 8 characters with a number and a symbol.";
+  } else {
+    label.className = "mt-1.5 text-xs " + textColors[score];
+    label.textContent = names[score];
+  }
 }
 
-function viewEventDetailsPage(eventID){
-    const request = new XMLHttpRequest();
-    request.onreadystatechange = function() {
-        if (this.readyState === 4 && this.status === 200) {
-            console.log("Event Details fetched for event ID:", eventID);
-            window.location = "eventReview.php?eventId=" + eventID;
-        }   
-    };
-    request.open("GET", "eventReview.php?eventId=" + eventID, true);
-    request.send();
+// Show the loading text on a button while waiting for the server
+function setButtonLoading(button, isLoading, text) {
+  if (isLoading) {
+    button.dataset.text = button.innerHTML;
+    button.innerHTML = text;
+    button.disabled = true;
+  } else {
+    button.innerHTML = button.dataset.text;
+    button.disabled = false;
+  }
 }
 
-function viewEventPayment(eventId){
-    window.location = "paidEventPage.php?eventId=" + eventId;
+// ============================================
+// Tickets
+// Pages with a ticket also load these libraries from a CDN:
+// qrcode.min.js (QR codes), html2canvas and jsPDF (download as PDF)
+// ============================================
+
+// Draw a QR code in every ticket on the page. The QR holds the ticket code.
+function drawTicketQRCodes() {
+  document.querySelectorAll(".ticket-qr").forEach(function (box) {
+    box.innerHTML = "";
+    new QRCode(box, {
+      text: box.dataset.code,
+      width: 128,
+      height: 128,
+      colorDark: "#232220",
+      colorLight: "#ffffff",
+    });
+  });
 }
 
-function downloadTicket(eventId){
-    window.location = "ticketReview.php?eventId=" + eventId;
+// Save the ticket on the page as a PDF file
+function downloadTicket(button) {
+  // Pages with many tickets put each one in a box with data-ticket-wrap
+  const wrap = button.closest("[data-ticket-wrap]");
+  const ticket = wrap ? wrap.querySelector(".ticket") : document.querySelector(".ticket");
+  const code = ticket.querySelector(".ticket-qr").dataset.code;
+  setButtonLoading(button, true, "Preparing PDF...");
+
+  // Take a picture of the ticket, then put the picture in a PDF page
+  html2canvas(ticket, { scale: 2, backgroundColor: "#ffffff" }).then(function (canvas) {
+    const pdf = new jspdf.jsPDF({ orientation: "landscape", unit: "px", format: [canvas.width / 2 + 40, canvas.height / 2 + 40] });
+    pdf.addImage(canvas.toDataURL("image/png"), "PNG", 20, 20, canvas.width / 2, canvas.height / 2);
+    pdf.save(code + ".pdf");
+    setButtonLoading(button, false);
+  });
 }
 
-function downloadTKT(){
-    alert("Ticket Downloaded Successfully!");
+// ============================================
+// Dashboards
+// ============================================
+
+// Open or close the sidebar on small screens
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("-translate-x-full");
+  document.getElementById("sidebarScrim").classList.toggle("hidden");
 }

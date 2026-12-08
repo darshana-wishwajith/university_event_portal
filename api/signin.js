@@ -1,117 +1,62 @@
-// import spinner from '../assets/icons/spinner.svg';
+// Sign in page: send the email and password to the server
 
+// Pressing Enter in the password box also signs in
+document.getElementById("loginPassword").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    signIn();
+  }
+});
 
-function signIn(){
+function signIn() {
+  //Get email address and password from each text field
+  const loginEmail = document.getElementById("loginEmail");
+  const loginPassword = document.getElementById("loginPassword");
+  const signinBtn = document.getElementById("signinBtn");
 
-    //Get the user role from checkboxes
-    let userRole;
+  //Check wether remember me tick was clicked or not
+  const rememberMe = document.getElementById("rememberMe").checked;
 
-    let studnet = document.getElementById("userRoleStudent").checked;
-    let externalUser = document.getElementById("userRoleExUser").checked;
-    let admin = document.getElementById("userRoleAdmin").checked;
-    let superAdmin = document.getElementById("userRoleSuperAdmin").checked;
-    let sponsor = document.getElementById("userRoleSponsor").checked;
-    let staff = document.getElementById("userRolestaff").checked;
+  // Remove old error messages
+  clearFieldError("loginEmail");
+  clearFieldError("loginPassword");
+  hideFormAlert("formAlert");
 
-    if(studnet){
-        userRole = 'internal student';
+  //Put login credientials to a form
+  const form = new FormData();
+  form.append("loginEmail", loginEmail.value);
+  form.append("loginPassword", loginPassword.value);
+  form.append("rememberMe", rememberMe);
+  form.append("redirect", document.getElementById("redirectPage").value);
+
+  //Create new HTTP request & send user login credientials to the server side
+  const request = new XMLHttpRequest();
+
+  request.onreadystatechange = function () {
+    if (request.readyState == 4 && request.status == 200) {
+      const response = JSON.parse(request.responseText);
+
+      if (response.success) {
+        // Go to the dashboard (or the page the user came from)
+        window.location = response.redirect;
+        return;
+      }
+
+      setButtonLoading(signinBtn, false);
+
+      if (response.error_code == "EM") {
+        setFieldError("loginEmail", response.error_msg);
+      } else if (response.error_code == "PW") {
+        setFieldError("loginPassword", response.error_msg);
+      } else {
+        // Wrong email or password: mark both fields red
+        showFormAlert("formAlert", response.error_msg, "Check your details and try again.");
+        loginEmail.classList.add("input-error");
+        loginPassword.classList.add("input-error");
+      }
     }
-    else if(externalUser){
-        userRole = 'external user';
-    }
-    else if(admin){
-        userRole = 'admin';
-    }
-    else if(superAdmin){
-        userRole = 'super admin';
-    }
-    else if(sponsor){
-        userRole = 'sponsor';
-    }
-    else if(staff){
-        userRole = 'staff member';
-    }
+  };
 
-    //Get email address and password from each text field
-    let loginEmail = document.getElementById("loginEmail");
-    let loginPassword = document.getElementById("loginPassword");
-
-    //Check wether remember me tick was clicked or not
-    let rememberMe = document.getElementById("rememberMe").checked;
-
-    //Put login credientials to a form
-    let form = new FormData();
-
-    form.append('userRole', userRole);
-    form.append('loginEmail', loginEmail.value);
-    form.append('loginPassword', loginPassword.value);
-    form.append('rememberMe', rememberMe);
-
-    //Create new HTTP request & send user login credientials to the server side
-    let request = new XMLHttpRequest();
-
-    request.onreadystatechange = function(){
-        // const signinBtn = document.getElementById("signinBtn");
-        // signinBtn.innerHTML = spinner;
-        if(request.readyState == 4 && request.status == 200){
-            let response = request.responseText;
-            let emailErrorMsg = document.getElementById("emailErrorMsg");
-            let passwordErrorMsg = document.getElementById("passwordErrorMsg");
-            let commonErrorMsg = document.getElementById("commonErrorMsg");
-
-            if(response == 'superAdminDashboard'){
-                window.location = "superAdminDashboard.php";
-            }
-            else if(response == 'adminDashboard'){
-                window.location = "adminDashboard.php";
-            }
-            else if(response == 'studentDashboard'){
-                window.location = "studentDashboard.php";
-            }
-            else if(response == 'sponsorDashboard'){
-                window.location = "sponsorDashboard.php";
-            }
-            else if(response == 'staffDashboard'){
-                window.location = "staffDashboard.php";
-            }
-            else{
-                let responseJSON = JSON.parse(response);
-
-                if(responseJSON.error_code == "EM"){
-                    emailErrorMsg.classList.remove("hidden");
-                    loginEmail.classList.add("!border-red-500");
-                    loginPassword.classList.remove("!border-red-500");
-                    emailErrorMsg.innerHTML = responseJSON.error_msg;
-
-                    passwordErrorMsg.classList.add("hidden");
-                    commonErrorMsg.classList.add("hidden");
-                }
-                else if(responseJSON.error_code == "PW"){
-                    passwordErrorMsg.classList.remove("hidden");
-                    loginEmail.classList.remove("!border-red-500");
-                    loginPassword.classList.add("!border-red-500");
-                    passwordErrorMsg.innerHTML = responseJSON.error_msg;
-
-                    emailErrorMsg.classList.add("hidden");
-                    commonErrorMsg.classList.add("hidden");
-                }
-                else if(responseJSON.error_code == "CM"){
-                    commonErrorMsg.classList.remove("hidden");
-                    commonErrorMsg.innerHTML = responseJSON.error_msg;
-
-                    emailErrorMsg.classList.add("hidden");
-                    passwordErrorMsg.classList.add("hidden");
-
-                    loginEmail.classList.remove("!border-red-500");
-                    loginPassword.classList.remove("!border-red-500");
-                }
-            }
-
-
-        }
-    }
-    request.open("POST", "backend/signInProcess.php", true);
-    request.send(form); 
-    
-
+  setButtonLoading(signinBtn, true, "Signing in...");
+  request.open("POST", "backend/signInProcess.php", true);
+  request.send(form);
 }

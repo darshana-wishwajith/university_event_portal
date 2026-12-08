@@ -1,2 +1,8 @@
 .env
 vendor
+# Local backups that may contain passwords
+*.bak.php
+email/outbox/
+assets/Uploads/Gallery/
+assets/Uploads/Proposals/
+assets/Uploads/EventCard/poster_*

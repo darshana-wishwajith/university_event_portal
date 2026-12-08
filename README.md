@@ -11,21 +11,22 @@ It allows students to view and register for events, organizers to manage event d
 
 ## ✨ Features
 
-- 🔐 **Role-based Authentication**: Secure login for students, admins, and sponsors.
-- 📆 **Event Listings**: Filterable and searchable event list with announcements.
-- 📝 **Detailed Event Pages**: Complete event information with registration options.
-- 🎟️ **Ticketing System**: Digital tickets for paid events, with QR codes and email confirmations.
-- 👤 **User Dashboards**: Personal dashboards with event history, reminders, and feedback.
-- 💬 **Feedback & Reactions**: Submit feedback and react to others' comments.
-- 🖼️ **Media Gallery**: Browse past event photos and videos uploaded by admins.
+- 🔐 **Accounts and roles**: Sign in, register with an email OTP and reset passwords. The roles are student, external user, academic staff, sponsor, admin and super admin.
+- 📆 **Events**: Search and filter events, open the details page and register. Paid events use a simulated payment, and every registration gets a QR ticket.
+- 👤 **Student dashboard**: My events, tickets, feedback and notifications.
+- 🧑‍🏫 **Staff dashboard**: Accept or decline invitations to help at events, and see your schedule.
+- 🤝 **Sponsor dashboard**: Browse events that need sponsors, send proposals with attachments and message the organisers.
+- 🛠️ **Admin dashboard**: Create and publish events, check in participants, invite staff, moderate feedback and gallery uploads, decide on sponsorships and post announcements.
+- 🛡️ **Super admin dashboard**: Manage all users and admins, approve sponsor accounts and read the activity log.
+- ✉️ **Emails**: Welcome, OTP, tickets, reminders, invitations and sponsorship decisions.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: HTML, CSS, TailwindCSS, JavaScript
-- **Backend**: PHP
-- **Database**: MySQL
+- **Frontend**: HTML, Tailwind CSS (CDN), JavaScript
+- **Backend**: PHP 8.2
+- **Database**: MySQL 8
 - **Development Environment**: XAMPP
 - **UI/UX Design**: Figma
 - **Version Control**: Git & GitHub
@@ -33,22 +34,55 @@ It allows students to view and register for events, organizers to manage event d
 
 ---
 
-## 📋 Project Timeline
+## 🚀 Setup
 
-- 📄 Planning & Analysis
-- 🎨 Designing
-- 💻 Development
-- 🧪 Testing
-- 📚 Documentation
+1. Copy the project into `D:\xampp\htdocs\university_event_portal` (keep this folder name).
+2. Run `composer install` to get the `vendor` folder.
+3. Copy `.env.example` to `.env`, then fill in your MySQL password and the Gmail app password used to send emails.
+4. Import `database/uep_db.sql` with phpMyAdmin (Import tab) or from the command line:
+   ```
+   mysql -u root -p < database/uep_db.sql
+   ```
+   This one file has every table and all the sample data.
+5. Open http://localhost/university_event_portal/ in the browser.
 
-Target completion: **End of August 2025**
+The files in `database/migrations` show how the database changed step by step during the rebuild. You don't need to run them, because `uep_db.sql` already includes them.
 
----
+### Sample accounts
 
-## Project Installation
+Every sample account uses the password **`Test@1234`**.
 
-- Setup Environment Variables according to `.env.example`
-- Run Code `composer install`
+| Role | Email |
+| --- | --- |
+| Student | `student@uep.test` |
+| External user | `external@uep.test` |
+| Academic staff | `staff@uep.test` |
+| Sponsor | `sponsor@uep.test` (Lanka Tech Solutions), `sponsor2@uep.test` (Ceylon Fresh Foods) |
+| Sponsor waiting for approval | `newsponsor@uep.test` |
+| Admin | `admin@uep.test`, `admin2@uep.test` |
+| Super admin | `superadmin@uep.test` |
+
+### Testing tips
+
+- **Emails to `.test` addresses are not sent.** They are saved as HTML files in `email/outbox`, so you can open them in the browser (OTP codes, tickets, temporary passwords and so on).
+- **Payments are simulated.** No real money is taken. Any 16 digit card number works, except `4000 0000 0000 0002`, which is always declined so you can test the error screen.
+- **Event reminders** are sent by `cron/sendReminders.php` to everyone registered for tomorrow's events. Run it once a day with Windows Task Scheduler:
+  ```
+  D:\xampp\php\php.exe D:\xampp\htdocs\university_event_portal\cron\sendReminders.php
+  ```
+
+### Project folders
+
+| Folder | What is inside |
+| --- | --- |
+| root `*.php` | Public pages (home, events, event details, gallery, sign in, register, checkout) and one main file for each dashboard |
+| `*DashboardPages/` | The sections of each dashboard (`dashboardPages/` holds the ones every role shares) |
+| `backend/` | Files that the JavaScript calls. They check the data, update the database and answer with JSON |
+| `api/` | JavaScript for each part of the site |
+| `include/` | Shared PHP: page layouts, helper functions and reusable parts |
+| `email/` | PHPMailer and the email templates |
+| `database/` | The full database file and the migrations |
+| `diagrams/` | ER diagram (`ER-diagram.md`), system flow and architecture images |
 
 ---
 
