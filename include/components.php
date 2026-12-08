@@ -14,6 +14,7 @@
                     `event_image`.`event_image_path`,
                     `faculty`.`faculty_name`,
                     `department`.`department_name`,
+                    `department`.`short_name` AS `department_short_name`,
                     (SELECT COUNT(*) FROM `event_registration` r
                         WHERE r.`event_event_id` = `event`.`event_id` AND r.`status` = 'registered') AS `registered_count`,
                     (SELECT COALESCE(SUM(sr.`amount`), 0) FROM `sponsorship` s
@@ -49,8 +50,14 @@
         return 'open';
     }
 
-    // Who organises the event: the faculty name, or "University" when there is none
+    // Who organises the event: the department, the faculty, or "University" when there is none
     function organiserName($event) {
+        if (!empty($event['department_short_name'])) {
+            return 'Department of ' . $event['department_short_name'];
+        }
+        if (!empty($event['department_name'])) {
+            return 'Department of ' . ucwords($event['department_name']);
+        }
         if (!empty($event['faculty_name'])) {
             return ucwords($event['faculty_name']);
         }

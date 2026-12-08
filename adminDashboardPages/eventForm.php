@@ -23,6 +23,8 @@
 
     $category_rs = Database::prepared("SELECT * FROM `event_categories` ORDER BY `category_name`", "", []);
     $faculty_rs = Database::prepared("SELECT * FROM `faculty` ORDER BY `faculty_id`", "", []);
+    // Departments of the event's faculty (the list changes when another faculty is picked)
+    $department_rs = Database::prepared("SELECT * FROM `department` WHERE `faculty` = ? ORDER BY `department_name`", "i", [(int)eventValue($event, 'faculty_id', 0)]);
     $isPaid = eventValue($event, 'event_payment_status', 1) == 2;
 
     if ($event != null) {
@@ -58,13 +60,23 @@
                 </div>
                 <div>
                     <label for="faculty" class="field-label">Faculty</label>
-                    <select id="faculty" class="input">
+                    <select id="faculty" class="input" onchange="loadEventDepartments(this.value);">
                         <option value="0">Whole university</option>
                         <?php while ($row = $faculty_rs->fetch_assoc()) { ?>
                             <option value="<?php echo $row['faculty_id']; ?>" <?php echo eventValue($event, 'faculty_id') == $row['faculty_id'] ? 'selected' : ''; ?>><?php echo e(ucwords($row['faculty_name'])); ?></option>
                         <?php } ?>
                     </select>
                 </div>
+            </div>
+            <div>
+                <label for="department" class="field-label">Department <span class="text-neutral-400 font-normal">(optional)</span></label>
+                <select id="department" class="input" <?php echo $department_rs->num_rows == 0 ? 'disabled' : ''; ?>>
+                    <option value="0"><?php echo $department_rs->num_rows == 0 ? 'Pick a faculty first' : 'Whole faculty'; ?></option>
+                    <?php while ($row = $department_rs->fetch_assoc()) { ?>
+                        <option value="<?php echo $row['department_id']; ?>" <?php echo eventValue($event, 'department_id') == $row['department_id'] ? 'selected' : ''; ?>><?php echo e(ucwords($row['department_name'])); ?><?php echo $row['short_name'] ? ' (' . e($row['short_name']) . ')' : ''; ?></option>
+                    <?php } ?>
+                </select>
+                <p class="field-error hidden" id="departmentError"></p>
             </div>
             <div>
                 <label for="description" class="field-label">Description</label>

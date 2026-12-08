@@ -47,8 +47,29 @@ function showPosterPreview(input) {
 }
 
 // Save the event form. publish = 1 publishes it, 0 keeps it as a draft
+// Load the departments of the chosen faculty into the event form
+function loadEventDepartments(facultyId) {
+  const department = document.getElementById("department");
+
+  if (facultyId == 0) {
+    department.innerHTML = '<option value="0">Pick a faculty first</option>';
+    department.disabled = true;
+    return;
+  }
+
+  const request = new XMLHttpRequest();
+  request.onreadystatechange = function () {
+    if (request.readyState == 4 && request.status == 200) {
+      department.innerHTML = '<option value="0">Whole faculty</option>' + request.responseText;
+      department.disabled = false;
+    }
+  };
+  request.open("GET", "backend/getDepartments.php?facultyID=" + facultyId, true);
+  request.send();
+}
+
 function saveEvent(publish, button) {
-  const fields = ["eventName", "category", "description", "eventDate", "startTime", "endTime", "venue", "ticketPrice", "capacity", "deadline", "budgetGoal", "poster"];
+  const fields = ["eventName", "category", "department", "description", "eventDate", "startTime", "endTime", "venue", "ticketPrice", "capacity", "deadline", "budgetGoal", "poster"];
   fields.forEach(clearFieldError);
   hideFormAlert("eventAlert");
 
@@ -59,6 +80,7 @@ function saveEvent(publish, button) {
   formData.append("name", document.getElementById("eventName").value);
   formData.append("category", document.getElementById("category").value);
   formData.append("faculty", document.getElementById("faculty").value);
+  formData.append("department", document.getElementById("department").value);
   formData.append("description", document.getElementById("description").value);
   formData.append("date", document.getElementById("eventDate").value);
   formData.append("startTime", document.getElementById("startTime").value);

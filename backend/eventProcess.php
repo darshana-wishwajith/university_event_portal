@@ -58,6 +58,7 @@
     $name = trim($_POST['name'] ?? '');
     $category = (int)($_POST['category'] ?? 0);
     $faculty = (int)($_POST['faculty'] ?? 0);
+    $department = (int)($_POST['department'] ?? 0);
     $description = trim($_POST['description'] ?? '');
     $date = $_POST['date'] ?? '';
     $startTime = $_POST['startTime'] ?? '';
@@ -80,6 +81,13 @@
     }
     if (strlen($description) < 20 || strlen($description) > 2000) {
         $errors['description'] = "Write a description of 20 to 2000 characters.";
+    }
+    // The department must belong to the chosen faculty
+    if ($department > 0) {
+        $department_rs = Database::prepared("SELECT `department_id` FROM `department` WHERE `department_id` = ? AND `faculty` = ?", "ii", [$department, $faculty]);
+        if ($department_rs->num_rows == 0) {
+            $errors['department'] = "Choose a department of the selected faculty.";
+        }
     }
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
         $errors['eventDate'] = "Choose the date.";
@@ -143,6 +151,7 @@
 
     // Empty choices are saved as NULL
     $facultyValue = $faculty > 0 ? $faculty : null;
+    $departmentValue = ($faculty > 0 && $department > 0) ? $department : null;
     $budgetValue = $budgetGoal != '' ? (float)$budgetGoal : null;
 
     // 1 = upcoming, 3 = past (ongoing is not used when saving)
@@ -150,19 +159,19 @@
 
     if ($eventId == 0) {
         Database::prepared("INSERT INTO `event` (`event_name`, `event_description`, `event_time`, `end_time`, `event_venue`, `event_payment_status`, `event_participation_eligibilty`,
-                `event_happening_status`, `category_id`, `event_date`, `event_image_id`, `faculty_id`, `capacity`, `registration_deadline`, `ticket_price`, `budget_goal`, `is_published`, `created_by`)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            "sssssiiiisiiisddis",
-            [$name, $description, $startTime, $endTime, $venue, $pricing, $eligibility, $happening, $category, $date, $imageId ?? 1, $facultyValue, $capacity, $deadline, $ticketPrice, $budgetValue, $publish, $user['email']]);
+                `event_happening_status`, `category_id`, `event_date`, `event_image_id`, `faculty_id`, `department_id`, `capacity`, `registration_deadline`, `ticket_price`, `budget_goal`, `is_published`, `created_by`)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "sssssiiiisiiiisddis",
+            [$name, $description, $startTime, $endTime, $venue, $pricing, $eligibility, $happening, $category, $date, $imageId ?? 1, $facultyValue, $departmentValue, $capacity, $deadline, $ticketPrice, $budgetValue, $publish, $user['email']]);
         $eventId = Database::$connection->insert_id;
         logActivity($user, $publish ? 'Created event' : 'Saved draft event', $name, 'calendar');
     } else {
         Database::prepared("UPDATE `event` SET `event_name` = ?, `event_description` = ?, `event_time` = ?, `end_time` = ?, `event_venue` = ?, `event_payment_status` = ?,
-                `event_participation_eligibilty` = ?, `event_happening_status` = ?, `category_id` = ?, `event_date` = ?, `faculty_id` = ?, `capacity` = ?,
+                `event_participation_eligibilty` = ?, `event_happening_status` = ?, `category_id` = ?, `event_date` = ?, `faculty_id` = ?, `department_id` = ?, `capacity` = ?,
                 `registration_deadline` = ?, `ticket_price` = ?, `budget_goal` = ?, `is_published` = ?
             WHERE `event_id` = ?",
-            "sssssiiiisiisddii",
-            [$name, $description, $startTime, $endTime, $venue, $pricing, $eligibility, $happening, $category, $date, $facultyValue, $capacity, $deadline, $ticketPrice, $budgetValue, $publish, $eventId]);
+            "sssssiiiisiiisddii",
+            [$name, $description, $startTime, $endTime, $venue, $pricing, $eligibility, $happening, $category, $date, $facultyValue, $departmentValue, $capacity, $deadline, $ticketPrice, $budgetValue, $publish, $eventId]);
         if ($imageId != null) {
             Database::prepared("UPDATE `event` SET `event_image_id` = ? WHERE `event_id` = ?", "ii", [$imageId, $eventId]);
         }

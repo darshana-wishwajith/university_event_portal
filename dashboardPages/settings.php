@@ -65,7 +65,7 @@
                     <label for="department" class="field-label">Department</label>
                     <select id="department" class="input">
                         <?php while ($department = $department_rs->fetch_assoc()) { ?>
-                            <option value="<?php echo $department['department_id']; ?>" <?php echo $department['department_id'] == $profile['department_id'] ? 'selected' : ''; ?>><?php echo ucwords($department['department_name']); ?></option>
+                            <option value="<?php echo $department['department_id']; ?>" <?php echo $department['department_id'] == $profile['department_id'] ? 'selected' : ''; ?>><?php echo ucwords($department['department_name']); ?><?php echo $department['short_name'] ? ' (' . $department['short_name'] . ')' : ''; ?></option>
                         <?php } ?>
                     </select>
                 </div>
