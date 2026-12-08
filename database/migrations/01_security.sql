@@ -2,7 +2,8 @@
 -- Migration 01: security
 -- Makes room for hashed passwords and gives OTP codes an expiry time.
 -- Only widens and adds columns, so no data is lost.
--- After running this, run:  php database/hashPasswords.php
+-- The passwords were then hashed with a small PHP script. database/uep_db.sql
+-- already has the hashed passwords, so that script is no longer needed.
 -- =====================================================================
 USE `uep_db`;
 
