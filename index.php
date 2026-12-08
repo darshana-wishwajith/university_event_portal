@@ -21,11 +21,8 @@
     $activePage = 'home';
     include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
 
-    // The soonest event is shown in the hero
-    $featured = Database::search(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() ORDER BY `event`.`event_date` ASC LIMIT 1")->fetch_assoc();
-
-    // The next 6 upcoming events, soonest first (skipping the one in the hero)
-    $upcoming_rs = Database::search(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() ORDER BY `event`.`event_date` ASC LIMIT 1, 6");
+    // The next 6 upcoming events, soonest first
+    $upcoming_rs = Database::search(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() ORDER BY `event`.`event_date` ASC LIMIT 6");
 
     // Categories with how many upcoming events each one has
     $category_rs = Database::search("SELECT `event_categories`.*,
@@ -81,15 +78,10 @@
                     </div>
                 </div>
 
-                <!-- The soonest event, on a soft panel -->
-                <?php if ($featured) { ?>
-                    <div class="hidden lg:flex justify-center p-8 xl:p-10 rounded-[28px] bg-neutral-50 border border-neutral-100">
-                        <div class="w-full max-w-[360px] flex flex-col gap-3">
-                            <p class="eyebrow text-neutral-500">Coming up next</p>
-                            <?php echo eventCard($featured); ?>
-                        </div>
-                    </div>
-                <?php } ?>
+                <!-- Illustration on the right (hidden on small screens) -->
+                <div class="hidden lg:flex justify-center">
+                    <img src="assets/Illustrations/hero.svg" alt="A student with an event ticket and a calendar" class="w-full max-w-[520px] h-auto">
+                </div>
             </div>
         </section>
 
