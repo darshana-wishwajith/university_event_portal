@@ -46,7 +46,7 @@
         </nav>
 
         <!-- Open conversation -->
-        <section class="card flex-1 w-full flex flex-col gap-4 p-6">
+        <section class="card flex-1 min-w-0 w-full flex flex-col gap-4 p-6">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <span class="flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-primary-100 text-primary-700 text-sm font-bold"><?php echo e(initials(sponsorName($open))); ?></span>

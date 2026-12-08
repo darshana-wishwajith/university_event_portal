@@ -48,14 +48,14 @@
 </div>
 
 <div class="flex flex-col lg:flex-row items-start gap-6">
-    <div class="flex-1 w-full flex flex-col gap-6">
+    <div class="flex-1 min-w-0 w-full flex flex-col gap-6">
         <!-- Sponsors -->
         <section class="card overflow-hidden">
             <div class="px-6 py-5"><h4 class="text-neutral-900">Sponsors</h4></div>
             <?php if ($sponsor_rs->num_rows == 0) {
                 echo '<p class="px-6 pb-6 text-sm text-neutral-500">No sponsorship requests for this event yet.</p>';
             } else {
-                echo proposalTable($sponsor_rs, dashboardLink('sponsorships', 'id='), true);
+                echo proposalTable($sponsor_rs, dashboardLink('sponsorships', 'id='), true, false);
             } ?>
         </section>
 

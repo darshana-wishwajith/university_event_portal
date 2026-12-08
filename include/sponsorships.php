@@ -51,21 +51,27 @@
 
     // Table of proposals (screens 06.01, 06.04 and the admin's 07.11).
     // $link is the page that opens one proposal, the id is added at the end.
-    function proposalTable($proposal_rs, $link, $showSponsor = false) {
+    // $showEvent = false hides the event column (used on the page of one event)
+    function proposalTable($proposal_rs, $link, $showSponsor = false, $showEvent = true) {
         $html = '<div class="overflow-x-auto"><table class="w-full min-w-[640px] text-sm">';
         $html .= '<thead><tr class="bg-neutral-50 text-left text-xs font-semibold uppercase tracking-wide text-neutral-500">';
         if ($showSponsor) {
             $html .= '<th class="px-6 py-3">Sponsor</th>';
         }
-        $html .= '<th class="px-6 py-3">Event</th><th class="px-6 py-3">Amount</th><th class="px-6 py-3">Submitted</th><th class="px-6 py-3">Status</th><th class="px-6 py-3"></th></tr></thead><tbody>';
+        if ($showEvent) {
+            $html .= '<th class="px-6 py-3">Event</th>';
+        }
+        $html .= '<th class="px-6 py-3">Amount</th><th class="px-6 py-3">Submitted</th><th class="px-6 py-3">Status</th><th class="px-6 py-3"></th></tr></thead><tbody>';
 
         while ($proposal = $proposal_rs->fetch_assoc()) {
             $html .= '<tr class="border-t border-neutral-100 hover:bg-neutral-50">';
             if ($showSponsor) {
                 $html .= '<td class="px-6 py-4"><p class="font-semibold text-neutral-900">' . e(sponsorName($proposal)) . '</p><p class="text-xs text-neutral-500">' . e($proposal['user_email']) . '</p></td>';
             }
-            $html .= '<td class="px-6 py-4"><p class="font-semibold text-neutral-900">' . e($proposal['event_name']) . '</p>';
-            $html .= '<p class="text-xs text-neutral-500">' . date('j M Y', strtotime($proposal['event_date'])) . ' &middot; ' . e($proposal['event_venue']) . '</p></td>';
+            if ($showEvent) {
+                $html .= '<td class="px-6 py-4"><p class="font-semibold text-neutral-900">' . e($proposal['event_name']) . '</p>';
+                $html .= '<p class="text-xs text-neutral-500">' . date('j M Y', strtotime($proposal['event_date'])) . ' &middot; ' . e($proposal['event_venue']) . '</p></td>';
+            }
             $html .= '<td class="px-6 py-4 font-semibold text-neutral-900 whitespace-nowrap">' . e(money($proposal['amount'])) . '</td>';
             $html .= '<td class="px-6 py-4 text-neutral-600 whitespace-nowrap">' . date('j M Y', strtotime($proposal['sponsorship_request_date_time'])) . '</td>';
             $html .= '<td class="px-6 py-4">' . badge($proposal['status']) . '</td>';

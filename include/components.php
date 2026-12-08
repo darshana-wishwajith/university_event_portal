@@ -179,7 +179,7 @@
                     <button type="button" class="icon-btn" onclick="closeModal(\'announcementModal\');" aria-label="Close">' . icon('x') . '</button>
                 </div>
                 <div class="p-6 flex flex-col gap-4">
-                    <img id="announcementImage" src="" alt="" class="hidden w-full rounded-xl">
+                    <img id="announcementImage" alt="" class="hidden w-full rounded-xl">
                     <p id="announcementBody" class="text-base leading-6 text-neutral-700 whitespace-pre-line"></p>
                 </div>
             </div>

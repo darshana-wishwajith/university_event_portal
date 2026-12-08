@@ -17,7 +17,7 @@
 
 <div class="flex flex-col lg:flex-row items-start gap-6">
     <!-- Messages -->
-    <section class="card flex-1 w-full flex flex-col gap-4 p-6">
+    <section class="card flex-1 min-w-0 w-full flex flex-col gap-4 p-6">
         <h4 class="text-neutral-900">Messages with organisers</h4>
         <div class="flex flex-col gap-3 max-h-[480px] overflow-y-auto" id="chatBox">
             <?php echo chatBubbles($proposal['sponsorship_id'], 'sponsor'); ?>

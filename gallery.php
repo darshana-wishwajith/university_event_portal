@@ -125,8 +125,8 @@
             </div>
         </div>
         <div class="relative flex items-center justify-center w-full max-w-[1000px] h-[70vh] rounded-2xl overflow-hidden bg-neutral-800">
-            <img id="lightboxImage" src="" alt="" class="max-w-full max-h-full object-contain">
-            <video id="lightboxVideo" src="" controls class="hidden max-w-full max-h-full"></video>
+            <img id="lightboxImage" alt="" class="max-w-full max-h-full object-contain">
+            <video id="lightboxVideo" controls class="hidden max-w-full max-h-full"></video>
             <button class="icon-btn absolute left-4 bg-white text-neutral-700 hover:bg-neutral-100" onclick="moveLightbox(-1);" aria-label="Previous"><?php echo icon('chevron-left', 'w-[18px] h-[18px]'); ?></button>
             <button class="icon-btn absolute right-4 bg-white text-neutral-700 hover:bg-neutral-100" onclick="moveLightbox(1);" aria-label="Next"><?php echo icon('chevron-right', 'w-[18px] h-[18px]'); ?></button>
         </div>
