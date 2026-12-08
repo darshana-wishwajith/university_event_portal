@@ -2,7 +2,7 @@
 session_start();
 
 include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/sending.php';
+include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
 
 // Use the typed email, or the email saved in the session when the user clicks "Resend"
 $email = trim($_POST['email'] ?? '');
@@ -42,7 +42,10 @@ unset($_SESSION['otp_verified']);
 // Send OTP to user's email
 $emailSending = new Email();
 
-if ($emailSending->send("Your OTP Code", "Your OTP code is: <b>$otp</b><br>It is valid for 10 minutes.", $email)) {
+// The email layout is in email/templates.php (screen 09.01)
+$html = emailTemplate("Your verification code", "Use this code to reset your password. It expires in 10 minutes.", emailCodeBox($otp) . "<p style=\"margin:0;font-size:13px;color:#78716C;\">If you didn't request this, you can ignore this email.</p>");
+
+if ($emailSending->send("Your verification code", $html, $email)) {
     echo json_encode(["success" => true, "message" => "OTP sent to your email address."]);
 } else {
     echo json_encode(["success" => false, "message" => "Could not send the email. Please try again later."]);

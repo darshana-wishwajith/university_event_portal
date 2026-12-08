@@ -546,3 +546,38 @@ function setButtonLoading(button, isLoading, text) {
     button.disabled = false;
   }
 }
+
+// ============================================
+// Tickets
+// Pages with a ticket also load these libraries from a CDN:
+// qrcode.min.js (QR codes), html2canvas and jsPDF (download as PDF)
+// ============================================
+
+// Draw a QR code in every ticket on the page. The QR holds the ticket code.
+function drawTicketQRCodes() {
+  document.querySelectorAll(".ticket-qr").forEach(function (box) {
+    box.innerHTML = "";
+    new QRCode(box, {
+      text: box.dataset.code,
+      width: 128,
+      height: 128,
+      colorDark: "#232220",
+      colorLight: "#ffffff",
+    });
+  });
+}
+
+// Save the ticket on the page as a PDF file
+function downloadTicket(button) {
+  const ticket = document.querySelector(".ticket");
+  const code = ticket.querySelector(".ticket-qr").dataset.code;
+  setButtonLoading(button, true, "Preparing PDF...");
+
+  // Take a picture of the ticket, then put the picture in a PDF page
+  html2canvas(ticket, { scale: 2, backgroundColor: "#ffffff" }).then(function (canvas) {
+    const pdf = new jspdf.jsPDF({ orientation: "landscape", unit: "px", format: [canvas.width / 2 + 40, canvas.height / 2 + 40] });
+    pdf.addImage(canvas.toDataURL("image/png"), "PNG", 20, 20, canvas.width / 2, canvas.height / 2);
+    pdf.save(code + ".pdf");
+    setButtonLoading(button, false);
+  });
+}

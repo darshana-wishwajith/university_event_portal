@@ -39,6 +39,19 @@
     if ($user != null) {
         $check = Database::prepared("SELECT * FROM `event_registration` WHERE `user_email` = ? AND `event_event_id` = ? AND `status` = 'registered'", "si", [$user['email'], $eventId]);
         $isRegistered = $check->num_rows == 1;
+
+        // Newest ticket of this user for this event (for the "View my ticket" button)
+        $myTicketCode = '';
+        if ($isRegistered) {
+            $ticket_rs = Database::prepared("SELECT `ticket_code` FROM `event_ticket` WHERE `ticket_user_id` = ? AND `ticket_event_id` = ? ORDER BY `event_ticket_id` DESC LIMIT 1", "si", [$user['email'], $eventId]);
+            $myTicketCode = $ticket_rs->fetch_assoc()['ticket_code'] ?? '';
+        }
+    }
+
+    // Fresh details of the signed in user, shown in the registration popup
+    $profile = null;
+    if ($user != null && in_array($user['role_name'], ['internal student', 'external user'])) {
+        $profile = Database::prepared("SELECT * FROM `user` WHERE `email` = ?", "s", [$user['email']])->fetch_assoc();
     }
 
     // Seats left (only when the event has a limit)
@@ -185,7 +198,7 @@
 
                     if ($isRegistered) { ?>
                         <div class="flex gap-3 p-4 rounded-xl bg-success-50 text-success-700 text-sm"><?php echo icon('check-circle', 'w-5 h-5 shrink-0'); ?> You are registered for this event.</div>
-                        <a href="studentDashboard.php?page=tickets" class="btn btn-primary w-full"><?php echo icon('ticket', 'w-[18px] h-[18px]'); ?> View my ticket</a>
+                        <a href="ticket.php?code=<?php echo urlencode($myTicketCode); ?>" class="btn btn-primary w-full"><?php echo icon('ticket', 'w-[18px] h-[18px]'); ?> View my ticket</a>
                     <?php } else if ($state != 'open') { ?>
                         <button class="btn btn-primary w-full" disabled><?php echo $state == 'past' ? 'Event ended' : 'Registration closed'; ?></button>
                     <?php } else if ($user == null) { ?>
@@ -226,8 +239,113 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
 
+    <?php if ($profile != null) { ?>
+        <!-- Registration popup (screen 03.01) -->
+        <div id="registrationModal" data-modal class="hidden fixed inset-0 z-50 items-center justify-center bg-neutral-900/50 p-4" onclick="if (event.target === this) closeModal('registrationModal');">
+            <div class="flex flex-col gap-5 w-full max-w-[620px] max-h-[90vh] overflow-y-auto p-7 rounded-[20px] bg-white shadow-xl">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h3 class="text-neutral-900">Register for <?php echo e($event_data['event_name']); ?></h3>
+                        <p class="text-sm text-neutral-500 mt-1"><?php echo niceDate($event_data['event_date']); ?> · <?php echo e($event_data['event_venue']); ?> · <?php echo eventPrice($event_data); ?></p>
+                    </div>
+                    <button class="icon-btn" onclick="closeModal('registrationModal');" aria-label="Close"><?php echo icon('x', 'w-[18px] h-[18px]'); ?></button>
+                </div>
+
+                <?php echo stepper(1); ?>
+
+                <p class="text-sm text-neutral-600">Check your details. We'll put them on your ticket. You can change them in your profile.</p>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="field-label">Full name</label>
+                        <input type="text" class="input bg-neutral-50" value="<?php echo e($profile['f_name'] . ' ' . $profile['l_name']); ?>" readonly>
+                    </div>
+                    <div>
+                        <label class="field-label">Registration no.</label>
+                        <input type="text" class="input bg-neutral-50" value="<?php echo e($profile['registration_number'] ?? 'Not needed'); ?>" readonly>
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label">Email</label>
+                    <input type="text" class="input bg-neutral-50" value="<?php echo e($profile['email']); ?>" readonly>
+                </div>
+                <div>
+                    <label class="field-label">Phone</label>
+                    <input type="text" class="input bg-neutral-50" value="<?php echo e($profile['whatsapp_number']); ?>" readonly>
+                </div>
+                <div>
+                    <label class="field-label">Ticket type</label>
+                    <input type="text" class="input bg-neutral-50" value="<?php echo ($user['role_name'] == 'internal student' ? 'Student' : 'General') . ' · ' . eventPrice($event_data); ?>" readonly>
+                </div>
+
+                <p class="field-error hidden" id="registrationError"></p>
+
+                <div class="flex justify-end gap-3">
+                    <button class="btn btn-outline" onclick="closeModal('registrationModal');">Cancel</button>
+                    <?php if ($isPaid) { ?>
+                        <a href="checkout.php?eventId=<?php echo $eventId; ?>" class="btn btn-primary">Continue to payment <?php echo icon('chevron-right', 'w-[18px] h-[18px]'); ?></a>
+                    <?php } else { ?>
+                        <button class="btn btn-primary" id="confirmRegistrationBtn" onclick="registerFreeEvent(<?php echo $eventId; ?>);">Confirm registration</button>
+                    <?php } ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shown after a free registration (screen 03.02) -->
+        <div id="registeredModal" data-modal class="hidden fixed inset-0 z-50 items-center justify-center bg-neutral-900/50 p-4">
+            <div class="flex flex-col items-center gap-5 w-full max-w-[440px] p-7 rounded-[20px] bg-white shadow-xl text-center">
+                <span class="flex items-center justify-center w-14 h-14 rounded-full bg-success-50 text-success-600"><?php echo icon('check-circle', 'w-[26px] h-[26px]'); ?></span>
+                <h3 class="text-neutral-900">You're registered!</h3>
+                <p class="text-sm text-neutral-600"><?php echo e($event_data['event_name']); ?> · <?php echo niceDate($event_data['event_date']); ?>. <span id="registeredEmailText">Your ticket is in your email and in My tickets.</span> We'll remind you a day before.</p>
+                <div class="grid grid-cols-2 gap-3 w-full">
+                    <a href="#" id="viewTicketLink" class="btn btn-outline"><?php echo icon('ticket', 'w-[18px] h-[18px]'); ?> View ticket</a>
+                    <a href="<?php echo calendarLink($event_data['event_name'], $event_data['event_date'], $event_data['event_time'], $event_data['event_venue']); ?>" target="_blank" class="btn btn-primary"><?php echo icon('calendar', 'w-[18px] h-[18px]'); ?> Add to calendar</a>
+                </div>
+            </div>
+        </div>
+    <?php } ?>
+
     <script src="script.js"></script>
     <script>
+        // Open the registration popup
+        function openRegistration() {
+            openModal("registrationModal");
+        }
+
+        // Register for a free event and show the "You're registered" popup
+        function registerFreeEvent(eventId) {
+            const button = document.getElementById("confirmRegistrationBtn");
+            const errorText = document.getElementById("registrationError");
+            errorText.classList.add("hidden");
+
+            const form = new FormData();
+            form.append("eventId", eventId);
+
+            const request = new XMLHttpRequest();
+            request.onreadystatechange = function () {
+                if (request.readyState == 4 && request.status == 200) {
+                    const response = JSON.parse(request.responseText);
+                    setButtonLoading(button, false);
+
+                    if (response.success) {
+                        document.getElementById("viewTicketLink").href = "ticket.php?code=" + response.ticketCode;
+                        if (!response.emailSent) {
+                            document.getElementById("registeredEmailText").textContent = "Your ticket is in My tickets (we couldn't send the email this time).";
+                        }
+                        closeModal("registrationModal");
+                        openModal("registeredModal");
+                    } else {
+                        errorText.textContent = response.message;
+                        errorText.classList.remove("hidden");
+                    }
+                }
+            };
+
+            setButtonLoading(button, true, "Registering...");
+            request.open("POST", "backend/registerEventProcess.php", true);
+            request.send(form);
+        }
+
         // Copy the page address so it can be pasted in a chat
         function copyEventLink(button) {
             navigator.clipboard.writeText(window.location.href);

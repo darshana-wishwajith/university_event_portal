@@ -15,6 +15,18 @@ class Email{
 
     public function send($subject, $content, $receiver_email){
 
+        // Test accounts (like student@uep.test) can't get real emails.
+        // Their emails are saved as HTML files in email/outbox, so you can open them in the browser.
+        if(str_ends_with($receiver_email, '.test')){
+            $folder = __DIR__ . '/outbox';
+            if(!is_dir($folder)){
+                mkdir($folder);
+            }
+            $fileName = date('Ymd-His') . '-' . preg_replace('/[^a-z0-9]+/', '-', strtolower($receiver_email . '-' . $subject)) . '.html';
+            file_put_contents($folder . '/' . $fileName, '<h3>To: ' . $receiver_email . '<br>Subject: ' . $subject . '</h3>' . $content);
+            return true;
+        }
+
         $sender_email = 'dev.mail.darshana@gmail.com';
         global $email_app_password;
         $website_name = 'University Event Portal';

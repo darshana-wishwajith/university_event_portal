@@ -185,4 +185,101 @@
             </div>
         </div>';
     }
+
+    // Progress steps for buying a ticket: Details -> Payment -> Ticket
+    // $current is the step number we are on (1, 2 or 3)
+    function stepper($current) {
+        $steps = ['Details', 'Payment', 'Ticket'];
+        $html = '<div class="flex items-center gap-3 w-full max-w-[640px]">';
+
+        foreach ($steps as $index => $name) {
+            $number = $index + 1;
+
+            if ($number < $current) {
+                // Finished step: orange circle with a tick
+                $marker = '<span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary-600 text-white">' . icon('check', 'w-3.5 h-3.5') . '</span>';
+                $textColor = 'text-neutral-900';
+            } else if ($number == $current) {
+                $marker = '<span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary-600 text-white text-xs font-semibold">' . $number . '</span>';
+                $textColor = 'text-neutral-900';
+            } else {
+                $marker = '<span class="flex items-center justify-center w-7 h-7 rounded-full bg-neutral-100 text-neutral-500 text-xs font-semibold">' . $number . '</span>';
+                $textColor = 'text-neutral-500';
+            }
+
+            $html .= '<div class="flex items-center gap-2.5 shrink-0">' . $marker . '<span class="text-sm font-semibold ' . $textColor . '">' . $name . '</span></div>';
+
+            // Line between two steps
+            if ($number < count($steps)) {
+                $html .= '<span class="h-0.5 flex-1 rounded-full ' . ($number < $current ? 'bg-primary-500' : 'bg-neutral-200') . '"></span>';
+            }
+        }
+
+        return $html . '</div>';
+    }
+
+    // The e-ticket (popup, success page and ticket page).
+    // The QR code is drawn by drawTicketQRCodes() in script.js from data-code.
+    function ticketCard($ticket) {
+        $isValid = $ticket['ticket_validity'] == 1 && $ticket['registration_status'] == 'registered';
+        $statusBadge = $isValid ? badge($ticket['event_payment_status_name']) : badge('cancelled');
+        $ticketType = $ticket['role_name'] == 'internal student' ? 'Student' : 'General';
+        $organiser = !empty($ticket['faculty_name']) ? ucwords($ticket['faculty_name']) : 'Rajarata University';
+
+        $facts = [
+            ['calendar', 'Date', date('j M Y', strtotime($ticket['event_date']))],
+            ['clock', 'Time', niceTime($ticket['event_time'])],
+            ['map-pin', 'Venue', $ticket['event_venue']],
+            ['ticket', 'Ticket', $ticketType],
+        ];
+        $factsHtml = '';
+        foreach ($facts as $fact) {
+            $factsHtml .= '<div class="flex items-start gap-2.5">
+                <span class="text-primary-600 mt-0.5">' . icon($fact[0], 'w-[18px] h-[18px]') . '</span>
+                <div><p class="text-xs text-neutral-500">' . $fact[1] . '</p><p class="text-sm font-semibold text-neutral-900">' . e($fact[2]) . '</p></div>
+            </div>';
+        }
+
+        $initials = strtoupper(substr($ticket['f_name'], 0, 1) . substr($ticket['l_name'], 0, 1));
+
+        return '<div class="ticket relative flex flex-col sm:flex-row w-full max-w-[642px] rounded-[20px] border border-neutral-200 bg-white shadow-md overflow-hidden text-left' . ($isValid ? '' : ' opacity-60') . '">
+            <div class="flex-1 min-w-0">
+                <div class="flex flex-col gap-2.5 px-6 py-5 bg-gradient-to-r from-primary-500 to-primary-600">
+                    <div class="flex items-center justify-between gap-2">' . logo('brand', 'S') . $statusBadge . '</div>
+                    <h3 class="text-white">' . e($ticket['event_name']) . '</h3>
+                    <p class="text-xs text-primary-100">' . e($organiser) . '</p>
+                </div>
+                <div class="flex flex-col gap-4 px-6 py-5">
+                    <div class="grid grid-cols-2 gap-3.5">' . $factsHtml . '</div>
+                    <hr class="border-neutral-100">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">' . e($initials) . '</span>
+                            <div>
+                                <p class="text-sm font-semibold text-neutral-900">' . e($ticket['f_name'] . ' ' . $ticket['l_name']) . '</p>
+                                <p class="text-xs text-neutral-500">' . e($ticket['registration_number'] ?? 'Guest') . '</p>
+                            </div>
+                        </div>
+                        <span class="overline px-2.5 py-1 rounded-full bg-neutral-900 text-white">Admit 1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-2.5 p-5 sm:w-[200px] bg-primary-50 border-t-2 sm:border-t-0 sm:border-l-2 border-dashed border-neutral-300">
+                <p class="overline text-primary-700">' . ($isValid ? 'Scan at entrance' : 'Not valid') . '</p>
+                <div class="p-2 rounded-[10px] border border-neutral-200 bg-white">
+                    <div class="ticket-qr w-[128px] h-[128px]" data-code="' . e($ticket['ticket_code']) . '"></div>
+                </div>
+                <p class="text-xs font-semibold text-neutral-800">' . e($ticket['ticket_code']) . '</p>
+                <p class="text-xs text-neutral-500">Valid for one entry</p>
+            </div>
+        </div>';
+    }
+
+    // Link that opens Google Calendar with the event filled in
+    function calendarLink($eventName, $date, $time, $venue) {
+        $start = date('Ymd\THis', strtotime($date . ' ' . $time));
+        $end = date('Ymd\THis', strtotime($date . ' ' . $time . ' +3 hours'));
+        return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' . urlencode($eventName)
+            . '&dates=' . $start . '/' . $end . '&location=' . urlencode($venue) . '&ctz=Asia/Colombo';
+    }
 ?>

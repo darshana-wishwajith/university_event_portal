@@ -10,6 +10,12 @@
     // Base path of the project inside htdocs (used for links and includes)
     define('BASE_URL', '/university_event_portal/');
 
+    // Full address of the portal, used for links inside emails.
+    // Set APP_URL in .env when the site runs somewhere else.
+    function siteUrl() {
+        return $_ENV['APP_URL'] ?? ('http://localhost' . BASE_URL);
+    }
+
     // Escape text before showing it in HTML, so user input can't run as code
     function e($text) {
         return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8');
