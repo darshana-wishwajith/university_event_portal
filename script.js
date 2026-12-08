@@ -1,10 +1,4 @@
-// function toggleColorMode(){
-//     document.documentElement.classList.toggle('dark');
-//     alert("Color mode toggled");
-// }
-
 function gotoLogin() {
-  console.log("Redirecting to login page");
   window.location = "signin.php";
 }
 
@@ -16,8 +10,14 @@ const mobileNav = document.getElementById("mobileNav");
 function toggleMobileMenu() {
   burgerMenuIcon.classList.toggle("hidden");
   closeIcon.classList.toggle("hidden");
-  offCanvasMobile.classList.toggle("-left-full");
-  offCanvasMobile.classList.toggle("left-0");
+
+  // Old dashboard menus slide in from the left, the new navbar menu just shows or hides
+  if (offCanvasMobile.classList.contains("-left-full") || offCanvasMobile.classList.contains("left-0")) {
+    offCanvasMobile.classList.toggle("-left-full");
+    offCanvasMobile.classList.toggle("left-0");
+  } else {
+    offCanvasMobile.classList.toggle("hidden");
+  }
 }
 
 function adminDashboardViewChanger(view) {
@@ -393,11 +393,6 @@ function sponsorDashboardViewChanger(view) {
 //    event.stopPropagation();
 // }
 
-// const notificationCenter = document.getElementById("notificationCenter");
-// document.addEventListener('click', () => {
-//     notificationCenter.classList.add("!hidden");
-// });
-
 function gotoDashboard(userRole) {
   if (userRole == "super admin") {
     window.location = "superAdminDashboard.php";
@@ -413,153 +408,47 @@ function gotoDashboard(userRole) {
 }
 
 // ============================================
-// AJAX Event Loading Logic (No Refresh)
+// Popups (modals) used by many pages
 // ============================================
 
-let currentCategory = 0;
-let currentPage = 1;
+// Show a popup by its id
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.classList.add("overflow-hidden");
+}
 
-// Initial Load
-document.addEventListener("DOMContentLoaded", () => {
-  loadEvents();
+// Hide a popup by its id
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  document.body.classList.remove("overflow-hidden");
+}
+
+// Close any open popup with the Escape key
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    document.querySelectorAll("[data-modal].flex").forEach(function (modal) {
+      closeModal(modal.id);
+    });
+  }
 });
 
-function loadEvents(page = 1) {
-  currentPage = page;
-  const faculty = document.getElementById("facultyFilter").value;
-  const department = document.getElementById("departmentFilter").value;
-  const date = document.getElementById("eventDateSelector").value;
-  const search = document.getElementById("eventSearchBar").value;
+// Show an announcement card's full text in the announcement popup
+function openAnnouncement(card) {
+  document.getElementById("announcementTitle").textContent = card.dataset.title;
+  document.getElementById("announcementDate").textContent = card.dataset.date;
+  document.getElementById("announcementBody").textContent = card.dataset.body;
 
-  const container = document.getElementById("eventsGridContainer");
-
-  // Show Loading or Opacity
-  container.style.opacity = "0.5";
-
-  const xhr = new XMLHttpRequest();
-  // Build URL
-  let url = `loadEvents.php?page=${page}&category=${currentCategory}&faculty=${faculty}&department=${department}&date=${date}&search=${encodeURIComponent(search)}`;
-
-  xhr.open("GET", url, true);
-  xhr.onreadystatechange = function () {
-    if (this.readyState === 4 && this.status === 200) {
-      container.innerHTML = this.responseText;
-      container.style.opacity = "1";
-    }
-  };
-  xhr.send();
-}
-
-function facultyFilterChange(id) {
-  // 1. Fetch Departments
-  const xhr = new XMLHttpRequest();
-  xhr.open("GET", "backend/getDepartments.php?facultyID=" + id, true);
-  xhr.onreadystatechange = function () {
-    if (this.readyState === 4 && this.status === 200) {
-      // Keep "Department" as the first option so the filter can be cleared
-      document.getElementById("departmentFilter").innerHTML =
-        '<option value="0">Department</option>' + this.responseText;
-      // 2. Load Events after departments are updated
-      loadEvents(1);
-    }
-  };
-  xhr.send();
-}
-
-function departmentFilterChange(id) {
-  loadEvents(1);
-}
-
-function dateFilterChange(date) {
-  loadEvents(1);
-}
-
-function searchEvent() {
-  loadEvents(1);
-}
-
-// Debounce Search Input (Optional but good UX)
-document
-  .getElementById("eventSearchBar")
-  .addEventListener("keyup", function (e) {
-    if (e.key === "Enter") searchEvent();
-  });
-
-function categoryFilter(categoryId) {
-  currentCategory = categoryId;
-
-  // Visual update for category pills
-  const allPills = document.querySelectorAll(".category-pill"); // Need to add class in PHP
-  allPills.forEach((pill) => {
-    // Reset styles
-    pill.classList.remove("bg-orange-100", "text-primary");
-    pill.classList.add(
-      "bg-white",
-      "text-gray-600",
-      "border",
-      "border-gray-200",
-    );
-  });
-
-  // Active Style
-  const activePill = document.getElementById("cat" + categoryId);
-  if (activePill) {
-    activePill.classList.remove(
-      "bg-white",
-      "text-gray-600",
-      "border",
-      "border-gray-200",
-    );
-    activePill.classList.add("bg-orange-100", "text-primary");
+  const image = document.getElementById("announcementImage");
+  if (card.dataset.image) {
+    image.src = card.dataset.image;
+    image.classList.remove("hidden");
+  } else {
+    image.classList.add("hidden");
   }
 
-  loadEvents(1);
-}
-
-function clearFilters() {
-  currentCategory = 0;
-  document.getElementById("facultyFilter").value = "0";
-  document.getElementById("departmentFilter").value = "0";
-  document.getElementById("eventDateSelector").value = "";
-  document.getElementById("eventSearchBar").value = "";
-
-  // Reset Category Visuals
-  categoryFilter(0); // This calls loadEvents(1) internally
-}
-
-function changePage(page) {
-  loadEvents(page);
-  // Smooth scroll to top of grid
-  document
-    .getElementById("eventsGridContainer")
-    .scrollIntoView({ behavior: "smooth" });
-}
-
-function eventLoader(page) {
-  // Handle the event when a specific page is loaded
-  console.log("Event loaded for page:", page);
-}
-
-function viewEventDetailsPage(eventID) {
-  const request = new XMLHttpRequest();
-  request.onreadystatechange = function () {
-    if (this.readyState === 4 && this.status === 200) {
-      console.log("Event Details fetched for event ID:", eventID);
-      window.location = "eventReview.php?eventId=" + eventID;
-    }
-  };
-  request.open("GET", "eventReview.php?eventId=" + eventID, true);
-  request.send();
-}
-
-function viewEventPayment(eventId) {
-  window.location = "paidEventPage.php?eventId=" + eventId;
-}
-
-function downloadTicket(eventId) {
-  window.location = "ticketReview.php?eventId=" + eventId;
-}
-
-function downloadTKT() {
-  alert("Ticket Downloaded Successfully!");
+  openModal("announcementModal");
 }

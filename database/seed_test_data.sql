@@ -6,6 +6,9 @@
 -- never overwrites rows that already exist with the same key.
 --
 -- All seeded accounts use the test password:  Test@1234
+-- The passwords are inserted as plain text. After seeding, run
+--   D:\xampp\php\php.exe database\hashPasswords.php
+-- to turn them into secure hashes (sign in only accepts hashes).
 -- NOTE: the live schema has no event_image table / event.event_image_id
 -- column, so event images are not seeded here. See fix_event_image.sql.
 --

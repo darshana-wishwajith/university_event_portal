@@ -1,86 +1,61 @@
-<?php session_start(); ?>
+<?php
+    // Public navigation bar (landing, events, announcements, gallery pages)
+    // Set $activePage before including this file to highlight the current link
+    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
 
-<!-- PC navbar -->
-<header class="hidden bg-section-bg md:block sticky top-0 z-50 shadow-sm" id="navbar">
-    <div class="flex items-center justify-between h-[80px] px-[100px] max-w-[1920px] mx-auto">
+    $activePage = $activePage ?? '';
+    $navUser = currentUser();
+
+    $navLinks = [
+        'events' => ['Events', 'events.php'],
+        'announcements' => ['Announcements', 'announcements.php'],
+        'gallery' => ['Gallery', 'gallery.php'],
+        'sponsor' => ['Become a sponsor', 'becomeSponsor.php'],
+    ];
+?>
+<header class="sticky top-0 z-40 bg-white border-b border-neutral-100">
+    <div class="flex items-center gap-8 h-20 px-5 md:px-10 xl:px-[120px] max-w-[1440px] mx-auto">
         <!-- Logo -->
-        <div>
-            <a href="index.php"><img src="./assets/primary-logo.png" alt="logo" class="h-10"></a>
-        </div>
-        
-        <!-- Center Links -->
-        <div class="flex-1 flex justify-center">
-            <a href="#" class="text-primary font-semibold hover:opacity-80 transition-opacity">Gallery</a>
+        <a href="<?php echo BASE_URL; ?>index.php" aria-label="University Event Portal home"><?php echo logo('light', 'M'); ?></a>
+
+        <!-- Links (PC) -->
+        <nav class="hidden lg:flex flex-1 justify-center gap-8">
+            <?php foreach ($navLinks as $key => $link) { ?>
+                <a href="<?php echo BASE_URL . $link[1]; ?>" class="text-sm <?php echo $activePage == $key ? 'font-semibold text-primary-700' : 'font-medium text-neutral-600 hover:text-neutral-900'; ?>"><?php echo $link[0]; ?></a>
+            <?php } ?>
+        </nav>
+
+        <!-- Account buttons (PC) -->
+        <div class="hidden lg:flex items-center gap-2 ml-auto lg:ml-0">
+            <?php if ($navUser) { ?>
+                <a href="<?php echo BASE_URL . dashboardFor($navUser['role_name']); ?>" class="btn btn-primary"><?php echo icon('grid', 'w-[18px] h-[18px]'); ?> Dashboard</a>
+            <?php } else { ?>
+                <a href="<?php echo BASE_URL; ?>signin.php" class="btn btn-ghost">Sign in</a>
+                <a href="<?php echo BASE_URL; ?>register.php" class="btn btn-primary">Create account</a>
+            <?php } ?>
         </div>
 
-        <!-- Right Action -->
-        <?php
-        if (isset($_SESSION['logged_in_user'])) {
-            $user_role = $_SESSION['logged_in_user']['role_name'];
-            ?>
-                <div class="w-fit">
-                    <button class="primary-btn !w-auto px-8 !h-[48px] !rounded text-base flex items-center gap-2 shadow-md hover:shadow-lg transform transition-transform hover:-translate-y-0.5" onclick="gotoDashboard('<?php echo $user_role; ?>')">
-                        Dashboard <span class="pl-2 border-l border-white/30 ml-1">&rarr;</span>
-                    </button>
-                </div>
-            <?php
-        } else {
-        ?>
-            <div class="w-fit">
-                <button class="primary-btn !w-auto px-8 !h-[48px] !rounded text-base flex items-center gap-2 shadow-md hover:shadow-lg transform transition-transform hover:-translate-y-0.5" onclick="gotoLogin()">
-                    Sign in <span class="pl-2 border-l border-white/30 ml-2">&rarr;</span>
-                </button>
-            </div>
-
-        <?php
-        }
-        ?>
+        <!-- Menu button (mobile) -->
+        <button class="icon-btn ml-auto lg:hidden" onclick="toggleMobileMenu();" aria-label="Open menu">
+            <span id="burgerMenuIcon"><?php echo icon('menu'); ?></span>
+            <span id="closeIcon" class="hidden"><?php echo icon('x'); ?></span>
+        </button>
     </div>
-</header>
 
-<!-- Mobile navbar -->
-<header class="shadow-lg bg-section-bg md:hidden" id="mobileNav">
-    <div class="flex items-center justify-between h-[80px] px-[25px]">
-        <div>
-            <a href="#"><img src="./assets/primary-logo.png" alt="logo"></a>
-        </div>
-        <div class='cursor-pointer' onclick="toggleMobileMenu();">
-            <img src="./assets/icons/burger.png" alt="burger.png" id="burgerMenuIcon">
-            <img src="./assets/icons/close.png" alt="close.png" class='hidden' id="closeIcon">
+    <!-- Menu (mobile) -->
+    <div id="offCanvasMobile" class="hidden lg:hidden border-t border-neutral-100 bg-white px-5 py-4">
+        <nav class="flex flex-col gap-1">
+            <?php foreach ($navLinks as $key => $link) { ?>
+                <a href="<?php echo BASE_URL . $link[1]; ?>" class="px-3 py-2.5 rounded-[10px] text-sm <?php echo $activePage == $key ? 'bg-primary-50 font-semibold text-primary-700' : 'font-medium text-neutral-700'; ?>"><?php echo $link[0]; ?></a>
+            <?php } ?>
+        </nav>
+        <div class="flex gap-2 mt-4">
+            <?php if ($navUser) { ?>
+                <a href="<?php echo BASE_URL . dashboardFor($navUser['role_name']); ?>" class="btn btn-primary flex-1">Dashboard</a>
+            <?php } else { ?>
+                <a href="<?php echo BASE_URL; ?>signin.php" class="btn btn-outline flex-1">Sign in</a>
+                <a href="<?php echo BASE_URL; ?>register.php" class="btn btn-primary flex-1">Create account</a>
+            <?php } ?>
         </div>
     </div>
 </header>
-
-<div class="absolute w-11/12 px-10 duration-300 ease-in-out shadow-2xl h-full bg-section-bg z-50 md:hidden -left-full mt-[20px] rounded" id="offCanvasMobile">
-    <!-- <div id="OffCanvasCloseIcon" onclick="closeOffCanvasMobile();" class="flex items-center justify-end mt-10 cursor-pointer">
-        <img src="./assets/icons/close.png" alt="close.png">
-    </div> -->
-
-    <?php
-    if (isset($_SESSION['logged_in_user'])) {
-         $user_role = $_SESSION['logged_in_user']['role_name'];
-            ?>
-            <div class="flex items-start justify-center">
-                <div class="w-[200px] mt-10">
-                    <button class="container primary-btn" onclick="gotoDashboard('<?php echo $user_role; ?>')">
-                        <img src="./assets/icons/dashboard.png" alt="dashboard_icon"> Dashboard
-                    </button>
-                </div>
-            </div>
-            <?php
-    } else {
-    ?>
-        <div class="flex items-start justify-center">
-            <div class="w-[200px] mt-10">
-                <button class="container primary-btn" onclick="gotoLogin()">
-                    <img src="./assets/icons/signin.png" alt="sign_in_icon"> Sign In
-                </button>
-            </div>
-
-        </div>
-
-        <?php
-    }
-        ?>
-        </div>
-</div>

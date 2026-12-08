@@ -1,174 +1,113 @@
 <?php
+// Returns the event cards for the browse page (called by api/events.js)
 include "database/DBConnection.php";
+include "include/components.php";
 
 // Get Filters
-$category = isset($_GET['category']) ? $_GET['category'] : 0;
-$faculty = isset($_GET['faculty']) ? $_GET['faculty'] : 0;
-$department = isset($_GET['department']) ? $_GET['department'] : 0;
-$date = isset($_GET['date']) ? $_GET['date'] : '';
-$search = isset($_GET['search']) ? $_GET['search'] : '';
-$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$search = $_GET['search'] ?? '';
+$category = (int)($_GET['category'] ?? 0);
+$faculty = (int)($_GET['faculty'] ?? 0);
+$department = (int)($_GET['department'] ?? 0);
+$when = $_GET['when'] ?? 'upcoming';
+$price = (int)($_GET['price'] ?? 0);
+$page = max(1, (int)($_GET['page'] ?? 1));
 
 $results_per_page = 8;
-$offset = ($page - 1) * $results_per_page;
-
-// Build Query
-$base_query = "SELECT event.*, 
-                event_categories.category_name, 
-                event_happening_status.event_happening_status_name, 
-                event_participation_eligibilty.event_participation_eligibilty_name, 
-                event_payment_status.event_payment_status_name,
-                event_image.event_image_path
-          FROM `event` 
-          LEFT JOIN `event_categories` ON event.category_id = event_categories.category_id 
-          LEFT JOIN `event_happening_status` ON event.event_happening_status = event_happening_status.event_happening_status_id 
-          LEFT JOIN `event_participation_eligibilty` ON event.event_participation_eligibilty = event_participation_eligibilty.event_participation_eligibilty_id 
-          LEFT JOIN `event_payment_status` ON event.event_payment_status = event_payment_status.event_payment_status_id 
-          LEFT JOIN `event_image` ON event.event_image_id = event_image.event_image_id";
 
 $conditions = [];
 $types = "";
 $values = [];
 
 // Add one condition for each filter the user picked (values are sent separately with ?)
-if ($category != 0) {
-    $conditions[] = "event.category_id = ?";
-    $types .= "i";
-    $values[] = (int)$category;
-}
-
-if (!empty($date)) {
-    $conditions[] = "DATE(event.event_date) = ?";
-    $types .= "s";
-    $values[] = $date;
-}
-
-if (!empty($search)) {
-    $conditions[] = "event.event_name LIKE ?";
-    $types .= "s";
+if ($search != '') {
+    $conditions[] = "(`event`.`event_name` LIKE ? OR `event`.`event_venue` LIKE ? OR `event`.`event_description` LIKE ?)";
+    $types .= "sss";
+    $values[] = "%" . $search . "%";
+    $values[] = "%" . $search . "%";
     $values[] = "%" . $search . "%";
 }
 
-if (count($conditions) > 0) {
-    $base_query .= " WHERE " . implode(" AND ", $conditions);
+if ($category != 0) {
+    $conditions[] = "`event`.`category_id` = ?";
+    $types .= "i";
+    $values[] = $category;
 }
 
-// Get Total for Pagination
-$count_rs = Database::prepared($base_query, $types, $values);
-$total_results = $count_rs->num_rows;
+if ($faculty != 0) {
+    $conditions[] = "`event`.`faculty_id` = ?";
+    $types .= "i";
+    $values[] = $faculty;
+}
+
+if ($department != 0) {
+    $conditions[] = "`event`.`department_id` = ?";
+    $types .= "i";
+    $values[] = $department;
+}
+
+if ($price == 1 || $price == 2) {
+    $conditions[] = "`event`.`event_payment_status` = ?";
+    $types .= "i";
+    $values[] = $price;
+}
+
+// Date filter (these use no user text, so they can be written directly)
+if ($when == 'upcoming') {
+    $conditions[] = "`event`.`event_date` >= CURDATE()";
+} else if ($when == 'week') {
+    $conditions[] = "`event`.`event_date` BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 7 DAY)";
+} else if ($when == 'month') {
+    $conditions[] = "`event`.`event_date` BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)";
+} else if ($when == 'past') {
+    $conditions[] = "`event`.`event_date` < CURDATE()";
+}
+
+$where = count($conditions) > 0 ? " WHERE " . implode(" AND ", $conditions) : "";
+
+// Past events: newest first. Upcoming events: soonest first
+$order = $when == 'past' ? "DESC" : "ASC";
+
+// Count all results for the pagination
+$total_results = Database::prepared("SELECT COUNT(*) AS `total` FROM `event`" . $where, $types, $values)->fetch_assoc()['total'];
 $total_pages = ceil($total_results / $results_per_page);
 
-// Final Query
-if ($page < 1) $page = 1;
+// Get only the events of this page
 $offset = ($page - 1) * $results_per_page;
-$query = $base_query . " ORDER BY `event_date` DESC LIMIT $offset, $results_per_page";
-$event_rs = Database::prepared($query, $types, $values);
-$event_num = $event_rs->num_rows;
+$event_rs = Database::prepared(eventSelectQuery() . $where . " ORDER BY `event`.`event_date` $order LIMIT $offset, $results_per_page", $types, $values);
 
-if ($event_num > 0) {
-    echo '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">';
-    for ($i = 0; $i < $event_num; $i++) {
-        $event_data = $event_rs->fetch_assoc();
+// Hidden value that api/events.js reads to show "8 events"
+echo '<input type="hidden" id="totalResults" value="' . (int)$total_results . '">';
 
-        $eligibility = $event_data['event_participation_eligibilty_name'] ?? 'Public';
-        $status = $event_data['event_happening_status_name'] ?? 'Upcoming';
-        $payment = $event_data['event_payment_status_name'] ?? 'Free';
-        $category = $event_data['category_name'] ?? 'General';
-        $imagePath = $event_data['event_image_path'] ?? './assets/default_event.jpg';
-        if(empty($imagePath)) $imagePath = './assets/default_event.jpg';
+if ($event_rs->num_rows == 0) {
+    $title = $search != '' ? 'No events match "' . $search . '"' : 'No events match your filters';
+    echo '<div class="card">' . emptyState($title, 'Try fewer words, another category, or clear the filters.', 'Clear filters', 'clearFilters();') . '</div>';
+    exit();
+}
 
-        $eligibilityColor = "bg-blue-100 text-blue-800";
-        $statusColor = "bg-orange-100 text-orange-800";
-        $paymentColor = "bg-green-100 text-green-800";
-?>
-        <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow cursor-pointer overflow-hidden border border-gray-100 flex flex-col h-full group"
-            onclick="viewEventDetailsPage(<?php echo (int)$event_data['event_id']; ?>);">
+echo '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">';
+while ($event_data = $event_rs->fetch_assoc()) {
+    echo eventCard($event_data);
+}
+echo '</div>';
 
-            <!-- Image -->
-            <div class="h-52 overflow-hidden relative"> <!-- Standard Height -->
-                <img src="<?php echo htmlspecialchars($imagePath); ?>" alt="event" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-            </div>
+// Pagination Controls
+if ($total_pages > 1) {
+    echo '<nav class="flex items-center justify-center gap-1.5 mt-10" aria-label="Pages">';
 
-            <!-- Card Body -->
-            <div class="p-4 flex flex-col flex-1">
-                <!-- Pills (Top of Body) -->
-                <div class="flex flex-wrap gap-2 mb-3">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold <?php echo $eligibilityColor; ?>">
-                        <?php echo htmlspecialchars(ucfirst($eligibility)); ?>
-                    </span>
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold <?php echo $statusColor; ?>">
-                        <?php echo htmlspecialchars(ucfirst($status)); ?>
-                    </span>
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold <?php echo $paymentColor; ?>">
-                        <?php echo htmlspecialchars(ucfirst($payment)); ?>
-                    </span>
-                </div>
+    // Previous page
+    $disabled = $page <= 1 ? 'disabled' : '';
+    echo '<button class="icon-btn border border-neutral-200 bg-white disabled:opacity-40" ' . $disabled . ' onclick="changePage(' . ($page - 1) . ')" aria-label="Previous page">' . icon('chevron-left', 'w-[18px] h-[18px]') . '</button>';
 
-                <!-- Category -->
-                <div class="text-[10px] text-secondary font-semibold mb-1 uppercase tracking-wide">
-                    <?php echo htmlspecialchars($category); ?>
-                </div>
-
-                <!-- Title -->
-                <h3 class="text-xl font-bold text-gray-900 leading-snug mb-4 line-clamp-2 font-poppins">
-                    <?php echo htmlspecialchars($event_data['event_name']); ?>
-                </h3>
-
-                <!-- Meta Data -->
-                <div class="mt-auto space-y-2.5">
-                    <div class="flex items-center justify-between text-xs text-secondary font-medium">
-                        <div class="flex items-center gap-1.5">
-                            <img src="./assets/icons/calender.png" alt="calendar" class="w-3.5 h-3.5 icon-orange">
-                            <?php echo $event_data['event_date']; ?>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <img src="./assets/icons/clock.png" alt="clock" class="w-3.5 h-3.5 icon-orange">
-                            <?php echo date('h:i A', strtotime($event_data['event_time'])); ?>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-1.5 text-xs text-secondary font-medium">
-                        <img src="./assets/icons/location.png" alt="location" class="w-3.5 h-3.5 icon-orange">
-                        <span class="truncate"><?php echo htmlspecialchars($event_data['event_venue']); ?></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-<?php
-    }
-    echo '</div>'; // End Grid
-
-    // Pagination Controls
-    if ($total_pages > 1) {
-        echo '<div class="flex items-center justify-center gap-2 mt-12 mb-8 font-poppins">';
-        
-        // Prev
-        if ($page > 1) {
-            echo '<button onclick="changePage('.($page-1).')" class="px-4 py-1.5 bg-white border border-gray-300 rounded text-sm font-semibold text-secondary hover:text-primary transition-colors">Prev</button>';
-        } else {
-            echo '<button class="px-4 py-1.5 bg-gray-50 border border-gray-200 rounded text-sm font-semibold text-gray-300 cursor-not-allowed">Prev</button>';
-        }
-
-        // Numbers
-        for ($p = 1; $p <= $total_pages; $p++) {
-            $activeClass = ($p == $page) ? "bg-primary text-white border-primary" : "bg-white border-gray-300 text-secondary hover:bg-gray-50";
-            echo '<button onclick="changePage('.$p.')" class="w-8 h-8 flex items-center justify-center border rounded text-xs font-bold transition-all '.$activeClass.'">'.$p.'</button>';
-        }
-
-        // Next
-        if ($page < $total_pages) {
-            echo '<button onclick="changePage('.($page+1).')" class="px-4 py-1.5 bg-white border border-gray-300 rounded text-sm font-semibold text-primary hover:bg-orange-50 transition-colors">Next</button>';
-        } else {
-             echo '<button class="px-4 py-1.5 bg-gray-50 border border-gray-200 rounded text-sm font-semibold text-gray-300 cursor-not-allowed">Next</button>';
-        }
-
-        echo '</div>';
+    // Page numbers
+    for ($p = 1; $p <= $total_pages; $p++) {
+        $active = $p == $page ? 'bg-primary-600 text-white' : 'text-neutral-600 hover:bg-neutral-100';
+        echo '<button class="w-9 h-9 rounded-[10px] text-xs font-semibold ' . $active . '" onclick="changePage(' . $p . ')">' . $p . '</button>';
     }
 
-} else {
-    echo '<div class="col-span-full py-20 text-center text-gray-500 font-poppins">
-            <p class="text-lg font-semibold">No events found matching your criteria.</p>
-            <p class="text-sm text-gray-400 mt-2">Try clearing filters or adjusting your search.</p>
-          </div>';
+    // Next page
+    $disabled = $page >= $total_pages ? 'disabled' : '';
+    echo '<button class="icon-btn border border-neutral-200 bg-white disabled:opacity-40" ' . $disabled . ' onclick="changePage(' . ($page + 1) . ')" aria-label="Next page">' . icon('chevron-right', 'w-[18px] h-[18px]') . '</button>';
+
+    echo '</nav>';
 }
 ?>

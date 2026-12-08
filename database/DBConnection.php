@@ -4,6 +4,9 @@
     $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
     $dotenv->safeLoad();
 
+    // All dates and times in the portal use Sri Lanka time
+    date_default_timezone_set('Asia/Colombo');
+
     // This file handles the database connection setup and provides methods for executing queries
     class Database{
 
@@ -24,6 +27,8 @@
                 if(!Database::$connection -> connect_error){
                     // Support Sinhala, Tamil and emoji text
                     Database::$connection -> set_charset("utf8mb4");
+                    // Use Sri Lanka time in MySQL too, so NOW() matches PHP's date()
+                    Database::$connection -> query("SET time_zone = '+05:30'");
                     return true;
                 }
                 else{
