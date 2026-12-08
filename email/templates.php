@@ -3,7 +3,7 @@
     // Emails can't use Tailwind, so every style is written inline.
 
     include_once __DIR__ . '/sending.php';
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+    include_once dirname(__DIR__) . '/' . 'include/helpers.php';
 
     // The frame of every email: logo, heading, text, content, button and footer
     function emailTemplate($heading, $intro, $content = '', $buttonText = '', $buttonLink = '') {

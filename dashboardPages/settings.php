@@ -1,7 +1,7 @@
 <?php
     // Settings (screen 04.10): edit profile, change password and email choices.
     // Shared by every dashboard. Admins only have a name and a password.
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php';
+    include_once dirname(__DIR__) . '/' . 'include/authLayout.php';
 
     $isAdmin = in_array($user['role_name'], ['admin', 'super admin']);
 
@@ -65,7 +65,7 @@
                     <label for="department" class="field-label">Department</label>
                     <select id="department" class="input">
                         <?php while ($department = $department_rs->fetch_assoc()) { ?>
-                            <option value="<?php echo $department['department_id']; ?>" <?php echo $department['department_id'] == $profile['department_id'] ? 'selected' : ''; ?>><?php echo ucwords($department['department_name']); ?></option>
+                            <option value="<?php echo $department['department_id']; ?>" <?php echo $department['department_id'] == $profile['department_id'] ? 'selected' : ''; ?>><?php echo ucwords($department['department_name']); ?><?php echo $department['short_name'] ? ' (' . $department['short_name'] . ')' : ''; ?></option>
                         <?php } ?>
                     </select>
                 </div>

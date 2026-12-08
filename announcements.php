@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <title>Announcements - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
+    <?php include_once __DIR__ . '/' . 'include/components.php'; ?>
 </head>
 
 <body class="flex flex-col min-h-screen">
     <?php
     $activePage = 'announcements';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
+    include __DIR__ . '/' . 'include/header.php';
 
     // All announcements, newest first
     $announcement_rs = Database::search("SELECT * FROM `announcement` WHERE `is_draft` = 0 AND `published_at` <= NOW() ORDER BY `published_at` DESC");
@@ -37,9 +37,9 @@
 
     <?php echo announcementModal(); ?>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
-    <script src="script.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
 </body>
 
 </html>

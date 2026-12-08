@@ -1,8 +1,8 @@
 <?php
 session_start();
 
-include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
+include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+include dirname(__DIR__) . '/' . 'email/templates.php';
 
 // Use the typed email, or the email saved in the session when the user clicks "Resend"
 $email = trim($_POST['email'] ?? '');

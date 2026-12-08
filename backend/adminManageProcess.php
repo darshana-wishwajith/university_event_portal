@@ -1,7 +1,7 @@
 <?php
     // The super admin adds admins and switches them on or off (screens 08.05 and 08.06)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/adminTools.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/adminTools.php';
 
     $user = currentUser();
     if ($user == null || $user['role_name'] != 'super admin') {

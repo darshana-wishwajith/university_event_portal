@@ -1,7 +1,7 @@
 <?php
     // Register the signed in user for a FREE event (screen 03.02)
     // Paid events go through checkout.php and backend/paymentProcess.php instead.
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/registration.php';
+    include dirname(__DIR__) . '/' . 'include/registration.php';
 
     $user = currentUser();
     $event = findEvent((int)($_POST['eventId'] ?? 0));

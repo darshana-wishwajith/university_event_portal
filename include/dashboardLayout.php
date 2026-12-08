@@ -6,7 +6,7 @@
     //   ... the page content ...
     //   dashboardEnd();
 
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php';
+    include_once dirname(__DIR__) . '/' . 'include/components.php';
 
     // The menu of each dashboard. Each item: [page name in the url, icon, label]
     $dashboardMenus = [

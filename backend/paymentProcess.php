@@ -2,7 +2,7 @@
     // Simulated payment for a PAID event (screens 03.03 to 03.06)
     // No real money is taken. The card number 4000 0000 0000 0002 always fails,
     // so the "payment failed" screen can be tested.
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/registration.php';
+    include dirname(__DIR__) . '/' . 'include/registration.php';
 
     $user = currentUser();
     $event = findEvent((int)($_POST['eventId'] ?? 0));

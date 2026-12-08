@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <title>University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
+    <?php include_once __DIR__ . '/' . 'include/components.php'; ?>
 
     <style>
         /* Sections slide up a little when they come into view (see the script at the bottom) */
@@ -19,7 +19,7 @@
 <body class="flex flex-col min-h-screen">
     <?php
     $activePage = 'home';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
+    include __DIR__ . '/' . 'include/header.php';
 
     // The next 6 upcoming events, soonest first
     $upcoming_rs = Database::search(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() ORDER BY `event`.`event_date` ASC LIMIT 6");
@@ -216,9 +216,9 @@
 
     <?php echo announcementModal(); ?>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
-    <script src="script.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
     <script>
         // Show each .reveal section when it scrolls into view
         const observer = new IntersectionObserver(function (entries) {

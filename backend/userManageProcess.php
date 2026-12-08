@@ -1,7 +1,7 @@
 <?php
     // The super admin manages user accounts (screens 08.02 to 08.04)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/adminTools.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/adminTools.php';
 
     $user = currentUser();
     if ($user == null || $user['role_name'] != 'super admin') {

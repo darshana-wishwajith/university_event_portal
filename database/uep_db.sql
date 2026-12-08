@@ -5,7 +5,7 @@
 --   phpMyAdmin > Import > choose uep_db.sql, or
 --   mysql -u root -p < database/uep_db.sql
 --
--- It already includes every change from database/migrations (01 to 12).
+-- It already includes every change from database/migrations (01 to 13).
 -- All sample accounts use the password  Test@1234  (see README.md).
 -- =====================================================================
 
@@ -578,7 +578,7 @@ CREATE TABLE `media_album` (
 
 LOCK TABLES `media_album` WRITE;
 /*!40000 ALTER TABLE `media_album` DISABLE KEYS */;
-INSERT INTO `media_album` VALUES (1,'Book fair opening',1,'assets/Uploads/EventCard/library-book-fair.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(2,'Research week posters',2,'assets/Uploads/EventCard/research-week.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(3,'Keynote session',2,'assets/Uploads/EventCard/ai-research-symposium.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(4,'Winning posters',3,'assets/Uploads/EventCard/poster-design.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(5,'Bootcamp lab session',4,'assets/Uploads/EventCard/data-science-bootcamp.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(6,'Lantern display',5,'assets/Uploads/EventCard/vesak-lanterns.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(7,'Opening parade',6,'assets/Uploads/EventCard/sports-meet.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(8,'100m final (video)',6,NULL,'assets/Uploads/Videos/100m_final.mp4','admin@uep.test',2,'2026-12-08 15:50:22'),(9,NULL,4,'assets/Uploads/Gallery/event11-5dfe7ed38a18f72f.jpg',NULL,'student@uep.test',1,'2026-12-08 16:19:11');
+INSERT INTO `media_album` VALUES (1,'Book fair opening',1,'assets/Uploads/EventCard/library-book-fair.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(2,'Research week posters',2,'assets/Uploads/EventCard/research-week.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(3,'Keynote session',2,'assets/Uploads/EventCard/ai-research-symposium.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(4,'Winning posters',3,'assets/Uploads/EventCard/poster-design.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(5,'Bootcamp lab session',4,'assets/Uploads/EventCard/data-science-bootcamp.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(6,'Lantern display',5,'assets/Uploads/EventCard/vesak-lanterns.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(7,'Opening parade',6,'assets/Uploads/EventCard/sports-meet.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(8,'100m final',6,'assets/Uploads/EventCard/sports-meet.jpg',NULL,'admin@uep.test',2,'2026-12-08 15:50:22'),(9,NULL,4,'assets/Uploads/Gallery/event11-5dfe7ed38a18f72f.jpg',NULL,'student@uep.test',1,'2026-12-08 16:19:11');
 /*!40000 ALTER TABLE `media_album` ENABLE KEYS */;
 UNLOCK TABLES;
 

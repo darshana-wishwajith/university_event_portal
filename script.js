@@ -59,16 +59,23 @@ function openAnnouncement(card) {
 function setFieldError(inputId, message) {
   const input = document.getElementById(inputId);
   const error = document.getElementById(inputId + "Error");
-  input.classList.add("input-error");
-  error.textContent = message;
-  error.classList.remove("hidden");
+  // Some forms don't have every field, so check before using them
+  if (input) {
+    input.classList.add("input-error");
+  }
+  if (error) {
+    error.textContent = message;
+    error.classList.remove("hidden");
+  }
 }
 
 // Remove the red message and border from an input
 function clearFieldError(inputId) {
   const input = document.getElementById(inputId);
   const error = document.getElementById(inputId + "Error");
-  input.classList.remove("input-error");
+  if (input) {
+    input.classList.remove("input-error");
+  }
   if (error) {
     error.classList.add("hidden");
   }

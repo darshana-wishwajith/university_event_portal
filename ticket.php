@@ -1,6 +1,6 @@
 <?php
     // One ticket with its QR code (screen 03.07). Opened from the email, the event page and My tickets.
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/registration.php';
+    include __DIR__ . '/' . 'include/registration.php';
 
     $code = $_GET['code'] ?? '';
 
@@ -32,11 +32,11 @@
     <meta charset="UTF-8">
     <title>Your ticket - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
 </head>
 
 <body class="flex flex-col min-h-screen">
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php'; ?>
+    <?php include __DIR__ . '/' . 'include/header.php'; ?>
 
     <main class="flex-1 w-full px-5 md:px-10 pt-10 pb-16 max-w-[800px] mx-auto flex flex-col gap-6">
         <a href="<?php echo dashboardFor($user['role_name']); ?>" class="flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-neutral-900 w-fit"><?php echo icon('chevron-left', 'w-4 h-4'); ?> Back to dashboard</a>
@@ -68,12 +68,12 @@
         <?php } ?>
     </main>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="script.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
     <script>
         drawTicketQRCodes();
     </script>

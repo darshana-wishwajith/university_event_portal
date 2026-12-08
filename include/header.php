@@ -1,7 +1,7 @@
 <?php
     // Public navigation bar (landing, events, announcements, gallery pages)
     // Set $activePage before including this file to highlight the current link
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+    include_once dirname(__DIR__) . '/' . 'include/helpers.php';
 
     $activePage = $activePage ?? '';
     $navUser = currentUser();

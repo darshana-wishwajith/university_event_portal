@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <title>Gallery - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
+    <?php include_once __DIR__ . '/' . 'include/components.php'; ?>
 </head>
 
 <body class="flex flex-col min-h-screen">
     <?php
     $activePage = 'gallery';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
+    include __DIR__ . '/' . 'include/header.php';
 
     // Filters from the url
     $eventFilter = (int)($_GET['event'] ?? 0);
@@ -51,7 +51,7 @@
     while ($media = $media_rs->fetch_assoc()) {
         // Skip items whose file is missing on the server
         $path = $media['video_path'] ? $media['video_path'] : $media['image_path'];
-        if ($path == null || !file_exists($_SERVER['DOCUMENT_ROOT'] . BASE_URL . $path)) {
+        if ($path == null || !file_exists(ROOT_PATH . $path)) {
             continue;
         }
 
@@ -133,9 +133,9 @@
         <p id="lightboxCaption" class="text-sm text-neutral-300"></p>
     </div>
 
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
+    <?php include __DIR__ . '/' . 'include/footer.php'; ?>
 
-    <script src="script.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
     <script>
         // Every photo and video on this page (made by PHP above)
         const mediaList = <?php echo json_encode($mediaList); ?>;

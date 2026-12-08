@@ -1,6 +1,6 @@
 <?php
     // Helpers shared by the admin and super admin dashboards and their backends
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php';
+    include_once dirname(__DIR__) . '/' . 'include/components.php';
 
     // True for the super admin, who can see and manage every event
     function isSuperAdmin($user) {
@@ -141,7 +141,7 @@
     // Emails sent by the super admin about an account.
     // $type: 'new' (account created), 'reset' (new password) or 'approved' (sponsor account approved)
     function sendAccountEmail($email, $name, $type, $temporaryPassword = '') {
-        include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
+        include_once dirname(__DIR__) . '/' . 'email/templates.php';
 
         if ($type == 'approved') {
             $subject = "Your sponsor account is ready";

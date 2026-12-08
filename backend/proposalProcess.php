@@ -1,7 +1,7 @@
 <?php
     // Sponsor proposals: save a draft, submit, edit or withdraw (screens 06.03, 06.05 and 06.06)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/sponsorships.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/sponsorships.php';
 
     $user = currentUser();
     if ($user == null || $user['role_name'] != 'sponsor') {
@@ -112,7 +112,7 @@
     // Save the file with a random name, so two files never get the same name
     if ($file != null && $file['error'] == UPLOAD_ERR_OK) {
         $folder = 'assets/Uploads/Proposals/';
-        $fullFolder = $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . $folder;
+        $fullFolder = dirname(__DIR__) . '/' . $folder;
         if (!is_dir($fullFolder)) {
             mkdir($fullFolder, 0777, true);
         }

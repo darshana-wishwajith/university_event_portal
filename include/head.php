@@ -1,11 +1,13 @@
 <?php
     // Include Database Connection and the helper functions (only once per page)
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+    include_once dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include_once dirname(__DIR__) . '/' . 'include/helpers.php';
 ?>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Icon on title bar on the web Browser -->
-<link rel="icon" href="/university_event_portal/assets/brand/mark.svg" type="image/svg+xml">
+<link rel="icon" href="<?php echo BASE_URL; ?>assets/brand/mark.svg" type="image/svg+xml">
+<link rel="icon" href="<?php echo BASE_URL; ?>favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="<?php echo BASE_URL; ?>assets/brand/apple-touch-icon.png">
 <!-- TailwindCSS v4 CDN -->
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 

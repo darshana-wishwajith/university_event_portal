@@ -1,5 +1,10 @@
 <?php
     // Load the settings from the .env file (database login, email password)
+    // The vendor folder is made by "composer install". It must be uploaded to the server too.
+    if (!file_exists(__DIR__ . '/../vendor/autoload.php')) {
+        http_response_code(500);
+        die("Setup problem: the vendor folder is missing. Run composer install and upload the vendor folder.");
+    }
     require_once __DIR__ . '/../vendor/autoload.php';
     $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
     $dotenv->safeLoad();
@@ -22,7 +27,11 @@
                 $password = $_ENV['DB_PASSWORD'] ?? "";
                 $database = $_ENV['DB_NAME'] ?? "uep_db";
                 $port = $_ENV['DB_PORT'] ?? "3306";
-                Database::$connection = new mysqli($hostname, $username, $password, $database, $port);
+                // Stop mysqli from throwing, so we can show a clear message instead of a blank 500 page
+                mysqli_report(MYSQLI_REPORT_OFF);
+                Database::$connection = @new mysqli($hostname, $username, $password, $database, (int)$port);
+                // Queries still report errors like before
+                mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
                 if(!Database::$connection -> connect_error){
                     // Support Sinhala, Tamil and emoji text
@@ -32,7 +41,9 @@
                     return true;
                 }
                 else{
-                    die("Can't Establish the database connection");
+                    http_response_code(500);
+                    // Tell what to check, but never show the password
+                    die("Can't connect to the database. Check DB_HOST, DB_NAME, DB_USER and DB_PASSWORD in the .env file. (" . Database::$connection -> connect_error . ")");
                 }
             }
         }

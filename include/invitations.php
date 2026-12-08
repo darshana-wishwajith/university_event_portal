@@ -1,7 +1,7 @@
 <?php
     // Staff invitations: an admin invites a staff member to help at an event
     // (for example as a judge or guest speaker). Used by the staff and admin dashboards.
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php';
+    include_once dirname(__DIR__) . '/' . 'include/components.php';
 
     // The SELECT used to list invitations, with the event details and the admin's name
     function invitationSelectQuery() {
@@ -80,7 +80,7 @@
 
     // Email sent to the staff member when an admin invites them (screen 09.04)
     function sendInvitationEmail($invitationId) {
-        include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
+        include_once dirname(__DIR__) . '/' . 'email/templates.php';
         $invitation = findInvitation($invitationId);
 
         $content = emailFacts([

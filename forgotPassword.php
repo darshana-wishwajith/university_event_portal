@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <title>Forgot Password - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
+    <?php include_once __DIR__ . '/' . 'include/authLayout.php'; ?>
 </head>
 
 <body>
@@ -31,8 +31,8 @@
 
     <?php authLayoutEnd(); ?>
 
-    <script src="script.js"></script>
-    <script src="api/passwordReset.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
+    <script src="<?php echo assetUrl('api/passwordReset.js'); ?>"></script>
 </body>
 
 </html>

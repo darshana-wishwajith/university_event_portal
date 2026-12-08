@@ -1,8 +1,8 @@
 <?php
     // Save feedback for an event the user attended (screen 04.05)
     // New feedback waits for an admin to approve it (approval_status 1 = pending).
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/components.php';
 
     $user = currentUser();
     $eventId = (int)($_POST['eventId'] ?? 0);

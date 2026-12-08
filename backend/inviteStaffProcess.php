@@ -1,8 +1,8 @@
 <?php
     // An admin invites one or more staff members to an event (screen 07.07)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/adminTools.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/invitations.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/adminTools.php';
+    include dirname(__DIR__) . '/' . 'include/invitations.php';
 
     $user = currentUser();
     if ($user == null || !in_array($user['role_name'], ['admin', 'super admin'])) {

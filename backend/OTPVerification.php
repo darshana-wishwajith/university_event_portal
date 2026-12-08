@@ -1,7 +1,7 @@
 <?php
     session_start();
 
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
 
     // The email was saved in the session when the OTP was sent
     if (!isset($_SESSION['otp_email'])) {

@@ -1,8 +1,8 @@
 <?php
     // An admin approves or rejects a sponsorship proposal (screen 07.12)
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/adminTools.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/sponsorships.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/adminTools.php';
+    include dirname(__DIR__) . '/' . 'include/sponsorships.php';
 
     $user = currentUser();
     if ($user == null || !in_array($user['role_name'], ['admin', 'super admin'])) {

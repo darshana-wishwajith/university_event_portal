@@ -2,8 +2,8 @@
     // Functions for registering to events and making tickets.
     // Used by backend/registerEventProcess.php (free events) and backend/paymentProcess.php (paid events).
 
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php';
+    include_once dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include_once dirname(__DIR__) . '/' . 'include/components.php';
 
     // The service fee added to every paid ticket (LKR)
     define('SERVICE_FEE', 20);
@@ -96,7 +96,7 @@
 
     // Email the ticket to the user. Returns true when the email was sent.
     function sendTicketEmail($email, $ticketCode) {
-        include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
+        include_once dirname(__DIR__) . '/' . 'email/templates.php';
         $ticket = findTicket($ticketCode);
 
         $content = ticketEmailBox($ticket);

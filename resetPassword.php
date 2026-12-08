@@ -1,6 +1,6 @@
 <?php
 // Only open this page after the code was verified
-include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+include_once __DIR__ . '/' . 'include/helpers.php';
 if (!isset($_SESSION['otp_verified'])) {
     header('Location: forgotPassword.php');
     exit();
@@ -13,8 +13,8 @@ if (!isset($_SESSION['otp_verified'])) {
     <meta charset="UTF-8">
     <title>Reset Password - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
+    <?php include_once __DIR__ . '/' . 'include/authLayout.php'; ?>
 </head>
 
 <body>
@@ -41,8 +41,8 @@ if (!isset($_SESSION['otp_verified'])) {
         </div>
     </div>
 
-    <script src="script.js"></script>
-    <script src="api/passwordReset.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
+    <script src="<?php echo assetUrl('api/passwordReset.js'); ?>"></script>
 </body>
 
 </html>

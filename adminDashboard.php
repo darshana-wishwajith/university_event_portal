@@ -1,10 +1,10 @@
 <?php
     // Admin dashboard (screens 07.01 to 07.17)
     // Each menu item is a separate file, picked with ?page=
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/dashboardLayout.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/adminTools.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/sponsorships.php';
+    include __DIR__ . '/' . 'database/DBConnection.php';
+    include __DIR__ . '/' . 'include/dashboardLayout.php';
+    include __DIR__ . '/' . 'include/adminTools.php';
+    include __DIR__ . '/' . 'include/sponsorships.php';
 
     $user = requireRole(['admin']);
 
@@ -37,15 +37,15 @@
     <meta charset="UTF-8">
     <title>Admin Dashboard - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include __DIR__ . '/' . 'include/head.php'; ?>
 </head>
 
 <body>
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . $pages[$page]; ?>
+    <?php include __DIR__ . '/' . $pages[$page]; ?>
 
-    <script src="script.js"></script>
-    <script src="api/dashboard.js"></script>
-    <script src="api/admin.js"></script>
+    <script src="<?php echo assetUrl('script.js'); ?>"></script>
+    <script src="<?php echo assetUrl('api/dashboard.js'); ?>"></script>
+    <script src="<?php echo assetUrl('api/admin.js'); ?>"></script>
 </body>
 
 </html>

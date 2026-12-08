@@ -199,6 +199,9 @@ Main tables: `user`, `admin`, `event`, `event_registration`, `event_ticket`, `pa
    - command line: `mysql -u root -p < database/uep_db.sql`
 5. **Open the portal** at http://localhost/university_event_portal/
 
+### Putting it online
+To host the portal on InfinityFree or another shared host, follow [docs/DEPLOY.md](docs/DEPLOY.md). Import `database/uep_db_hosting.sql` there, because it has no `CREATE DATABASE` line.
+
 ### Testing tips
 
 - **Emails to `.test` addresses are not sent.** They are saved as HTML files in `email/outbox`, so you can open OTP codes, tickets and temporary passwords in the browser.

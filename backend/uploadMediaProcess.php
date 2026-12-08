@@ -1,9 +1,9 @@
 <?php
     // Upload photos or videos from an event the user attended (screen 04.07)
     // Uploads wait for an admin to approve them before they show in the gallery.
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/mediaUpload.php';
+    include dirname(__DIR__) . '/' . 'database/DBConnection.php';
+    include dirname(__DIR__) . '/' . 'include/helpers.php';
+    include dirname(__DIR__) . '/' . 'include/mediaUpload.php';
 
     $user = currentUser();
     $eventId = (int)($_POST['eventId'] ?? 0);
