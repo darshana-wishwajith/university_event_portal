@@ -33,7 +33,7 @@
                             <label for="usertype" class="pb-2 font-semibold">User Type</label>
                             <select name="User Type" id="usertype" class=" text-input">
                                 <?php
-                                    $usertype_reslut = Database::search("SELECT * FROM `user_role` LIMIT 4 OFFSET 1");
+                                    $usertype_reslut = Database::search("SELECT * FROM `user_role` WHERE `role_id` IN (2, 3, 5)");
                                     $usertype_count = $usertype_reslut->num_rows;
 
                                     for($i=1; $i<=$usertype_count; $i++){

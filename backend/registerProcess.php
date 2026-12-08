@@ -18,9 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $errors = [];
 
-if ($usertype == "") {
-    echo "Select a user type!";
-    $errors['usertype'] = "Select a user type!";
+// Only students, external users and sponsors can sign up (staff accounts are created by admins)
+if (!in_array($usertype, ["2", "3", "5"])) {
+    echo json_encode(["usertype" => "Select a user type!", "message" => "Please correct the errors and try again."]);
     exit();
 }
 if ($fname == "") {
@@ -50,12 +50,12 @@ if ($regemail == "") {
 if (!filter_var($regemail, FILTER_VALIDATE_EMAIL)) {
     $errors['regemail'] = "Invalid email format!";
 }
-$rs = Database::search("SELECT * FROM `user` WHERE `email`='" . $regemail . "'");
-$us = $rs->num_rows;
-if ($us > 0) {
+// Check whether this email is already used by a user or an admin
+$rs = Database::prepared("SELECT `email` FROM `user` WHERE `email` = ? UNION SELECT `email` FROM `admin` WHERE `email` = ?", "ss", [$regemail, $regemail]);
+if ($rs->num_rows > 0) {
     $errors['regemail'] = "Email address already exists!";
 }
-if ($usertype == "2" || $usertype == "4") {
+if ($usertype == "2") {
     if ($faculty == "") {
         $errors['faculty'] = "Faculty is required!";
     }
@@ -87,15 +87,20 @@ if (count($errors) > 0) {
     exit();
 } else {
 
-    if (!($usertype == "2" || $usertype == "4")) {
+    // Only internal students belong to a faculty and department
+    if ($usertype != "2") {
         $faculty = null;
         $department = null;
     }
 
-    // $hashedPassword = password_hash($regPassword, PASSWORD_BCRYPT);
+    // Save the password as a secure hash, never as plain text
+    $hashedPassword = password_hash($regPassword, PASSWORD_DEFAULT);
 
-    Database::insertUpdateDelete("INSERT INTO `user` (`user_role_id`, `f_name`, `l_name`, `dob`, `gender_id`, `email`, `faculty_id`, `department_id`, `whatsapp_number`, `password`, `status_id`) VALUES
-    ('" . $usertype . "', '" . $fname . "', '" . $lname . "', '" . $dob . "', '" . $gender . "', '" . $regemail . "', " . ($faculty ? "'" . $faculty . "'" : "NULL") . ", " . ($department ? "'" . $department . "'" : "NULL") . ", '" . $wanumber . "', '" . $regPassword . "', '1')");
+    Database::prepared(
+        "INSERT INTO `user` (`user_role_id`, `f_name`, `l_name`, `dob`, `gender_id`, `email`, `faculty_id`, `department_id`, `whatsapp_number`, `password`, `status_id`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '1')",
+        "isssisiiss",
+        [$usertype, $fname, $lname, $dob, $gender, $regemail, $faculty, $department, $wanumber, $hashedPassword]
+    );
     echo json_encode(["success" => true, "message" => "Registration successful!"]);
     exit();
 }

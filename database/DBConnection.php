@@ -22,6 +22,8 @@
                 Database::$connection = new mysqli($hostname, $username, $password, $database, $port);
 
                 if(!Database::$connection -> connect_error){
+                    // Support Sinhala, Tamil and emoji text
+                    Database::$connection -> set_charset("utf8mb4");
                     return true;
                 }
                 else{
@@ -46,6 +48,30 @@
             $result = Database::$connection -> query($query);
 
             return $result;
+        }
+
+        // This method runs a query safely using ? placeholders (a prepared statement)
+        // $types has one letter for each value: s = text, i = whole number, d = decimal
+        // Example: Database::prepared("SELECT * FROM `user` WHERE `email` = ?", "s", [$email]);
+        // SELECT queries return the result rows, other queries return the number of changed rows
+        public static function prepared($query, $types = "", $values = []){
+            if(!Database::$connection){
+                Database::setupConnection();
+            }
+
+            $statement = Database::$connection -> prepare($query);
+
+            if($types != ""){
+                $statement -> bind_param($types, ...$values);
+            }
+
+            $statement -> execute();
+            $result = $statement -> get_result();
+
+            if($result){
+                return $result;
+            }
+            return $statement -> affected_rows;
         }
     }
 

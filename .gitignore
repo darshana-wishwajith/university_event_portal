@@ -1,2 +1,4 @@
 .env
 vendor
+# Local backups that may contain passwords
+*.bak.php

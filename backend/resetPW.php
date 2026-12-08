@@ -1,17 +1,30 @@
 <?php
-include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php';
+session_start();
 
-$newPassword = $_POST['newPassword'];
-$email = $_COOKIE['userEmailForOTP'];
-$userType = $_COOKIE['userTypeForOTP'];
+include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
 
-$table = ($userType == 'normalUser') ? 'user' : 'admin';
-
-//$hashedPassword = password_hash($newPassword, PASSWORD_BCRYPT);
-
-$sql = "UPDATE `$table` SET password = '$newPassword' WHERE email = '$email'";
-if (Database::insertUpdateDelete($sql) === True) {
-    echo json_encode(["success" => true, "message" => "Password reset successfully."]);
-} else {
-    echo json_encode(["success" => false, "message" => "Failed to reset password."]);
+// Only allow a reset after the OTP was verified in this session
+if (!isset($_SESSION['otp_verified']) || !isset($_SESSION['otp_email'])) {
+    echo json_encode(["success" => false, "message" => "Please verify your OTP first."]);
+    exit();
 }
+
+$newPassword = $_POST['newPassword'] ?? '';
+
+if (strlen($newPassword) < 8) {
+    echo json_encode(["success" => false, "message" => "Password must be at least 8 characters long."]);
+    exit();
+}
+
+$email = $_SESSION['otp_email'];
+$table = $_SESSION['otp_table'] == 'admin' ? 'admin' : 'user';
+
+// Save the new password as a secure hash
+$hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+Database::prepared("UPDATE `$table` SET `password` = ? WHERE `email` = ?", "ss", [$hashedPassword, $email]);
+
+// The OTP can be used only once
+unset($_SESSION['otp_email'], $_SESSION['otp_table'], $_SESSION['otp_verified']);
+
+echo json_encode(["success" => true, "message" => "Password reset successfully."]);
+?>

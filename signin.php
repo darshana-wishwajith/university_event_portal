@@ -61,14 +61,14 @@
           <!-- Email Address -->
           <div class="flex flex-col pt-3">
             <label for="loginEmail" class="pb-2 font-semibold">Email Address</label>
-            <input type="text" placeholder="user@rjt.ac.lk" class="text-input" required id="loginEmail" value="<?php echo isset($_COOKIE['un']) ? $_COOKIE['un'] : "" ?>">
+            <input type="text" placeholder="user@rjt.ac.lk" class="text-input" required id="loginEmail" value="<?php echo isset($_COOKIE['un']) ? htmlspecialchars($_COOKIE['un']) : "" ?>">
             <!-- Email Error Message -->
             <p class="hidden font-semibold text-red-500" id="emailErrorMsg">Error</p>
           </div>
           <!-- Password -->
           <div class="flex flex-col pt-3">
             <label for="loginPassword" class="pb-2 font-semibold">Password</label>
-            <input type="password" placeholder="********" class="text-input" required id="loginPassword" value="<?php echo isset($_COOKIE['pw']) ? $_COOKIE['pw'] : "" ?>">
+            <input type="password" placeholder="********" class="text-input" required id="loginPassword" >
             <!-- Password Error Message -->
             <p class="hidden font-semibold text-red-500" id="passwordErrorMsg">Error</p>
           </div>

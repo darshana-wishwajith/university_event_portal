@@ -41,8 +41,18 @@ function sendOTP(){
     .then(response => {
         forgotPWOTPBtn.innerHTML = "Send OTP";
         forgotPWOTPBtn.disabled = false;
-        alert("OTP sent to your email address.");
-        location.href = ''+window.location.origin+'/university_event_portal/verifyOTP.php';
+
+        // The server answers with {success, message}
+        let result = JSON.parse(response);
+        if(result.success){
+            alert(result.message);
+            location.href = ''+window.location.origin+'/university_event_portal/verifyOTP.php';
+        }
+        else{
+            document.getElementById('forgotPWEmail').classList.add("border-red-500");
+            fpEmailErrorMsg.textContent = result.message;
+            fpEmailErrorMsg.classList.remove("hidden");
+        }
     })
     .catch(error => {
         forgotPWOTPBtn.innerHTML = "Send OTP";

@@ -27,21 +27,26 @@ $base_query = "SELECT event.*,
           LEFT JOIN `event_image` ON event.event_image_id = event_image.event_image_id";
 
 $conditions = [];
+$types = "";
+$values = [];
 
+// Add one condition for each filter the user picked (values are sent separately with ?)
 if ($category != 0) {
-    $conditions[] = "event.category_id = '" . $category . "'";
+    $conditions[] = "event.category_id = ?";
+    $types .= "i";
+    $values[] = (int)$category;
 }
 
-// if ($faculty != 0) {
-//     $conditions[] = "event.faculty_id = '" . $faculty . "'";
-// }
-
 if (!empty($date)) {
-    $conditions[] = "DATE(event.event_date) = '" . $date . "'";
+    $conditions[] = "DATE(event.event_date) = ?";
+    $types .= "s";
+    $values[] = $date;
 }
 
 if (!empty($search)) {
-    $conditions[] = "event.event_name LIKE '%" . $search . "%'";
+    $conditions[] = "event.event_name LIKE ?";
+    $types .= "s";
+    $values[] = "%" . $search . "%";
 }
 
 if (count($conditions) > 0) {
@@ -49,13 +54,15 @@ if (count($conditions) > 0) {
 }
 
 // Get Total for Pagination
-$count_rs = Database::search($base_query);
+$count_rs = Database::prepared($base_query, $types, $values);
 $total_results = $count_rs->num_rows;
 $total_pages = ceil($total_results / $results_per_page);
 
 // Final Query
+if ($page < 1) $page = 1;
+$offset = ($page - 1) * $results_per_page;
 $query = $base_query . " ORDER BY `event_date` DESC LIMIT $offset, $results_per_page";
-$event_rs = Database::search($query);
+$event_rs = Database::prepared($query, $types, $values);
 $event_num = $event_rs->num_rows;
 
 if ($event_num > 0) {
@@ -75,11 +82,11 @@ if ($event_num > 0) {
         $paymentColor = "bg-green-100 text-green-800";
 ?>
         <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow cursor-pointer overflow-hidden border border-gray-100 flex flex-col h-full group"
-            onclick="viewEventDetailsPage(<?php echo $event_data['event_id']; ?>);">
+            onclick="viewEventDetailsPage(<?php echo (int)$event_data['event_id']; ?>);">
 
             <!-- Image -->
             <div class="h-52 overflow-hidden relative"> <!-- Standard Height -->
-                <img src="<?php echo $imagePath; ?>" alt="event" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <img src="<?php echo htmlspecialchars($imagePath); ?>" alt="event" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             </div>
 
             <!-- Card Body -->
@@ -87,24 +94,24 @@ if ($event_num > 0) {
                 <!-- Pills (Top of Body) -->
                 <div class="flex flex-wrap gap-2 mb-3">
                     <span class="px-2.5 py-0.5 rounded text-[10px] font-bold <?php echo $eligibilityColor; ?>">
-                        <?php echo ucfirst($eligibility); ?>
+                        <?php echo htmlspecialchars(ucfirst($eligibility)); ?>
                     </span>
                     <span class="px-2.5 py-0.5 rounded text-[10px] font-bold <?php echo $statusColor; ?>">
-                        <?php echo ucfirst($status); ?>
+                        <?php echo htmlspecialchars(ucfirst($status)); ?>
                     </span>
                     <span class="px-2.5 py-0.5 rounded text-[10px] font-bold <?php echo $paymentColor; ?>">
-                        <?php echo ucfirst($payment); ?>
+                        <?php echo htmlspecialchars(ucfirst($payment)); ?>
                     </span>
                 </div>
 
                 <!-- Category -->
                 <div class="text-[10px] text-secondary font-semibold mb-1 uppercase tracking-wide">
-                    <?php echo $category; ?>
+                    <?php echo htmlspecialchars($category); ?>
                 </div>
 
                 <!-- Title -->
                 <h3 class="text-xl font-bold text-gray-900 leading-snug mb-4 line-clamp-2 font-poppins">
-                    <?php echo $event_data['event_name']; ?>
+                    <?php echo htmlspecialchars($event_data['event_name']); ?>
                 </h3>
 
                 <!-- Meta Data -->
@@ -122,7 +129,7 @@ if ($event_num > 0) {
 
                     <div class="flex items-center gap-1.5 text-xs text-secondary font-medium">
                         <img src="./assets/icons/location.png" alt="location" class="w-3.5 h-3.5 icon-orange">
-                        <span class="truncate"><?php echo $event_data['event_venue']; ?></span>
+                        <span class="truncate"><?php echo htmlspecialchars($event_data['event_venue']); ?></span>
                     </div>
                 </div>
             </div>

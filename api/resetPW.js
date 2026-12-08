@@ -52,10 +52,13 @@ document.getElementById("changePasswordBtn").addEventListener("click",  () => {
     request
     .sendRequest()
     .then((response) => {
-        alert("Password changed successfully!");        
-        console.log(response);
-        // Redirect to login page
-        window.location.href = "./signin.php";
+        // The server answers with {success, message}
+        let result = JSON.parse(response);
+        alert(result.message);
+        if(result.success){
+            // Redirect to login page
+            window.location.href = "./signin.php";
+        }
     })
     .catch((error) => {
         alert("Failed to change password!");

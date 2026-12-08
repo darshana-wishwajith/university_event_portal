@@ -16,9 +16,16 @@
 
     <main class="max-w-full p-10 mx-auto mt-0 bg-white shadow-2xl">
         <?php
-        $event_rs = Database::search("SELECT * FROM `event` INNER JOIN `event_categories` ON event.category_id = event_categories.category_id INNER JOIN `event_happening_status` ON event.event_happening_status = event_happening_status.event_happening_status_id INNER JOIN `event_participation_eligibilty` ON event.event_participation_eligibilty = event_participation_eligibilty.event_participation_eligibilty_id INNER JOIN `event_payment_status` ON event.event_payment_status = event_payment_status.event_payment_status_id INNER JOIN `event_image` ON event.event_image_id = event_image.event_image_id WHERE `event`.`event_id`='" . $_GET['eventId'] . "' ORDER BY `event_date` DESC");
+        // Only accept a number as the event id
+        $eventId = (int)($_GET['eventId'] ?? 0);
+        $event_rs = Database::prepared("SELECT * FROM `event` INNER JOIN `event_categories` ON event.category_id = event_categories.category_id INNER JOIN `event_happening_status` ON event.event_happening_status = event_happening_status.event_happening_status_id INNER JOIN `event_participation_eligibilty` ON event.event_participation_eligibilty = event_participation_eligibilty.event_participation_eligibilty_id INNER JOIN `event_payment_status` ON event.event_payment_status = event_payment_status.event_payment_status_id INNER JOIN `event_image` ON event.event_image_id = event_image.event_image_id WHERE `event`.`event_id` = ?", "i", [$eventId]);
 
         $event_data = $event_rs->fetch_assoc();
+        // Show the 404 page when the event does not exist
+        if (!$event_data) {
+            echo "<script>window.location = '404.php';</script>";
+            exit();
+        }
         $_SESSION['event_details'] = $event_data;
         // setcookie("eventData", json_encode($event_data), time() + (86400), "/");
         
@@ -26,22 +33,22 @@
         <!-- Top Info Section -->
         <div class="flex flex-row gap-10 mb-10">
             <div class="flex-shrink-0">
-                <img src="<?php echo $event_data['event_image_path']; ?>" alt="Kadapatha Film Poster"
+                <img src="<?php echo htmlspecialchars($event_data['event_image_path']); ?>" alt="Kadapatha Film Poster"
                     class="w-[350px] rounded-lg shadow-lg mt-1 mb-1 object-cover" />
             </div>
             <div class="flex flex-col justify-start flex-1 py-2">
                 <h1 class="mb-2 text-3xl font-normal text-gray-700">
-                    <span class="font-bold text-gray-900"><?php echo $event_data['event_name']; ?></span> 
+                    <span class="font-bold text-gray-900"><?php echo htmlspecialchars($event_data['event_name']); ?></span> 
                 </h1>
                 <div class="mb-3 space-x-2">
                     <span
-                        class="inline-block px-3 py-1 text-sm font-semibold text-teal-700 bg-teal-100 rounded-full"><?php echo ucfirst($event_data['event_participation_eligibilty_name']); ?></span>
+                        class="inline-block px-3 py-1 text-sm font-semibold text-teal-700 bg-teal-100 rounded-full"><?php echo htmlspecialchars(ucfirst($event_data['event_participation_eligibilty_name'])); ?></span>
                     <span
-                        class="inline-block px-3 py-1 text-sm font-semibold text-orange-600 bg-orange-100 rounded-full"><?php echo ucfirst($event_data['event_happening_status_name']); ?></span>
+                        class="inline-block px-3 py-1 text-sm font-semibold text-orange-600 bg-orange-100 rounded-full"><?php echo htmlspecialchars(ucfirst($event_data['event_happening_status_name'])); ?></span>
                     <span
-                        class="inline-block px-3 py-1 text-sm font-semibold text-red-600 bg-red-100 rounded-full"><?php echo ucfirst($event_data['event_payment_status_name']); ?></span>
+                        class="inline-block px-3 py-1 text-sm font-semibold text-red-600 bg-red-100 rounded-full"><?php echo htmlspecialchars(ucfirst($event_data['event_payment_status_name'])); ?></span>
                     <span
-                        class="inline-block px-3 py-1 text-sm font-semibold text-blue-700 bg-blue-100 rounded-full"><?php echo ucfirst($event_data['category_name']); ?></span>
+                        class="inline-block px-3 py-1 text-sm font-semibold text-blue-700 bg-blue-100 rounded-full"><?php echo htmlspecialchars(ucfirst($event_data['category_name'])); ?></span>
                 </div>
                 <div class="flex flex-row items-center gap-4 mb-2 text-base text-gray-600">
                     <!-- Calendar SVG -->
@@ -50,7 +57,7 @@
                             d="M12 7V3.25a.75.75 0 0 1 1.5 0V7h3A3.75 3.75 0 0 1 20.25 10.75v6A3.75 3.75 0 0 1 16.5 20.5h-9A3.75 3.75 0 0 1 3.25 16.75v-6A3.75 3.75 0 0 1 7 7h3Zm-1.5 0V3.25a2.25 2.25 0 1 1 4.5 0V7h3A5.25 5.25 0 0 1 20.25 12.25v6A5.25 5.25 0 0 1 16.5 23.5h-9A5.25 5.25 0 0 1 2.25 18.25v-6A5.25 5.25 0 0 1 6 7h3Z">
                         </path>
                     </svg>
-                    <span><?php echo $event_data['event_date'];?></span>
+                    <span><?php echo htmlspecialchars($event_data['event_date']); ?></span>
                     <!-- Time SVG -->
                     <svg fill="#333" viewBox="0 0 24 24" class="w-5 h-5 opacity-60">
                         <path
@@ -65,7 +72,7 @@
                             d="M12 3.25a.75.75 0 0 1 .75.75v7.1a7.25 7.25 0 1 1-1.5 0V4A.75.75 0 0 1 12 3.25ZM12 19.75a6.25 6.25 0 1 0 0-12.5 6.25 6.25 0 0 0 0 12.5Z">
                         </path>
                     </svg>
-                    <span><?php echo $event_data['event_venue'];?></span>
+                    <span><?php echo htmlspecialchars($event_data['event_venue']); ?></span>
                 </div>
                 <div class="flex flex-row items-center gap-4 mb-3 text-base text-blue-800">
                     <svg fill="#607d8b" viewBox="0 0 24 24" class="w-5 h-5 opacity-80">
@@ -77,11 +84,11 @@
                 </div>
                 <div class="mb-4 text-base text-gray-700 event-description">
                     <b>Description</b><br>
-                    <?php echo $event_data['event_description'];?>
+                    <?php echo htmlspecialchars($event_data['event_description']); ?>
                 </div>
                 <div class="flex gap-4 mt-4">
                     <button class="px-6 py-2 font-semibold text-white bg-green-500 rounded-lg hover:bg-green-600"
-                        id="payRegisterBtn" onclick="viewEventPayment(<?php echo $event_data['event_id']; ?>);">Pay For Register</button>
+                        id="payRegisterBtn" onclick="viewEventPayment(<?php echo htmlspecialchars($event_data['event_id']); ?>);">Pay For Register</button>
                     <button class="px-6 py-2 font-semibold text-gray-400 bg-gray-200 rounded-lg cursor-not-allowed"
                         disabled id="downloadTicketBtn">Download Ticket</button>
                 </div>
