@@ -15,7 +15,7 @@
     include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
 
     // Upcoming events that still need sponsorship money
-    $event_rs = Database::search(eventSelectQuery() . " WHERE `event`.`event_date` >= CURDATE() AND `event`.`budget_goal` IS NOT NULL ORDER BY `event`.`event_date` ASC LIMIT 3");
+    $event_rs = Database::search(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() AND `event`.`budget_goal` IS NOT NULL ORDER BY `event`.`event_date` ASC LIMIT 3");
 
     // Where the "Start sponsoring" button goes depends on who is signed in
     $user = currentUser();

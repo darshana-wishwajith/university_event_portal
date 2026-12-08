@@ -53,7 +53,7 @@
     $errors = [];
 
     // The event must be upcoming and looking for sponsors
-    $event = Database::prepared("SELECT * FROM `event` WHERE `event_id` = ? AND `event_date` >= CURDATE() AND `budget_goal` IS NOT NULL", "i", [$eventId])->fetch_assoc();
+    $event = Database::prepared("SELECT * FROM `event` WHERE `event_id` = ? AND `is_published` = 1 AND `event_date` >= CURDATE() AND `budget_goal` IS NOT NULL", "i", [$eventId])->fetch_assoc();
     if ($event == null) {
         $errors['proposalEvent'] = "Choose an upcoming event that is looking for sponsors.";
     } else if ($proposal == null) {

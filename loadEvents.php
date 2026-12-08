@@ -14,7 +14,8 @@ $page = max(1, (int)($_GET['page'] ?? 1));
 
 $results_per_page = 8;
 
-$conditions = [];
+// Draft events are hidden from the public
+$conditions = ["`event`.`is_published` = 1"];
 $types = "";
 $values = [];
 

@@ -15,7 +15,7 @@
     include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
 
     // All announcements, newest first
-    $announcement_rs = Database::search("SELECT * FROM `announcement` ORDER BY `published_at` DESC");
+    $announcement_rs = Database::search("SELECT * FROM `announcement` WHERE `is_draft` = 0 AND `published_at` <= NOW() ORDER BY `published_at` DESC");
     ?>
 
     <main class="flex-1 w-full px-5 md:px-10 xl:px-[120px] pt-12 pb-16 max-w-[1440px] mx-auto">

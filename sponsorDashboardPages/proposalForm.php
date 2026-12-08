@@ -19,7 +19,7 @@
     $selectedEvent = $proposal != null ? $proposal['event_id'] : (int)($_GET['event'] ?? 0);
 
     // Upcoming events that look for sponsors
-    $event_rs = Database::prepared(eventSelectQuery() . " WHERE `event`.`event_date` >= CURDATE() AND `event`.`budget_goal` IS NOT NULL ORDER BY `event`.`event_date` ASC", "", []);
+    $event_rs = Database::prepared(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() AND `event`.`budget_goal` IS NOT NULL ORDER BY `event`.`event_date` ASC", "", []);
     $events = [];
     while ($event = $event_rs->fetch_assoc()) {
         $events[$event['event_id']] = $event;

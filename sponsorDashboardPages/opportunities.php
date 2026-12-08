@@ -5,7 +5,7 @@
     $budget = $_GET['budget'] ?? '';
 
     // Build the WHERE part step by step, with a "?" for every value
-    $where = " WHERE `event`.`event_date` >= CURDATE() AND `event`.`budget_goal` IS NOT NULL";
+    $where = " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() AND `event`.`budget_goal` IS NOT NULL";
     $types = "";
     $values = [];
 

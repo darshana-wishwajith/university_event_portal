@@ -15,16 +15,16 @@
     include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
 
     // The next 6 upcoming events, soonest first (skipping the first one, which is shown in the hero)
-    $upcoming_rs = Database::search(eventSelectQuery() . " WHERE `event`.`event_date` >= CURDATE() ORDER BY `event`.`event_date` ASC LIMIT 1, 6");
+    $upcoming_rs = Database::search(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() ORDER BY `event`.`event_date` ASC LIMIT 1, 6");
 
     // The soonest event is shown in the hero
-    $featured = Database::search(eventSelectQuery() . " WHERE `event`.`event_date` >= CURDATE() ORDER BY `event`.`event_date` ASC LIMIT 1")->fetch_assoc();
+    $featured = Database::search(eventSelectQuery() . " WHERE `event`.`is_published` = 1 AND `event`.`event_date` >= CURDATE() ORDER BY `event`.`event_date` ASC LIMIT 1")->fetch_assoc();
 
     // Categories for the filter chips
     $category_rs = Database::search("SELECT * FROM `event_categories`");
 
     // Latest 3 announcements
-    $announcement_rs = Database::search("SELECT * FROM `announcement` ORDER BY `published_at` DESC LIMIT 3");
+    $announcement_rs = Database::search("SELECT * FROM `announcement` WHERE `is_draft` = 0 AND `published_at` <= NOW() ORDER BY `published_at` DESC LIMIT 3");
     ?>
 
     <main class="flex-1">

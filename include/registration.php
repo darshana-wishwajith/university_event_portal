@@ -23,7 +23,7 @@
         if (!in_array($user['role_name'], ['internal student', 'external user'])) {
             return "Only students and external users can register for events.";
         }
-        if ($event == null) {
+        if ($event == null || $event['is_published'] == 0) {
             return "This event does not exist.";
         }
         if ($event['event_participation_eligibilty_name'] == 'private' && $user['role_name'] != 'internal student') {

@@ -74,14 +74,6 @@
         ],
     ];
 
-    // Name to show for the signed in person (admins have one "name", users have first and last names)
-    function displayName($user) {
-        if (isset($user['name'])) {
-            return $user['name'];
-        }
-        return $user['f_name'] . ' ' . $user['l_name'];
-    }
-
     // Two letters for the round avatar, for example "KP"
     function initials($name) {
         $parts = explode(' ', trim($name));

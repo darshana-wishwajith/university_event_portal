@@ -147,7 +147,7 @@
     // Example: echo badge('Upcoming');
     function badge($status) {
         $styles = [
-            'approved' => 'success', 'active' => 'success', 'free' => 'success', 'attending' => 'success', 'accepted' => 'success', 'paid' => 'brand', 'confirmed' => 'success',
+            'approved' => 'success', 'published' => 'success', 'checked in' => 'success', 'active' => 'success', 'free' => 'success', 'attending' => 'success', 'accepted' => 'success', 'paid' => 'brand', 'confirmed' => 'success',
             'pending' => 'warning', 'invited' => 'info', 'upcoming' => 'info', 'public' => 'info',
             'ongoing' => 'brand',
             'rejected' => 'danger', 'declined' => 'danger', 'cancelled' => 'danger', 'full' => 'danger', 'closed' => 'danger',
@@ -165,6 +165,14 @@
     // Format a time like "9:00 AM"
     function niceTime($time) {
         return date('g:i A', strtotime($time));
+    }
+
+    // Name to show for the signed in person (admins have one "name", users have first and last names)
+    function displayName($user) {
+        if (isset($user['name'])) {
+            return $user['name'];
+        }
+        return $user['f_name'] . ' ' . $user['l_name'];
     }
 
     // Format money like "LKR 1,500"

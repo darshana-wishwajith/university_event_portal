@@ -7,13 +7,15 @@
     $eventId = (int)($_GET['eventId'] ?? 0);
     $event_data = Database::prepared(eventSelectQuery() . " WHERE `event`.`event_id` = ?", "i", [$eventId])->fetch_assoc();
 
-    // Show the 404 page when the event does not exist
-    if (!$event_data) {
+    $user = currentUser();
+    $isAdmin = $user != null && in_array($user['role_name'], ['admin', 'super admin']);
+
+    // Show the 404 page when the event does not exist. Draft events can only be seen by admins.
+    if (!$event_data || ($event_data['is_published'] == 0 && !$isAdmin)) {
         header('Location: 404.php');
         exit();
     }
 
-    $user = currentUser();
     $state = registrationState($event_data);
     $isPaid = $event_data['event_payment_status_name'] == 'paid';
     $isPrivate = $event_data['event_participation_eligibilty_name'] == 'private';

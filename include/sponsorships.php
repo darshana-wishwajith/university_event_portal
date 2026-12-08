@@ -125,4 +125,35 @@
             <button class="btn btn-primary" id="sendMessageBtn" onclick="sendChatMessage(' . (int)$sponsorshipId . ');">' . icon('send', 'w-[18px] h-[18px]') . ' Send</button>
         </div>';
     }
+    // Email to the sponsor when an admin approves or rejects the proposal (screen 09.05)
+    function sendSponsorDecisionEmail($sponsorshipId) {
+        include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'email/templates.php';
+        $proposal = findProposal($sponsorshipId, 'admin');
+        $isApproved = $proposal['approval_status'] == PROPOSAL_APPROVED;
+
+        if ($isApproved) {
+            $heading = "Your sponsorship was approved";
+            $intro = "Great news! The organisers approved your " . e(money($proposal['amount'])) . " sponsorship for " . e($proposal['event_name']) . ".";
+            $next = "The organisers will contact you about branding and stall setup within 3 working days.";
+        } else {
+            $heading = "Your sponsorship was not approved";
+            $intro = "Thank you for offering " . e(money($proposal['amount'])) . " for " . e($proposal['event_name']) . ". This time the organisers could not accept it.";
+            $next = "You are welcome to send a new proposal for another event.";
+        }
+
+        // A coloured box with the decision and the admin's note
+        $color = $isApproved ? '#067647' : '#B42318';
+        $background = $isApproved ? '#ECFDF3' : '#FEF3F2';
+        $content = '<div style="margin:0 0 16px;padding:16px;border-radius:14px;background:' . $background . ';">
+            <div style="font-size:14px;font-weight:700;color:' . $color . ';">' . ($isApproved ? 'Approved' : 'Rejected') . '</div>';
+        if ($proposal['admin_note'] != '') {
+            $content .= '<div style="margin-top:6px;font-size:14px;color:#232220;">"' . e($proposal['admin_note']) . '"</div>';
+        }
+        $content .= '</div><p style="margin:0 0 24px;font-size:14px;line-height:22px;color:#57534E;">' . $next . '</p>';
+
+        $html = emailTemplate($heading, $intro, $content, "Open proposal", siteUrl() . "sponsorDashboard.php?page=proposal&id=" . $sponsorshipId);
+
+        $mail = new Email();
+        return $mail->send($heading . " - " . $proposal['event_name'], $html, $proposal['user_email']);
+    }
 ?>
