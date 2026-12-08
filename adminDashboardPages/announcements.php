@@ -25,7 +25,7 @@
 
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
     <?php echo tabsBar([['published', 'Published', $counts['published']], ['scheduled', 'Scheduled', $counts['scheduled']], ['drafts', 'Drafts', $counts['drafts']]], $tab, dashboardLink('announcements')); ?>
-    <button class="btn btn-primary" onclick="openAnnouncement(null);"><?php echo icon('plus', 'w-[18px] h-[18px]'); ?> New announcement</button>
+    <button class="btn btn-primary" onclick="editAnnouncement(null);"><?php echo icon('plus', 'w-[18px] h-[18px]'); ?> New announcement</button>
 </div>
 
 <section class="card flex flex-col px-6 py-2">
@@ -57,14 +57,14 @@
             </div>
             <?php echo badge($audiences[$announcement['audience']] ?? 'Everyone'); ?>
             <div class="flex gap-1">
-                <button class="icon-btn" data-announcement="<?php echo e(json_encode($data)); ?>" onclick="openAnnouncement(this);" aria-label="Edit"><?php echo icon('edit', 'w-[18px] h-[18px]'); ?></button>
+                <button class="icon-btn" data-announcement="<?php echo e(json_encode($data)); ?>" onclick="editAnnouncement(this);" aria-label="Edit"><?php echo icon('edit', 'w-[18px] h-[18px]'); ?></button>
                 <button class="icon-btn" onclick="askDeleteAnnouncement(<?php echo (int)$announcement['announcement_id']; ?>);" aria-label="Delete"><?php echo icon('trash', 'w-[18px] h-[18px]'); ?></button>
             </div>
         </div>
     <?php } ?>
 </section>
 
-<!-- New or edit announcement popup (07.17). Filled by openAnnouncement() in api/admin.js -->
+<!-- New or edit announcement popup (07.17). Filled by editAnnouncement() in api/admin.js -->
 <div id="announcementModal" data-modal class="hidden fixed inset-0 z-50 items-center justify-center bg-neutral-900/50 p-4" onclick="if (event.target === this) closeModal('announcementModal');">
     <div class="flex flex-col gap-5 w-full max-w-[600px] max-h-full overflow-y-auto p-7 rounded-[20px] bg-white shadow-xl">
         <div>

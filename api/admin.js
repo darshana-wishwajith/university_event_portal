@@ -266,7 +266,7 @@ function uploadGalleryMedia() {
 // ---------- Announcements ----------
 
 // Open the popup empty (button = null) or filled with an announcement to edit
-function openAnnouncement(button) {
+function editAnnouncement(button) {
   ["announcementTitle", "announcementBody", "announcementDate"].forEach(clearFieldError);
   const announcement = button ? JSON.parse(button.dataset.announcement) : null;
 
