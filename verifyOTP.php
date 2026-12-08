@@ -1,58 +1,53 @@
+<?php
+// The email is saved in the session when the reset code is sent.
+// Without it there is nothing to verify, so go back to the first step.
+include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/helpers.php';
+if (!isset($_SESSION['otp_email'])) {
+    header('Location: forgotPassword.php');
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verify OTP - University Event Portal</title>
+    <title>Verify Code - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
-    <?Php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'?>
+    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
+    <?php include_once $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/authLayout.php'; ?>
 </head>
+
 <body>
-    <div class="container mx-auto">
-        <div class="flex w-full h-screen p-[50px] gap-[50px] columns-1 md:columns-2">
-            <!-- left column -->
-            <div class="items-center justify-center hidden w-full rounded md:flex bg-primary/10">
-                <img src="./assets/Illustrations/fogot_password.png" alt="fogot_password" class="w-[50%]">
-            </div>
-            <!-- right column  -->
-            <div class="flex flex-col items-center justify-center w-full">
-                <div> 
-                    <div>
-                        <img src="./assets/logo.png" alt="logo" class="!w-[150px] pb-4">
-                        <h3 class="text-primary fw-bold">Verification</h3>
-                    </div>
+    <?php authLayoutStart('signin', 'recover'); ?>
 
-                    <div class="py-5">
-                        <label for="forgotPWEmail" class="font-semibold pb-[10px]" >Enter Verification Code</label>
-                        <br><br>
-                        <div class="flex gap-3">
-                            <input type="text" id="otp1" required class="w-14 text-input" maxlength="1" minlength="1">
-                            <input type="text" id="otp2" required class="w-14 text-input" maxlength="1" minlength="1">
-                            <input type="text" id="otp3" required class="w-14 text-input" maxlength="1" minlength="1">
-                            <input type="text" id="otp4" required class="w-14 text-input" maxlength="1" minlength="1">
-                            <input type="text" id="otp5" required class="w-14 text-input" maxlength="1" minlength="1">
-                            <input type="text" id="otp6" required class="w-14 text-input" maxlength="1" minlength="1">
-                        </div>
-                        <br>
-                        <p class="font-semibold">If you didn't receive the code , <a href="#" class="text-red-500 hover:underline" id="otpResend">Resend</a></p>
-                        <!-- Email Error Message -->
-                        <p class="hidden font-semibold text-red-500" id="fpEmailErrorMsg">Error</p>
-                    </div>
-                    
-                    <div>
-                        <button type="submit" id="verifyOTPBtn" class="primary-btn">Verify</button> 
-                    </div>
+    <?php echo formHead('Check your email', 'Enter the 6-digit code we sent to <span class="font-semibold text-neutral-800">' . e($_SESSION['otp_email']) . '</span>'); ?>
 
-                    <div class="flex gap-3 py-[20px] items-center">
-                        <img src="./assets/icons/back.png" alt="signin">
-                        <a href="./signin.php">Back to Sign In</a>
-                    </div>
-                    <!-- Copyright statement -->
-                    <p class="text-[10px] pt-5 text-secondary text-start fixed bottom-[10px] rounded">&copy; 2025 All Rights Reserved | University Event Portal | V1.0</p>
-                </div>
-            </div>
-        </div>
+    <?php echo formAlert(); ?>
+
+    <!-- 6 boxes, one digit in each -->
+    <div class="flex justify-between gap-2">
+        <?php for ($i = 1; $i <= 6; $i++) { ?>
+            <input type="text" id="otp<?php echo $i; ?>" class="otp-box w-[58px] h-16 rounded-xl border border-neutral-200 bg-white text-center text-2xl font-bold text-neutral-900 outline-none focus:border-2 focus:border-primary-600" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+        <?php } ?>
     </div>
-    <script src="api/verifyOTP.js" type="module"></script>
+
+    <button class="btn btn-primary w-full" id="verifyOTPBtn" onclick="verifyCode();">Verify code</button>
+
+    <p class="text-sm text-neutral-500">Didn't get it?
+        <button class="font-semibold text-primary-700 hover:underline disabled:text-neutral-400 disabled:no-underline disabled:cursor-not-allowed cursor-pointer" id="resendBtn" onclick="resendCode();">Resend code</button>
+    </p>
+
+    <a href="forgotPassword.php" class="flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:underline"><?php echo icon('chevron-left', 'w-4 h-4'); ?> Use another email</a>
+
+    <?php authLayoutEnd(); ?>
+
+    <script src="script.js"></script>
+    <script src="api/passwordReset.js"></script>
+    <script>
+        setUpCodeBoxes();
+        startResendTimer(45);
+    </script>
 </body>
+
 </html>

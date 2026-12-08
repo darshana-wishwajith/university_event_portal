@@ -1,8 +1,9 @@
 <?php
     require_once "./../database/DBConnection.php";
 
-    $faculty = $_GET['facultyID'];
-    
+    // Get the faculty id from the url (used by the register form and the event filter)
+    $faculty = isset($_GET['facultyID']) ? (int)$_GET['facultyID'] : 0;
+
     $departments_result = Database::search("SELECT * FROM `department` WHERE `faculty` = '".$faculty."'");
 
     $department_count = $departments_result->num_rows;

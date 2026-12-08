@@ -1,246 +1,360 @@
+<?php
+    // Event details page (screens 01.04 free, 01.05 paid, 01.06 closed or full)
+    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'database/DBConnection.php';
+    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/components.php';
+
+    // Only accept a number as the event id
+    $eventId = (int)($_GET['eventId'] ?? 0);
+    $event_data = Database::prepared(eventSelectQuery() . " WHERE `event`.`event_id` = ?", "i", [$eventId])->fetch_assoc();
+
+    $user = currentUser();
+    $isAdmin = $user != null && in_array($user['role_name'], ['admin', 'super admin']);
+
+    // Show the 404 page when the event does not exist. Draft events can only be seen by admins.
+    if (!$event_data || ($event_data['is_published'] == 0 && !$isAdmin)) {
+        header('Location: 404.php');
+        exit();
+    }
+
+    $state = registrationState($event_data);
+    $isPaid = $event_data['event_payment_status_name'] == 'paid';
+    $isPrivate = $event_data['event_participation_eligibilty_name'] == 'private';
+
+    // Approved sponsors of this event
+    $sponsor_rs = Database::prepared(
+        "SELECT `user`.`f_name`, `user`.`l_name`, `user`.`organisation`, `sponsorship_request`.`amount` FROM `sponsorship`
+         INNER JOIN `sponsorship_request` ON `sponsorship`.`sponsorship_request` = `sponsorship_request`.`sponsorship_request_id`
+         INNER JOIN `user` ON `sponsorship`.`user_email` = `user`.`email`
+         WHERE `sponsorship`.`event_event_id` = ? AND `sponsorship_request`.`approval_status` = 2",
+        "i", [$eventId]);
+
+    // Approved feedback for this event, newest first
+    $feedback_rs = Database::prepared(
+        "SELECT `event_feedback`.*, `user`.`f_name`, `user`.`l_name` FROM `event_feedback`
+         INNER JOIN `user` ON `event_feedback`.`user` = `user`.`email`
+         WHERE `event_feedback`.`event` = ? AND `event_feedback`.`approval_status` = 2
+         ORDER BY `Added_datetime` DESC LIMIT 4",
+        "i", [$eventId]);
+
+    // Has the signed in user already registered?
+    $isRegistered = false;
+    if ($user != null) {
+        $check = Database::prepared("SELECT * FROM `event_registration` WHERE `user_email` = ? AND `event_event_id` = ? AND `status` = 'registered'", "si", [$user['email'], $eventId]);
+        $isRegistered = $check->num_rows == 1;
+
+        // Newest ticket of this user for this event (for the "View my ticket" button)
+        $myTicketCode = '';
+        if ($isRegistered) {
+            $ticket_rs = Database::prepared("SELECT `ticket_code` FROM `event_ticket` WHERE `ticket_user_id` = ? AND `ticket_event_id` = ? ORDER BY `event_ticket_id` DESC LIMIT 1", "si", [$user['email'], $eventId]);
+            $myTicketCode = $ticket_rs->fetch_assoc()['ticket_code'] ?? '';
+        }
+    }
+
+    // Fresh details of the signed in user, shown in the registration popup
+    $profile = null;
+    if ($user != null && in_array($user['role_name'], ['internal student', 'external user'])) {
+        $profile = Database::prepared("SELECT * FROM `user` WHERE `email` = ?", "s", [$user['email']])->fetch_assoc();
+    }
+
+    // Seats left (only when the event has a limit)
+    $seatsLeft = null;
+    if ($event_data['capacity'] != null) {
+        $seatsLeft = max(0, $event_data['capacity'] - $event_data['registered_count']);
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>Event Details</title>
+    <title><?php echo e($event_data['event_name']); ?> - University Event Portal</title>
     <!-- TailwindCSS CDN & Customizations -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
 </head>
 
-<body class="p-0 m-0 font-sans bg-gray-900">
+<body class="flex flex-col min-h-screen">
     <?php
-        
-        include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
+    $activePage = 'events';
+    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/header.php';
     ?>
 
-    <main class="max-w-full p-10 mx-auto mt-0 bg-white shadow-2xl">
-        <?php
-        $event_rs = Database::search("SELECT * FROM `event` INNER JOIN `event_categories` ON event.category_id = event_categories.category_id INNER JOIN `event_happening_status` ON event.event_happening_status = event_happening_status.event_happening_status_id INNER JOIN `event_participation_eligibilty` ON event.event_participation_eligibilty = event_participation_eligibilty.event_participation_eligibilty_id INNER JOIN `event_payment_status` ON event.event_payment_status = event_payment_status.event_payment_status_id INNER JOIN `event_image` ON event.event_image_id = event_image.event_image_id WHERE `event`.`event_id`='" . $_GET['eventId'] . "' ORDER BY `event_date` DESC");
+    <main class="flex-1 w-full px-5 md:px-10 xl:px-[120px] pt-8 pb-16 max-w-[1440px] mx-auto">
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-1.5 text-[13px] text-neutral-500 mb-6" aria-label="Breadcrumb">
+            <a href="events.php" class="hover:text-neutral-800">Events</a>
+            <?php echo icon('chevron-right', 'w-3.5 h-3.5 text-neutral-400'); ?>
+            <span class="text-neutral-800 truncate"><?php echo e($event_data['event_name']); ?></span>
+        </nav>
 
-        $event_data = $event_rs->fetch_assoc();
-        $_SESSION['event_details'] = $event_data;
-        // setcookie("eventData", json_encode($event_data), time() + (86400), "/");
-        
-        ?>
-        <!-- Top Info Section -->
-        <div class="flex flex-row gap-10 mb-10">
-            <div class="flex-shrink-0">
-                <img src="<?php echo $event_data['event_image_path']; ?>" alt="Kadapatha Film Poster"
-                    class="w-[350px] rounded-lg shadow-lg mt-1 mb-1 object-cover" />
-            </div>
-            <div class="flex flex-col justify-start flex-1 py-2">
-                <h1 class="mb-2 text-3xl font-normal text-gray-700">
-                    <span class="font-bold text-gray-900"><?php echo $event_data['event_name']; ?></span> 
-                </h1>
-                <div class="mb-3 space-x-2">
-                    <span
-                        class="inline-block px-3 py-1 text-sm font-semibold text-teal-700 bg-teal-100 rounded-full"><?php echo ucfirst($event_data['event_participation_eligibilty_name']); ?></span>
-                    <span
-                        class="inline-block px-3 py-1 text-sm font-semibold text-orange-600 bg-orange-100 rounded-full"><?php echo ucfirst($event_data['event_happening_status_name']); ?></span>
-                    <span
-                        class="inline-block px-3 py-1 text-sm font-semibold text-red-600 bg-red-100 rounded-full"><?php echo ucfirst($event_data['event_payment_status_name']); ?></span>
-                    <span
-                        class="inline-block px-3 py-1 text-sm font-semibold text-blue-700 bg-blue-100 rounded-full"><?php echo ucfirst($event_data['category_name']); ?></span>
+        <div class="flex flex-col lg:flex-row gap-10 items-start">
+            <!-- Main column -->
+            <div class="flex flex-col gap-6 flex-1 min-w-0 w-full">
+                <div class="relative h-[280px] md:h-[420px] rounded-[20px] overflow-hidden bg-primary-200">
+                    <img src="<?php echo e(eventImage($event_data)); ?>" alt="<?php echo e($event_data['event_name']); ?> poster" class="w-full h-full object-cover">
+                    <div class="absolute top-5 left-5 flex gap-2">
+                        <?php echo badge($isPaid ? 'Paid' : 'Free'); ?>
+                        <?php echo badge($event_data['event_happening_status_name']); ?>
+                        <?php if ($isPrivate) { echo badge('Students only'); } ?>
+                    </div>
                 </div>
-                <div class="flex flex-row items-center gap-4 mb-2 text-base text-gray-600">
-                    <!-- Calendar SVG -->
-                    <svg fill="#333" viewBox="0 0 24 24" class="w-5 h-5 opacity-60">
-                        <path
-                            d="M12 7V3.25a.75.75 0 0 1 1.5 0V7h3A3.75 3.75 0 0 1 20.25 10.75v6A3.75 3.75 0 0 1 16.5 20.5h-9A3.75 3.75 0 0 1 3.25 16.75v-6A3.75 3.75 0 0 1 7 7h3Zm-1.5 0V3.25a2.25 2.25 0 1 1 4.5 0V7h3A5.25 5.25 0 0 1 20.25 12.25v6A5.25 5.25 0 0 1 16.5 23.5h-9A5.25 5.25 0 0 1 2.25 18.25v-6A5.25 5.25 0 0 1 6 7h3Z">
-                        </path>
-                    </svg>
-                    <span><?php echo $event_data['event_date'];?></span>
-                    <!-- Time SVG -->
-                    <svg fill="#333" viewBox="0 0 24 24" class="w-5 h-5 opacity-60">
-                        <path
-                            d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0-1.5a5.5 5.5 0 1 0 0 11A5.5 5.5 0 0 0 12 6.5Zm3.25 8.25c0-.414.336-.75.75-.75H18a.75.75 0 0 1 0 1.5h-2A.75.75 0 0 1 15.25 14.75ZM8.25 14.75a.75.75 0 0 1-.75-.75H5.5a.75.75 0 0 1 0-1.5h2a.75.75 0 0 1 .75.75v.75Zm7.44-8.504.073.207a.75.75 0 0 1-1.373.7L13.15 6.49a.75.75 0 1 1 1.374-.7l1.166 1.215zm-7.44.004A.75.75 0 0 1 8.96 6.5l-1.166 1.213a.75.75 0 0 1-1.373-.7l.073-.206a.75.75 0 1 1 1.373.693zm6.01-2.023a.75.75 0 0 1 1.19.883l-.167.261a.75.75 0 1 1-1.19-.885l.167-.259zm-4.96.88-.167.26a.75.75 0 0 1-1.19-.883l.167-.26a.75.75 0 1 1 1.19.883z">
-                        </path>
-                    </svg>
-                    <span><?php echo date('h:i A', strtotime($event_data['event_time'])); ?></span>
-                </div>
-                <div class="flex flex-row items-center gap-4 mb-2 text-base text-yellow-800">
-                    <svg fill="#b8840c" viewBox="0 0 24 24" class="w-5 h-5 opacity-80">
-                        <path
-                            d="M12 3.25a.75.75 0 0 1 .75.75v7.1a7.25 7.25 0 1 1-1.5 0V4A.75.75 0 0 1 12 3.25ZM12 19.75a6.25 6.25 0 1 0 0-12.5 6.25 6.25 0 0 0 0 12.5Z">
-                        </path>
-                    </svg>
-                    <span><?php echo $event_data['event_venue'];?></span>
-                </div>
-                <div class="flex flex-row items-center gap-4 mb-3 text-base text-blue-800">
-                    <svg fill="#607d8b" viewBox="0 0 24 24" class="w-5 h-5 opacity-80">
-                        <circle cx="12" cy="7" r="4" />
-                        <path d="M12 13c-4.418 0-8 2.239-8 5v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2c0-2.761-3.582-5-8-5z">
-                        </path>
-                    </svg>
-                    <span>Participants : <?php  echo $event_data['event_participation_eligibilty_name'] == 'public' ? 'Anyone' : 'Faculty Students'?></span>
-                </div>
-                <div class="mb-4 text-base text-gray-700 event-description">
-                    <b>Description</b><br>
-                    <?php echo $event_data['event_description'];?>
-                </div>
-                <div class="flex gap-4 mt-4">
-                    <button class="px-6 py-2 font-semibold text-white bg-green-500 rounded-lg hover:bg-green-600"
-                        id="payRegisterBtn" onclick="viewEventPayment(<?php echo $event_data['event_id']; ?>);">Pay For Register</button>
-                    <button class="px-6 py-2 font-semibold text-gray-400 bg-gray-200 rounded-lg cursor-not-allowed"
-                        disabled id="downloadTicketBtn">Download Ticket</button>
-                </div>
-            </div>
-        </div>
-        <?php
-        ?>
 
+                <div class="flex flex-col gap-2">
+                    <p class="overline text-primary-600"><?php echo e($event_data['category_name']); ?> &middot; <?php echo e(organiserName($event_data)); ?></p>
+                    <h1 class="text-3xl md:text-4xl text-neutral-900"><?php echo e($event_data['event_name']); ?></h1>
+                </div>
 
-        <!-- Info Row: Fund/Sponsor -->
-        <div class="flex flex-row gap-10 mb-10">
-            <!-- Fund Section -->
-            <div class="flex-1 bg-white rounded-lg shadow p-6 min-w-[300px] min-h-[130px]">
-                <h3 class="mb-3 text-base font-semibold">Fund Raised</h3>
-                <div class="flex items-center w-full h-6 mb-1 bg-gray-200 rounded-lg">
-                    <div class="flex items-center justify-center h-6 text-sm font-bold text-white bg-orange-400 rounded-l-lg"
-                        style="width:75%;">75%</div>
-                </div>
-                <div class="flex justify-between mb-2 text-sm text-gray-500">
-                    <span>0%</span>
-                    <span>100%</span>
-                </div>
-                <table class="w-full mt-4 text-sm table-auto">
-                    <tr>
-                        <td class="py-1 pr-3">Current Balance</td>
-                        <td>Rs.75, 000</td>
-                    </tr>
-                    <tr>
-                        <td class="py-1 pr-3">Due</td>
-                        <td>Rs.25, 000</td>
-                    </tr>
-                    <tr class="font-semibold">
-                        <td class="py-1 pr-3">Total</td>
-                        <td>Rs.100, 000</td>
-                    </tr>
-                </table>
-            </div>
-            <!-- Sponsors Section -->
-            <div class="flex-1 bg-white rounded-lg shadow p-10 min-w-[300px] min-h-[130px]">
-                <h3 class="mb-3 text-base font-semibold">Sponsors</h3>
-                <table class="w-full mb-3 text-sm table-auto">
-                    <thead>
-                        <tr class="font-semibold text-orange-900 bg-orange-200">
-                            <th class="py-2 pl-2 rounded-tl-lg">#</th>
-                            <th>Sponsor Name</th>
-                            <th class="rounded-tr-lg">Profile</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="border-b">
-                            <td>01</td>
-                            <td>Sponsor 1</td>
-                            <td><span
-                                    class="inline-block font-semibold leading-7 text-center text-white bg-orange-600 rounded-full w-7 h-7">F</span>
-                            </td>
-                        </tr>
-                        <tr class="border-b">
-                            <td>02</td>
-                            <td>Sponsor 2</td>
-                            <td><span
-                                    class="inline-block font-semibold leading-7 text-center text-white bg-orange-600 rounded-full w-7 h-7">F</span>
-                            </td>
-                        </tr>
-                        <tr class="border-b">
-                            <td>03</td>
-                            <td>Sponsor 3</td>
-                            <td><span
-                                    class="inline-block font-semibold leading-7 text-center text-white bg-orange-600 rounded-full w-7 h-7">F</span>
-                            </td>
-                        </tr>
-                        <tr class="border-b">
-                            <td>04</td>
-                            <td>Sponsor 4</td>
-                            <td><span
-                                    class="inline-block font-semibold leading-7 text-center text-white bg-orange-600 rounded-full w-7 h-7">F</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>05</td>
-                            <td>Sponsor 5</td>
-                            <td><span
-                                    class="inline-block font-semibold leading-7 text-center text-white bg-orange-600 rounded-full w-7 h-7">F</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <button
-                    class="float-right py-2 font-semibold text-white bg-orange-500 rounded-lg hover:bg-orange-600 px-7"
-                    id="beSponsorBtn">Be a Sponsor</button>
-            </div>
-        </div>
+                <!-- About -->
+                <section class="card p-6">
+                    <h4 class="text-neutral-900 mb-3">About this event</h4>
+                    <p class="text-base leading-6 text-neutral-700 whitespace-pre-line"><?php echo e($event_data['event_description']); ?></p>
+                </section>
 
-        <!-- Feedback Section -->
-        <div class="mb-10">
-            <h3 class="mb-3 text-base font-semibold">Participant Feedbacks</h3>
-            <div class="flex gap-8">
-                <div
-                    class="flex-1 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center min-h-[110px] text-gray-400 font-medium">
-                    No Feedbacks yet
-                </div>
-                <div
-                    class="flex-1 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center min-h-[110px] text-gray-400 font-medium">
-                    No Feedbacks yet
-                </div>
-                <div
-                    class="flex-1 bg-gray-100 rounded-lg border border-gray-200 flex items-center justify-center min-h-[110px] text-gray-400 font-medium">
-                    No Feedbacks yet
-                </div>
-            </div>
-        </div>
+                <!-- Sponsors (only when the event has approved sponsors) -->
+                <?php if ($sponsor_rs->num_rows > 0) { ?>
+                    <section class="card p-6">
+                        <h4 class="text-neutral-900">Sponsors</h4>
+                        <p class="text-[13px] text-neutral-500 mb-4"><?php echo $sponsor_rs->num_rows; ?> sponsor<?php echo $sponsor_rs->num_rows == 1 ? ' has' : 's have'; ?> backed this event</p>
+                        <div class="flex flex-wrap gap-3">
+                            <?php while ($sponsor = $sponsor_rs->fetch_assoc()) { ?>
+                                <span class="flex items-center justify-center h-14 px-5 rounded-xl bg-neutral-50 text-sm font-semibold text-neutral-600"><?php echo e($sponsor['organisation'] ?? ($sponsor['f_name'] . ' ' . $sponsor['l_name'])); ?></span>
+                            <?php } ?>
+                        </div>
+                    </section>
+                <?php } ?>
 
-        <!-- Media Gallery Section -->
-        <div class="mb-4">
-            <h3 class="mb-3 text-base font-semibold">Event Media Gallery</h3>
-            <div
-                class="relative bg-gray-100 border border-gray-200 rounded-lg min-h-[160px] flex flex-col items-center justify-center mb-2">
-                <span class="absolute text-2xl text-gray-400 transform -translate-y-1/2 cursor-pointer left-2 top-1/2"
-                    id="mediaLeft">&larr;</span>
-                <span class="absolute text-2xl text-gray-400 transform -translate-y-1/2 cursor-pointer right-2 top-1/2"
-                    id="mediaRight">&rarr;</span>
-                <span class="text-base text-gray-400">No Available Media</span>
+                <!-- Feedback from attendees -->
+                <section class="card p-6">
+                    <h4 class="text-neutral-900">What attendees said</h4>
+                    <?php if ($feedback_rs->num_rows == 0) { ?>
+                        <p class="text-sm text-neutral-500 mt-1">No feedback yet. Attendees can share feedback after the event.</p>
+                    <?php } else { ?>
+                        <p class="text-[13px] text-neutral-500 mb-4">Latest approved feedback</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <?php while ($feedback = $feedback_rs->fetch_assoc()) { ?>
+                                <div class="flex flex-col gap-3.5 p-5 rounded-2xl border border-neutral-100">
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold"><?php echo e(strtoupper(substr($feedback['f_name'], 0, 1) . substr($feedback['l_name'], 0, 1))); ?></span>
+                                        <div>
+                                            <p class="text-sm font-semibold text-neutral-900"><?php echo e($feedback['f_name'] . ' ' . $feedback['l_name']); ?></p>
+                                            <p class="text-xs text-neutral-500"><?php echo e(timeAgo($feedback['Added_datetime'])); ?></p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-neutral-700"><?php echo e($feedback['feedback_content']); ?></p>
+                                    <span class="flex items-center gap-1.5 self-start px-3 py-1.5 rounded-full border border-neutral-200 text-xs font-semibold text-neutral-600"><?php echo icon('thumbs-up', 'w-4 h-4'); ?> <?php echo (int)$feedback['Likes']; ?></span>
+                                </div>
+                            <?php } ?>
+                        </div>
+                    <?php } ?>
+                </section>
             </div>
-            <div class="flex gap-4 mt-4">
-                <div
-                    class="bg-gray-200 text-gray-400 rounded flex items-center justify-center min-w-[140px] min-h-[46px]">
-                    No Available Media</div>
-                <div
-                    class="bg-gray-200 text-gray-400 rounded flex items-center justify-center min-w-[140px] min-h-[46px]">
-                    No Available Media</div>
-                <div
-                    class="bg-gray-200 text-gray-400 rounded flex items-center justify-center min-w-[140px] min-h-[46px]">
-                    No Available Media</div>
-                <div
-                    class="bg-gray-200 text-gray-400 rounded flex items-center justify-center min-w-[140px] min-h-[46px]">
-                    No Available Media</div>
-            </div>
+
+            <!-- Side column -->
+            <aside class="flex flex-col gap-5 w-full lg:w-[400px] shrink-0 lg:sticky lg:top-28">
+                <!-- Registration card -->
+                <section class="card p-6 flex flex-col gap-5">
+                    <div>
+                        <?php if ($state == 'open') { ?>
+                            <h3 class="text-neutral-900"><?php echo $isPaid ? e(money($event_data['ticket_price'])) . ' <span class="text-sm font-medium text-neutral-500">per ticket</span>' : 'Free event'; ?></h3>
+                            <p class="text-[13px] text-neutral-500 mt-1">
+                                <?php
+                                $notes = [];
+                                if ($seatsLeft !== null) $notes[] = $seatsLeft . ' of ' . (int)$event_data['capacity'] . ' seats left';
+                                if ($event_data['registration_deadline'] != null) $notes[] = 'closes ' . date('j M', strtotime($event_data['registration_deadline']));
+                                echo e(count($notes) > 0 ? implode(' · ', $notes) : 'Open for registration');
+                                ?>
+                            </p>
+                        <?php } else if ($state == 'past') { ?>
+                            <h3 class="text-neutral-900">This event has ended</h3>
+                            <p class="text-[13px] text-neutral-500 mt-1">Photos and feedback from it appear in the gallery.</p>
+                        <?php } else { ?>
+                            <h3 class="text-neutral-900">Registration closed</h3>
+                            <p class="text-[13px] text-neutral-500 mt-1"><?php echo $state == 'full' ? 'This event reached its ' . (int)$event_data['capacity'] . '-seat limit.' : 'The registration deadline has passed.'; ?></p>
+                        <?php } ?>
+                    </div>
+
+                    <!-- Event facts -->
+                    <dl class="flex flex-col gap-3 text-sm">
+                        <?php
+                        $facts = [
+                            ['calendar', 'Date', niceDate($event_data['event_date'])],
+                            ['clock', 'Time', niceTime($event_data['event_time'])],
+                            ['map-pin', 'Venue', $event_data['event_venue']],
+                            ['users', 'Organiser', organiserName($event_data)],
+                            ['user', 'Who can join', $isPrivate ? 'University students only' : 'Everyone'],
+                        ];
+                        foreach ($facts as $fact) { ?>
+                            <div class="flex items-start gap-3">
+                                <span class="flex items-center justify-center shrink-0 w-9 h-9 rounded-[10px] bg-primary-50 text-primary-600"><?php echo icon($fact[0], 'w-[18px] h-[18px]'); ?></span>
+                                <div>
+                                    <dt class="text-xs font-medium text-neutral-500"><?php echo $fact[1]; ?></dt>
+                                    <dd class="font-medium text-neutral-900"><?php echo e($fact[2]); ?></dd>
+                                </div>
+                            </div>
+                        <?php } ?>
+                    </dl>
+
+                    <!-- Main button: depends on who is looking and the registration state -->
+                    <?php
+                    $role = $user['role_name'] ?? '';
+                    $canRegister = in_array($role, ['internal student', 'external user']);
+
+                    if ($isRegistered) { ?>
+                        <div class="flex gap-3 p-4 rounded-xl bg-success-50 text-success-700 text-sm"><?php echo icon('check-circle', 'w-5 h-5 shrink-0'); ?> You are registered for this event.</div>
+                        <a href="ticket.php?code=<?php echo urlencode($myTicketCode); ?>" class="btn btn-primary w-full"><?php echo icon('ticket', 'w-[18px] h-[18px]'); ?> View my ticket</a>
+                    <?php } else if ($state != 'open') { ?>
+                        <button class="btn btn-primary w-full" disabled><?php echo $state == 'past' ? 'Event ended' : 'Registration closed'; ?></button>
+                    <?php } else if ($user == null) { ?>
+                        <a href="signin.php?redirect=<?php echo urlencode('eventReview.php?eventId=' . $eventId); ?>" class="btn btn-primary w-full"><?php echo icon('lock', 'w-[18px] h-[18px]'); ?> Sign in to register</a>
+                        <p class="text-xs text-neutral-500 text-center -mt-2">No account? <a href="register.php" class="font-semibold text-primary-700">Create one in a minute</a></p>
+                    <?php } else if (!$canRegister) { ?>
+                        <div class="flex gap-3 p-4 rounded-xl bg-info-50 text-info-700 text-sm"><?php echo icon('info', 'w-5 h-5 shrink-0'); ?> Only students and external users can register for events.</div>
+                        <?php if ($role == 'sponsor' && $event_data['budget_goal'] != null) { ?>
+                            <a href="sponsorDashboard.php?page=newRequest&eventId=<?php echo $eventId; ?>" class="btn btn-primary w-full"><?php echo icon('briefcase', 'w-[18px] h-[18px]'); ?> Sponsor this event</a>
+                        <?php } ?>
+                    <?php } else if ($isPrivate && $role != 'internal student') { ?>
+                        <div class="flex gap-3 p-4 rounded-xl bg-warning-50 text-warning-700 text-sm"><?php echo icon('alert-triangle', 'w-5 h-5 shrink-0'); ?> This event is only for university students.</div>
+                    <?php } else { ?>
+                        <button class="btn btn-primary w-full" onclick="openRegistration();"><?php echo icon('ticket', 'w-[18px] h-[18px]'); ?> <?php echo $isPaid ? 'Get ticket' : 'Register for free'; ?></button>
+                    <?php } ?>
+
+                    <?php if ($state == 'full' || $state == 'closed') { ?>
+                        <div class="flex gap-3 p-4 rounded-xl bg-warning-50 text-warning-700 text-sm"><?php echo icon('alert-triangle', 'w-5 h-5 shrink-0'); ?> Registration is closed. Keep an eye on the announcements for similar events.</div>
+                    <?php } ?>
+                </section>
+
+                <!-- Sponsorship progress (only when the event is looking for sponsors) -->
+                <?php if ($event_data['budget_goal'] != null) {
+                    echo budgetProgress($event_data['sponsored_amount'], $event_data['budget_goal'], $event_data['sponsor_count']);
+                } ?>
+
+                <!-- Share -->
+                <section class="card p-5 flex items-center justify-between">
+                    <h4 class="text-neutral-900 text-base">Share</h4>
+                    <div class="flex gap-2">
+                        <button class="icon-btn border border-neutral-200" onclick="copyEventLink(this);" aria-label="Copy link"><?php echo icon('send', 'w-[18px] h-[18px]'); ?></button>
+                        <a class="icon-btn border border-neutral-200" href="mailto:?subject=<?php echo rawurlencode($event_data['event_name']); ?>&body=<?php echo rawurlencode('Check out this event: http://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']); ?>" aria-label="Share by email"><?php echo icon('mail', 'w-[18px] h-[18px]'); ?></a>
+                    </div>
+                </section>
+            </aside>
         </div>
     </main>
 
+    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php'; ?>
 
-    <script>
-    
-        document.getElementById('downloadTicketBtn').onclick = function() {
-            alert('Ticket download will be available once registration is complete.');
-        };
-        document.getElementById('beSponsorBtn').onclick = function() {
-            alert('Sponsor registration functionality coming soon!');
-        };
-        document.getElementById('mediaLeft').onclick = function() {
-            alert('No media to show. Upload to gallery coming soon!');
-        };
-        document.getElementById('mediaRight').onclick = function() {
-            alert('No media to show. Upload to gallery coming soon!');
-        };
-    </script>
-    <?php
-    include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/footer.php';
-    ?>
+    <?php if ($profile != null) { ?>
+        <!-- Registration popup (screen 03.01) -->
+        <div id="registrationModal" data-modal class="hidden fixed inset-0 z-50 items-center justify-center bg-neutral-900/50 p-4" onclick="if (event.target === this) closeModal('registrationModal');">
+            <div class="flex flex-col gap-5 w-full max-w-[620px] max-h-[90vh] overflow-y-auto p-7 rounded-[20px] bg-white shadow-xl">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h3 class="text-neutral-900">Register for <?php echo e($event_data['event_name']); ?></h3>
+                        <p class="text-sm text-neutral-500 mt-1"><?php echo niceDate($event_data['event_date']); ?> · <?php echo e($event_data['event_venue']); ?> · <?php echo eventPrice($event_data); ?></p>
+                    </div>
+                    <button class="icon-btn" onclick="closeModal('registrationModal');" aria-label="Close"><?php echo icon('x', 'w-[18px] h-[18px]'); ?></button>
+                </div>
+
+                <?php echo stepper(1); ?>
+
+                <p class="text-sm text-neutral-600">Check your details. We'll put them on your ticket. You can change them in your profile.</p>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="field-label">Full name</label>
+                        <input type="text" class="input bg-neutral-50" value="<?php echo e($profile['f_name'] . ' ' . $profile['l_name']); ?>" readonly>
+                    </div>
+                    <div>
+                        <label class="field-label">Registration no.</label>
+                        <input type="text" class="input bg-neutral-50" value="<?php echo e($profile['registration_number'] ?? 'Not needed'); ?>" readonly>
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label">Email</label>
+                    <input type="text" class="input bg-neutral-50" value="<?php echo e($profile['email']); ?>" readonly>
+                </div>
+                <div>
+                    <label class="field-label">Phone</label>
+                    <input type="text" class="input bg-neutral-50" value="<?php echo e($profile['whatsapp_number']); ?>" readonly>
+                </div>
+                <div>
+                    <label class="field-label">Ticket type</label>
+                    <input type="text" class="input bg-neutral-50" value="<?php echo ($user['role_name'] == 'internal student' ? 'Student' : 'General') . ' · ' . eventPrice($event_data); ?>" readonly>
+                </div>
+
+                <p class="field-error hidden" id="registrationError"></p>
+
+                <div class="flex justify-end gap-3">
+                    <button class="btn btn-outline" onclick="closeModal('registrationModal');">Cancel</button>
+                    <?php if ($isPaid) { ?>
+                        <a href="checkout.php?eventId=<?php echo $eventId; ?>" class="btn btn-primary">Continue to payment <?php echo icon('chevron-right', 'w-[18px] h-[18px]'); ?></a>
+                    <?php } else { ?>
+                        <button class="btn btn-primary" id="confirmRegistrationBtn" onclick="registerFreeEvent(<?php echo $eventId; ?>);">Confirm registration</button>
+                    <?php } ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shown after a free registration (screen 03.02) -->
+        <div id="registeredModal" data-modal class="hidden fixed inset-0 z-50 items-center justify-center bg-neutral-900/50 p-4">
+            <div class="flex flex-col items-center gap-5 w-full max-w-[440px] p-7 rounded-[20px] bg-white shadow-xl text-center">
+                <span class="flex items-center justify-center w-14 h-14 rounded-full bg-success-50 text-success-600"><?php echo icon('check-circle', 'w-[26px] h-[26px]'); ?></span>
+                <h3 class="text-neutral-900">You're registered!</h3>
+                <p class="text-sm text-neutral-600"><?php echo e($event_data['event_name']); ?> · <?php echo niceDate($event_data['event_date']); ?>. <span id="registeredEmailText">Your ticket is in your email and in My tickets.</span> We'll remind you a day before.</p>
+                <div class="grid grid-cols-2 gap-3 w-full">
+                    <a href="#" id="viewTicketLink" class="btn btn-outline"><?php echo icon('ticket', 'w-[18px] h-[18px]'); ?> View ticket</a>
+                    <a href="<?php echo calendarLink($event_data['event_name'], $event_data['event_date'], $event_data['event_time'], $event_data['event_venue']); ?>" target="_blank" class="btn btn-primary"><?php echo icon('calendar', 'w-[18px] h-[18px]'); ?> Add to calendar</a>
+                </div>
+            </div>
+        </div>
+    <?php } ?>
+
     <script src="script.js"></script>
+    <script>
+        // Open the registration popup
+        function openRegistration() {
+            openModal("registrationModal");
+        }
+
+        // Register for a free event and show the "You're registered" popup
+        function registerFreeEvent(eventId) {
+            const button = document.getElementById("confirmRegistrationBtn");
+            const errorText = document.getElementById("registrationError");
+            errorText.classList.add("hidden");
+
+            const form = new FormData();
+            form.append("eventId", eventId);
+
+            const request = new XMLHttpRequest();
+            request.onreadystatechange = function () {
+                if (request.readyState == 4 && request.status == 200) {
+                    const response = JSON.parse(request.responseText);
+                    setButtonLoading(button, false);
+
+                    if (response.success) {
+                        document.getElementById("viewTicketLink").href = "ticket.php?code=" + response.ticketCode;
+                        if (!response.emailSent) {
+                            document.getElementById("registeredEmailText").textContent = "Your ticket is in My tickets (we couldn't send the email this time).";
+                        }
+                        closeModal("registrationModal");
+                        openModal("registeredModal");
+                    } else {
+                        errorText.textContent = response.message;
+                        errorText.classList.remove("hidden");
+                    }
+                }
+            };
+
+            setButtonLoading(button, true, "Registering...");
+            request.open("POST", "backend/registerEventProcess.php", true);
+            request.send(form);
+        }
+
+        // Copy the page address so it can be pasted in a chat
+        function copyEventLink(button) {
+            navigator.clipboard.writeText(window.location.href);
+            button.setAttribute("aria-label", "Link copied");
+            alert("Link copied. You can paste it anywhere.");
+        }
+    </script>
 </body>
 
 </html>

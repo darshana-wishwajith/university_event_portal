@@ -1,136 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+    // Student overview (screen 04.01)
+    $email = $user['email'];
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Overview</title>
-    <!-- TailwindCSS CDN & Customizations -->
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/university_event_portal/' . 'include/head.php'; ?>
-</head>
+    // Numbers for the 4 tiles
+    $registeredCount = Database::prepared("SELECT COUNT(*) AS `total` FROM `event_registration` WHERE `user_email` = ? AND `status` = 'registered'", "s", [$email])->fetch_assoc()['total'];
+    $ticketCount = Database::prepared("SELECT COUNT(*) AS `total` FROM `event_ticket` INNER JOIN `event` ON `event_ticket`.`ticket_event_id` = `event`.`event_id`
+        WHERE `ticket_user_id` = ? AND `ticket_validity` = 1 AND `event`.`event_date` >= CURDATE()", "s", [$email])->fetch_assoc()['total'];
+    $feedbackCount = Database::prepared("SELECT COUNT(*) AS `total` FROM `event_feedback` WHERE `user` = ?", "s", [$email])->fetch_assoc()['total'];
+    $reminderCount = Database::prepared("SELECT COUNT(*) AS `total` FROM `notification` WHERE `user_email` = ? AND `type` = 'reminder' AND `is_read` = 0", "s", [$email])->fetch_assoc()['total'];
 
-<body>
-    <main class="p-8">
-        <div class="flex flex-col gap-y-11">
-            <!-- header-->
-            <div class="flex items-center justify-between p-4 overflow-hidden rounded shadow-lg card"
-                style="background:linear-gradient(90deg,#ff8a00 0%, #ffd1a9 100%);">
-                <div class="flex items-center gap-4">
-                    <div>
-                        <h2 class="text-3xl font-extrabold text-black">Stu.Name</h2>
-                        <div class="text-sm text-black/90">student@uep.tec.rjt.ac.lk</div>
-                    </div>
-                </div>
+    // Registered events in the next 14 days
+    $upcoming_rs = Database::prepared(eventSelectQuery() . "
+        INNER JOIN `event_registration` ON `event_registration`.`event_event_id` = `event`.`event_id`
+        WHERE `event_registration`.`user_email` = ? AND `event_registration`.`status` = 'registered'
+        AND `event`.`event_date` BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 14 DAY)
+        ORDER BY `event`.`event_date` ASC", "s", [$email]);
 
-                <div class="flex items-center gap-4">
-                    <div class="px-4 py-3 rounded-lg bg-white/80">
-                        <div class="text-xs text-gray-700"> Events You’ve Registered For</div>
-                        <div class="text-2xl font-bold text-center">06</div>
+    // How many of them are this week (for the line under the title)
+    $thisWeek = Database::prepared("SELECT COUNT(*) AS `total` FROM `event_registration` INNER JOIN `event` ON `event_registration`.`event_event_id` = `event`.`event_id`
+        WHERE `user_email` = ? AND `status` = 'registered' AND `event_date` BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 7 DAY)", "s", [$email])->fetch_assoc()['total'];
 
-                    </div>
+    $notification_rs = Database::prepared("SELECT * FROM `notification` WHERE `user_email` = ? ORDER BY `created_at` DESC LIMIT 3", "s", [$email]);
 
-                    <div class="hidden px-4 py-3 rounded-lg bg-white/80 md:block">
-                        <div class="text-xs text-gray-700">Feedback You've Submitted</div>
-                        <div class="text-2xl font-bold text-center">04</div>
+    if ($thisWeek == 0) {
+        $subtitle = 'No events this week. Find something new!';
+    } else {
+        $subtitle = 'You have ' . $thisWeek . ' event' . ($thisWeek == 1 ? '' : 's') . ' this week';
+    }
 
-                    </div>
+    dashboardStart($menuKey, 'overview', greeting() . ', ' . e($user['f_name']), $subtitle);
+?>
 
-                    <div class="hidden px-4 py-3 rounded-lg bg-white/80 md:block">
-                        <div class="text-xs text-gray-700">Your Next Upcoming Event</div>
-                        <div class="text-xs font-bold text-center">July 20, 2025</div>
-                    </div>
-                </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <?php echo statCard('calendar', 'Registered events', $registeredCount); ?>
+    <?php echo statCard('ticket', 'Tickets', $ticketCount); ?>
+    <?php echo statCard('message', 'Feedback given', $feedbackCount); ?>
+    <?php echo statCard('bell', 'Reminders', $reminderCount); ?>
+</div>
+
+<div class="flex flex-col xl:flex-row items-start gap-6">
+    <!-- Upcoming events -->
+    <section class="card flex-1 w-full flex flex-col gap-5 p-6">
+        <div class="flex items-center justify-between gap-3">
+            <div>
+                <h4 class="text-neutral-900">Upcoming events</h4>
+                <p class="text-xs text-neutral-500">Next 14 days</p>
             </div>
-            <!-- stat cards -->
-            <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
-                <div class="p-6 text-center border rounded shadow-md card">
-                    <div class="inline-block mb-2 tiny-badge">Upcoming Events</div>
-                    <div class="mt-2 text-6xl font-extrabold">06</div>
-                </div>
-
-                <div class="p-6 text-center border rounded shadow-md card">
-                    <div class="inline-block mb-2 tiny-badge">Ongoing Events</div>
-                    <div class="mt-2 text-6xl font-extrabold">02</div>
-                </div>
-
-                <div class="p-6 text-center border rounded shadow-md card">
-                    <div class="inline-block mb-2 tiny-badge">Past Events</div>
-                    <div class="mt-2 text-6xl font-extrabold">24</div>
-                </div>
-            </div>
-
-            <!-- lower cards -->
-            <div class="grid grid-cols-1 gap-6 border rounded shadow-lg ">
-                <div class="col-span-2 p-6 card">
-                    <div class="flex gap-6">
-                        <div class="w-1/2">
-                            <h4 class="font-semibold">Recent Event You Attended</h4>
-                            <div class="p-3 mt-3 border rounded-lg shadow-md bg-gray-50">
-                                <img src="./assets/Event_Images/event_img_placeholder.png" alt="event"
-                                    class="object-cover w-full rounded-md h-36">
-                                <div class="mt-3 text-sm text-gray-600">Entertainment<br /><strong>Kadapatha - Film
-                                        Reviewing
-                                        Event</strong>
-                                    <div class="text-xs text-orange-500">Faculty of Technology</div>
-                                </div>
-                                <button class="px-4 py-2 mt-3 text-white bg-orange-500 rounded-md">View
-                                    More</button>
-                            </div>
-                        </div>
-
-                        <div class="w-1/2">
-                            <h4 class="font-semibold">My Top-Rated Events</h4>
-                            <div class="p-3 mt-3 border rounded-lg shadow-md bg-gray-50">
-                                <img src="./assets/Event_Images/event_img_placeholder.png" alt="event"
-                                    class="object-cover w-full rounded-md h-36">
-                                <div class="mt-3 text-sm text-gray-600">Entertainment<br /><strong>Kadapatha - Film
-                                        Reviewing
-                                        Event</strong>
-                                    <div class="text-xs text-orange-500">Faculty of Technology</div>
-                                </div>
-                                <button class="px-4 py-2 mt-3 text-white bg-orange-500 rounded-md">View
-                                    More</button>
-                            </div>
-                        </div>
-
-                        <div class="w-1/2">
-                            <h4 class="font-semibold">Event Highlights</h4>
-                            <div class="p-3 mt-3 border rounded-lg shadow-md bg-gray-50">
-                                <img src="./assets/Event_Images/event_img_placeholder.png" alt="event"
-                                    class="object-cover w-full rounded-md h-36">
-                                <div class="mt-3 text-sm text-gray-600">Entertainment<br /><strong>Kadapatha - Film
-                                        Reviewing
-                                        Event</strong>
-                                    <div class="text-xs text-orange-500">Faculty of Technology</div>
-                                </div>
-                                <button class="px-4 py-2 mt-3 text-white bg-orange-500 rounded-md">View
-                                    More</button>
-                            </div>
-                        </div>
-
-                        <div class="w-1/2">
-                            <h4 class="font-semibold">Suggested Event</h4>
-                            <div class="p-3 mt-3 border rounded-lg shadow-md bg-gray-50">
-                                <img src="./assets/Event_Images/event_img_placeholder.png" alt="event"
-                                    class="object-cover w-full rounded-md h-36">
-                                <div class="mt-3 text-sm text-gray-600">Entertainment<br /><strong>Kadapatha - Film
-                                        Reviewing
-                                        Event</strong>
-                                    <div class="text-xs text-orange-500">Faculty of Technology</div>
-                                </div>
-                                <button class="px-4 py-2 mt-3 text-white bg-orange-500 rounded-md">View
-                                    More</button>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-
-            </div>
+            <a href="<?php echo dashboardLink('events'); ?>" class="btn btn-sm btn-ghost">View all <?php echo icon('chevron-right', 'w-4 h-4'); ?></a>
         </div>
-    </main>
 
-</body>
+        <?php if ($upcoming_rs->num_rows == 0) {
+            echo emptyState('Nothing in the next 14 days', 'Browse events and register for something you like.', 'Browse events', "window.location='events.php'", 'calendar');
+        } else { ?>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <?php while ($event = $upcoming_rs->fetch_assoc()) {
+                    echo eventCard($event, 'View ticket', 'ticket.php?event=' . $event['event_id']);
+                } ?>
+            </div>
+        <?php } ?>
+    </section>
 
-</html>
+    <!-- Latest notifications -->
+    <section class="card w-full xl:w-[360px] shrink-0 flex flex-col gap-3 p-6">
+        <div class="flex items-center justify-between">
+            <h4 class="text-neutral-900">Reminders</h4>
+            <a href="<?php echo dashboardLink('notifications'); ?>" class="text-sm font-semibold text-primary-700 hover:underline">See all</a>
+        </div>
+        <?php if ($notification_rs->num_rows == 0) { ?>
+            <p class="text-sm text-neutral-500 py-6 text-center">No reminders yet.</p>
+        <?php } ?>
+        <?php while ($notification = $notification_rs->fetch_assoc()) {
+            echo notificationItem($notification);
+        } ?>
+    </section>
+</div>
+
+<?php dashboardEnd(); ?>
